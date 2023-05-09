@@ -7,9 +7,10 @@ _Config for Solidworks, AutoCAD_
 * 버전관리
 
 ## 설정
+* [SOLIDWORKS 저장소 클론](clone_SOLIDWORKS.md)
 * [솔리드웍스 설정](solidworks_config.md)
 * [오토캐드 설정](autocad_config.md)
-
+* [기타](etc.md)
 
 ## `./templates`
 * `HIGEN_A3.slddrt` : 솔리드웍스 시트형식
@@ -20,10 +21,4 @@ _Config for Solidworks, AutoCAD_
 * `HIGEN_A3.dsw` : 오토캐드 표준 검사용 템플릿 파일 (도면 표준 기능에서 사용)
 * `Map2AutoCAD.txt` : dwg 파일로 저장할 때 사용 가능한 매핑파일 (가급적 사용하지 않는 것을 추천)
 * `HIGEN_A3_Plot_Page_Setting_in_AutoCAD.DWG` : 저장된 dwg 파일을 AutoCAD에서 열어서 플롯할 때의 페이지 셋팅
-
-### Parameters
-* 재질, 후처리, 중량 : `Material` / `Treatment` / `Weight`
-* 명칭(부품설명) : `Description`
-* 도번 : `PartNumber`
-
 
