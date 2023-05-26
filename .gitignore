@@ -98,12 +98,12 @@ PDF/
 *dwl2
 *.dxf.original
 
+# BOM
+BOM/
+
 # 3D CAD
 STEP/
 STP/
-
-# BOM
-BOM/
 
 # Compiler
 build/
