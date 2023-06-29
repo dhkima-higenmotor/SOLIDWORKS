@@ -94,13 +94,11 @@ trail.txt.*
 DXF/
 DWG/
 PDF/
+BOM/
 [#]*.dxf
 *.dwl
 *dwl2
 *.dxf.original
-
-# BOM
-BOM/
 
 # 3D CAD
 STEP/
@@ -131,3 +129,6 @@ build/
 *.sea
 *.hgx
 *.jas
+
+# ETC
+*.tmp
