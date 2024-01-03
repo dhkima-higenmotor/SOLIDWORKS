@@ -3,6 +3,7 @@
 ## 옵션 설정
 
 ### `도구-시스템 옵션-일반`
+
 ![](img/20230509_122042.png)
 
 ### `도구-시스템 옵션-MBD`
@@ -45,6 +46,7 @@
 ### `도구-옵션-파일위치`
 ![](img/20230509_122530.png)
 ![](img/20230509_122516.png)
+
 * 문서 탬플릿 : `D:\github\SOLIDWORKS\templates`
 * BOM 탬플릿 : `D:\github\SOLIDWORKS\templates`
 * 사용자 정의 속성 파일 : `D:\github\SOLIDWORKS\templates`
