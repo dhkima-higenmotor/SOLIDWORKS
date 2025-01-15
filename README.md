@@ -10,6 +10,7 @@ _Config for Solidworks, AutoCAD_
 * [SOLIDWORKS 저장소 클론](clone_SOLIDWORKS.md)
 * [솔리드웍스 설정](solidworks_config.md)
 * [오토캐드 설정](autocad_config.md)
+* [스마트캐드 설정](smartcad_config.md)
 * [기타](etc.md)
 
 ## `./templates`
