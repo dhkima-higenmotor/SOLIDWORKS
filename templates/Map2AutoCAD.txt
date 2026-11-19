@@ -39,8 +39,8 @@ BOM [12] = 0, BYLAYER, 치수선
 테이블 주석 [28] = 0, BYLAYER, 치수선
 구멍 테이블 원점 [29] = 0, BYLAYER, 치수선
 용접 비드 [30] = 0, BYLAYER, 치수선
-경계 상자 [31] = 0, BYLAYER, 치수선
-수정 기호 [32] = 0, BYLAYER, 치수선
+굽힘선 위로 [31] = 0, BYLAYER, 치수선
+굽힘선 아래로 [32] = 0, BYLAYER, 치수선
 
 [Colors]
 0 -> 0
