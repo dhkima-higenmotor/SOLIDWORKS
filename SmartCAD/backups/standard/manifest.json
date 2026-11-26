@@ -1,0 +1,56 @@
+{
+  "schema": 2,
+  "created": "2026-11-27T00:19:04",
+  "label": "Manual backup",
+  "hostname": "HRCWWORKS19",
+  "user": "dhkima",
+  "product": "SmartCAD 2026 Professional x64",
+  "version": 2026,
+  "edition": "Professional x64",
+  "data_dir": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64",
+  "registry_key": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64",
+  "environment": {
+    "hostname": "HRCWWORKS19",
+    "user": "dhkima",
+    "user_home": "C:\\Users\\dhkima",
+    "appdata": "C:\\Users\\dhkima\\AppData\\Roaming",
+    "localappdata": "C:\\Users\\dhkima\\AppData\\Local",
+    "programdata": "C:\\ProgramData",
+    "repo_root": "D:\\github\\SOLIDWORKS",
+    "install_dir": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64",
+    "roaming_dir": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64",
+    "local_dir": "C:\\Users\\dhkima\\AppData\\Local\\SOFTLOID\\SmartCAD2026x64",
+    "programdata_dir": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64",
+    "registry_key": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64",
+    "install_registry_key": "SOFTWARE\\SOFTLOID\\SmartCAD 2026 Professional x64"
+  },
+  "products": [
+    {
+      "name": "SmartCAD 2026 Professional x64",
+      "version": 2026,
+      "edition": "Professional x64",
+      "roaming_dir": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64",
+      "local_dir": "C:\\Users\\dhkima\\AppData\\Local\\SOFTLOID\\SmartCAD2026x64",
+      "programdata_dir": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64",
+      "install_dir": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64"
+    }
+  ],
+  "install": {
+    "registry_key": "SOFTWARE\\SOFTLOID\\SmartCAD 2026 Professional x64",
+    "values": {
+      "CurVer": "14.22",
+      "InstallDir": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\",
+      "Version": "14.22"
+    },
+    "folder": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64"
+  },
+  "excluded": [
+    "backup"
+  ],
+  "stats": {
+    "files": 33,
+    "bytes": 16477961,
+    "values": 1890,
+    "keys": 51
+  }
+}

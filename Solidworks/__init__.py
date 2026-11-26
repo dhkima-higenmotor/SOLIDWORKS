@@ -11,7 +11,7 @@ Read-only helpers::
 
 Interactive and write operations (GUI)::
 
-    swconfig            launch the GUI (backup / restore / options)
+    swconfig            launch the GUI (backup / restore / options / fonts / SmartCAD)
 """
 
 from __future__ import annotations

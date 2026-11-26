@@ -14,12 +14,16 @@ from Solidworks import backup as backup_module
 from Solidworks.gui import navigation, theme
 from Solidworks.gui.backup_page import BackupPage
 from Solidworks.gui.dashboard import DashboardPage
+from Solidworks.gui.fonts_page import FontsPage
 from Solidworks.gui.options_page import OptionsPage
 from Solidworks.gui.restore_page import RestorePage
+from Solidworks.gui.smartcad_page import SmartCadPage
 from Solidworks.paths import RepoLayout
 
 
-class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
+class SWConfigApp(
+    DashboardPage, BackupPage, RestorePage, OptionsPage, FontsPage, SmartCadPage, tk.Tk
+):
     """SOLIDWORKS standard environment GUI."""
 
     def __init__(self) -> None:
@@ -114,6 +118,13 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
         self.btn_options = self._sidebar_button(
             sidebar, "⚙️", "Check Options", button_font, icon_font, navigation.VIEW_OPTIONS
         )
+        self._sidebar_category(sidebar, "More", theme.sidebar_category_font(self))
+        self.btn_fonts = self._sidebar_button(
+            sidebar, "🔤", "Add Fonts", button_font, icon_font, navigation.VIEW_FONTS
+        )
+        self.btn_smartcad = self._sidebar_button(
+            sidebar, "📐", "SmartCAD", button_font, icon_font, navigation.VIEW_SMARTCAD
+        )
         self.btn_about = self._sidebar_button(
             sidebar, "ℹ️", "About", button_font, icon_font, navigation.VIEW_ABOUT, bottom=True
         )
@@ -129,6 +140,8 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
             self.create_backup_view(),
             self.create_restore_view(),
             self.create_options_view(),
+            self.create_fonts_view(),
+            self.create_smartcad_view(),
             self.create_about_view(),
         ]
         self.switch_view(navigation.VIEW_DASHBOARD)
@@ -177,6 +190,22 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
 
         self.sidebar_buttons[index] = (holder, icon_label, text_label)
         return holder
+
+    def _sidebar_category(self, parent: tk.Misc, label: str, font) -> None:
+        """Non-clickable heading that groups the entries below it (``More``)."""
+        height = font.metrics("linespace") + 14
+        holder = tk.Frame(parent, bg=theme.CARD, height=height, bd=0)
+        holder.pack(fill="x", pady=(20, 0))
+        holder.pack_propagate(False)
+        tk.Label(
+            holder,
+            text=label,
+            bg=theme.CARD,
+            fg=theme.MUTED,
+            font=font,
+            anchor="w",
+            bd=0,
+        ).place(x=18, y=3, relwidth=1, width=-24, height=height)
 
     def _paint_sidebar(self, index: int, selected: bool) -> None:
         background = theme.ACCENT if selected else "#e5e7eb"
@@ -230,6 +259,10 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
             self.refresh_restore_view()
         elif index == navigation.VIEW_OPTIONS:
             self.refresh_options_view()
+        elif index == navigation.VIEW_FONTS:
+            self.refresh_fonts_view()
+        elif index == navigation.VIEW_SMARTCAD:
+            self.refresh_smartcad_view()
 
     def refresh_all(self) -> None:
         self.env = environment.detect(self.layout.root)
@@ -237,6 +270,7 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
         self.refresh_dashboard()
         self.refresh_backup_list()
         self.refresh_restore_view()
+        self.refresh_smartcad_view()
 
     # ------------------------------------------------------------------
     # log / status

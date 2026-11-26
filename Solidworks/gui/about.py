@@ -2,6 +2,7 @@
 
 Uses the application default font only (no fixed-width font, no explicit font
 family); the text is laid out with normal labels so it reflows with the window.
+The card scrolls when the window is small.
 """
 
 from __future__ import annotations
@@ -10,9 +11,9 @@ import tkinter as tk
 from tkinter import ttk
 
 from Solidworks import __version__
-from Solidworks.gui import theme
+from Solidworks.gui import navigation, theme
 
-WRAP_LENGTH = 780
+WRAP_LENGTH = 620
 
 FEATURES: tuple[tuple[str, str], ...] = (
     (
@@ -39,6 +40,17 @@ FEATURES: tuple[tuple[str, str], ...] = (
         "backups/standard/ is kept in git as the team standard and pinned first in the "
         "Restore list, so a fresh install reaches the team settings in one step.",
     ),
+    (
+        "Add Fonts",
+        "Install the fonts in Fonts_TrueType\\ for the current Windows user, so SOLIDWORKS "
+        "can use them without administrator rights.",
+    ),
+    (
+        "SmartCAD",
+        "Back up and restore the SmartCAD profile folder and its HKCU registry settings, "
+        "adjusting install and user paths to this PC; SmartCAD/backups/standard/ is the "
+        "team standard.",
+    ),
 )
 
 NOTES: tuple[tuple[str, str], ...] = (
@@ -59,20 +71,22 @@ NOTES: tuple[tuple[str, str], ...] = (
 )
 
 
-def _row(parent: tk.Misc, title: str, text: str) -> None:
+def _row(parent: tk.Misc, title: str, text: str, wrap_labels: list[tk.Widget]) -> None:
     row = tk.Frame(parent, bg=theme.CARD)
     row.pack(fill="x", pady=2)
     ttk.Label(row, text=title, style="Card.TLabel", width=14, anchor="nw").pack(
         side="left", anchor="nw"
     )
-    ttk.Label(
+    label = ttk.Label(
         row,
         text=text,
         style="Card.TLabel",
         wraplength=WRAP_LENGTH,
         justify="left",
         anchor="w",
-    ).pack(side="left", fill="x", expand=True)
+    )
+    label.pack(side="left", fill="x", expand=True)
+    wrap_labels.append(label)
 
 
 def _heading(parent: tk.Misc, text: str) -> None:
@@ -83,8 +97,17 @@ def create_about_view(app) -> ttk.Frame:
     view = ttk.Frame(app.content_frame)
     ttk.Label(view, text="About", style="Title.TLabel").pack(anchor="w", padx=16, pady=10)
 
-    card = ttk.Frame(view, style="Card.TFrame")
-    card.pack(fill="both", expand=True, padx=16, pady=4)
+    canvas = tk.Canvas(view, bg=theme.BG, highlightthickness=0, bd=0)
+    scrollbar = ttk.Scrollbar(view, orient="vertical", command=canvas.yview)
+    body = tk.Frame(canvas, bg=theme.BG)
+    window = canvas.create_window((0, 0), window=body, anchor="nw")
+    canvas.configure(yscrollcommand=scrollbar.set)
+    canvas.pack(side="left", fill="both", expand=True)
+    scrollbar.pack(side="right", fill="y")
+
+    wrap_labels: list[tk.Widget] = []
+    card = ttk.Frame(body, style="Card.TFrame")
+    card.pack(fill="both", expand=True, padx=16, pady=(4, 12))
     ttk.Label(card, text="SW Config", style="CardTitle.TLabel").pack(
         anchor="w", padx=12, pady=(8, 0)
     )
@@ -94,18 +117,45 @@ def create_about_view(app) -> ttk.Frame:
         style="Card.TLabel",
     ).pack(anchor="w", padx=12)
 
-    body = tk.Frame(card, bg=theme.CARD)
-    body.pack(fill="both", expand=True, padx=12, pady=(2, 10))
+    card_body = tk.Frame(card, bg=theme.CARD)
+    card_body.pack(fill="both", expand=True, padx=12, pady=(2, 10))
 
-    _heading(body, "What it does")
+    _heading(card_body, "What it does")
     for title, text in FEATURES:
-        _row(body, title, text)
+        _row(card_body, title, text, wrap_labels)
 
-    _heading(body, "Details")
+    _heading(card_body, "Details")
     for title, text in NOTES:
-        _row(body, title, text)
+        _row(card_body, title, text, wrap_labels)
 
-    ttk.Label(body, text=f"version {__version__}", style="CardSub.TLabel").pack(
+    ttk.Label(card_body, text=f"version {__version__}", style="CardSub.TLabel").pack(
         anchor="w", pady=(12, 0)
     )
+
+    def sync_scrollregion() -> None:
+        bounds = canvas.bbox("all")
+        if bounds is not None:
+            canvas.configure(scrollregion=bounds)
+
+    def on_body_configure(_event) -> None:
+        sync_scrollregion()
+
+    def on_canvas_configure(event) -> None:
+        canvas.itemconfigure(window, width=event.width)
+        wrap = max(320, event.width - 200)
+        for label in wrap_labels:
+            label.configure(wraplength=wrap)
+        sync_scrollregion()
+
+    def on_wheel(event) -> None:
+        if app.current_view_index != navigation.VIEW_ABOUT:
+            return
+        first, last = canvas.yview()
+        if first <= 0.0 and last >= 1.0:
+            return  # everything fits
+        canvas.yview_scroll(-1 if event.delta > 0 else 1, "units")
+
+    body.bind("<Configure>", on_body_configure)
+    canvas.bind("<Configure>", on_canvas_configure)
+    app.bind_all("<MouseWheel>", on_wheel, add="+")
     return view

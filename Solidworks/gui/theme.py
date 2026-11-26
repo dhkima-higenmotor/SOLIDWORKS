@@ -183,6 +183,14 @@ def sidebar_icon_font(root: tk.Misc) -> tkfont.Font:
     return tkfont.Font(family=default.cget("family"), size=new_size, weight="bold")
 
 
+def sidebar_category_font(root: tk.Misc) -> tkfont.Font:
+    """Small muted heading for a sidebar category (``More``)."""
+    default = tkfont.nametofont("TkDefaultFont")
+    size = default.cget("size")
+    new_size = max(8, size - 1) if size > 0 else size + 1
+    return tkfont.Font(family=default.cget("family"), size=new_size, weight="bold")
+
+
 def make_log_text(parent: tk.Misc) -> tk.Text:
     """Read-only log widget matching GIT4SW's System Log."""
     return tk.Text(

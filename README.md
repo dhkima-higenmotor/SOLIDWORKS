@@ -27,6 +27,13 @@ _Config for Solidworks, AutoCAD_
     (미설치 버전은 건너뛰고 표시). `Check Options` 화면에서 버전별 확인
   - **버전 정리(Organize)**: Dashboard 에서 남길 버전만 선택하면 나머지는 프로그램·레지스트리·
     데이터 폴더·바로가기까지 정리. C:\SOLIDWORKS Data (n) 중복 폴더도 정리
+  - **More — Add Fonts**: `Fonts_TrueType\` 의 모든 폰트를 사용자 폰트 폴더
+    (`%LOCALAPPDATA%\Microsoft\Windows\Fonts`)에 복사하고 현재 Windows 사용자용으로 등록.
+    관리자 권한이 필요 없다
+  - **More — SmartCAD**: SmartCAD 프로필 폴더와 `HKCU\Software\SOFTLOID` 설정을
+    `SmartCAD\backups\<시각>\` 에 백업하고 골라서 복원. 설치/사용자/ProgramData/저장소 경로를
+    이 PC에 맞게 자동 조정하며, SmartCAD 가 설치되어 있지 않으면 복원을 중단한다.
+    `SmartCAD\backups\standard` 는 팀 표준으로 강조 표시
 * 화면 스타일은 `GIT4SW` 프로젝트와 동일하다.
 
 ![SW Config GUI](img/swconfig_gui.png)
@@ -41,6 +48,10 @@ uv run swconfig restore standard --yes         # 팀 표준 적용 + 경로 검�
 uv run swconfig promote-standard               # 최근 백업을 팀 표준으로 승격
 uv run swconfig organize --keep 2026 --dry-run # 설치된 버전 정리 계획 (실행은 --yes)
 uv run swconfig organize-data --dry-run       # SOLIDWORKS Data 폴더 정리 계획
+uv run swconfig fonts --dry-run               # 폰트 설치 계획 (실행은 --yes)
+uv run swconfig smartcad list                 # SmartCAD 설정/백업 목록
+uv run swconfig smartcad backup --label "initial setup"
+uv run swconfig smartcad restore standard --yes
 ```
 
 자세한 구조와 복원 규칙은 [Solidworks/README.md](Solidworks/README.md) 참고.

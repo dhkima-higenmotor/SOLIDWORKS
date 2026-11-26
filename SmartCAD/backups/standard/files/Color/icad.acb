@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colorBook><bookName>Color book sample</bookName>
+<colorPage><pageColor><RGB8><red>0</red><green>0</green><blue>0</blue></RGB8></pageColor>
+<colorEntry><colorName>Deeppink</colorName><RGB8><red>192</red><green>0</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brown</colorName><RGB8><red>192</red><green>128</green><blue>64</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orange</colorName><RGB8><red>255</red><green>128</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgreen</colorName><RGB8><red>128</red><green>192</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightblue</colorName><RGB8><red>0</red><green>128</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lavender</colorName><RGB8><red>128</red><green>64</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgray</colorName><RGB8><red>192</red><green>192</green><blue>192</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgray</colorName><RGB8><red>128</red><green>128</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indian Red</colorName><RGB8><red>176</red><green>23</green><blue>31</blue></RGB8></colorEntry>
+<colorEntry><colorName>Crimson</colorName><RGB8><red>220</red><green>20</green><blue>60</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightpink</colorName><RGB8><red>255</red><green>182</green><blue>193</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightpink 1</colorName><RGB8><red>255</red><green>174</green><blue>185</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightpink 2</colorName><RGB8><red>238</red><green>162</green><blue>173</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightpink 3</colorName><RGB8><red>205</red><green>140</green><blue>149</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightpink 4</colorName><RGB8><red>139</red><green>95</green><blue>101</blue></RGB8></colorEntry>
+<colorEntry><colorName>Pink</colorName><RGB8><red>255</red><green>192</green><blue>203</blue></RGB8></colorEntry>
+<colorEntry><colorName>Pink 1</colorName><RGB8><red>255</red><green>181</green><blue>197</blue></RGB8></colorEntry>
+<colorEntry><colorName>Pink 2</colorName><RGB8><red>238</red><green>169</green><blue>184</blue></RGB8></colorEntry>
+<colorEntry><colorName>Pink 3</colorName><RGB8><red>205</red><green>145</green><blue>158</blue></RGB8></colorEntry>
+<colorEntry><colorName>Pink 4</colorName><RGB8><red>139</red><green>99</green><blue>108</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palevioletred</colorName><RGB8><red>219</red><green>112</green><blue>147</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palevioletred 1</colorName><RGB8><red>255</red><green>130</green><blue>171</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palevioletred 2</colorName><RGB8><red>238</red><green>121</green><blue>159</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palevioletred 3</colorName><RGB8><red>205</red><green>104</green><blue>137</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palevioletred 4</colorName><RGB8><red>139</red><green>71</green><blue>93</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lavenderblush 1 (Lavenderblush)</colorName><RGB8><red>255</red><green>240</green><blue>245</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lavenderblush 2</colorName><RGB8><red>238</red><green>224</green><blue>229</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lavenderblush 3</colorName><RGB8><red>205</red><green>193</green><blue>197</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lavenderblush 4</colorName><RGB8><red>139</red><green>131</green><blue>134</blue></RGB8></colorEntry>
+<colorEntry><colorName>Violetred 1</colorName><RGB8><red>255</red><green>62</green><blue>150</blue></RGB8></colorEntry>
+<colorEntry><colorName>Violetred 2</colorName><RGB8><red>238</red><green>58</green><blue>140</blue></RGB8></colorEntry>
+<colorEntry><colorName>Violetred 3</colorName><RGB8><red>205</red><green>50</green><blue>120</blue></RGB8></colorEntry>
+<colorEntry><colorName>Violetred 4</colorName><RGB8><red>139</red><green>34</green><blue>82</blue></RGB8></colorEntry>
+<colorEntry><colorName>Hotpink</colorName><RGB8><red>255</red><green>105</green><blue>180</blue></RGB8></colorEntry>
+<colorEntry><colorName>Hotpink 1</colorName><RGB8><red>255</red><green>110</green><blue>180</blue></RGB8></colorEntry>
+<colorEntry><colorName>Hotpink 2</colorName><RGB8><red>238</red><green>106</green><blue>167</blue></RGB8></colorEntry>
+<colorEntry><colorName>Hotpink 3</colorName><RGB8><red>205</red><green>96</green><blue>144</blue></RGB8></colorEntry>
+<colorEntry><colorName>Hotpink 4</colorName><RGB8><red>139</red><green>58</green><blue>98</blue></RGB8></colorEntry>
+<colorEntry><colorName>Raspberry</colorName><RGB8><red>135</red><green>38</green><blue>87</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deeppink 1 (Deeppink)</colorName><RGB8><red>255</red><green>20</green><blue>147</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deeppink 2</colorName><RGB8><red>238</red><green>18</green><blue>137</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deeppink 3</colorName><RGB8><red>205</red><green>16</green><blue>118</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deeppink 4</colorName><RGB8><red>139</red><green>10</green><blue>80</blue></RGB8></colorEntry>
+<colorEntry><colorName>Maroon 1</colorName><RGB8><red>255</red><green>52</green><blue>179</blue></RGB8></colorEntry>
+<colorEntry><colorName>Maroon 2</colorName><RGB8><red>238</red><green>48</green><blue>167</blue></RGB8></colorEntry>
+<colorEntry><colorName>Maroon 3</colorName><RGB8><red>205</red><green>41</green><blue>144</blue></RGB8></colorEntry>
+<colorEntry><colorName>Maroon 4</colorName><RGB8><red>139</red><green>28</green><blue>98</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumvioletred</colorName><RGB8><red>199</red><green>21</green><blue>133</blue></RGB8></colorEntry>
+<colorEntry><colorName>Violetred</colorName><RGB8><red>208</red><green>32</green><blue>144</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orchid</colorName><RGB8><red>218</red><green>112</green><blue>214</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orchid 1</colorName><RGB8><red>255</red><green>131</green><blue>250</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orchid 2</colorName><RGB8><red>238</red><green>122</green><blue>233</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orchid 3</colorName><RGB8><red>205</red><green>105</green><blue>201</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orchid 4</colorName><RGB8><red>139</red><green>71</green><blue>137</blue></RGB8></colorEntry>
+<colorEntry><colorName>Thistle</colorName><RGB8><red>216</red><green>191</green><blue>216</blue></RGB8></colorEntry>
+<colorEntry><colorName>Thistle 1</colorName><RGB8><red>255</red><green>225</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Thistle 2</colorName><RGB8><red>238</red><green>210</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Thistle 3</colorName><RGB8><red>205</red><green>181</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Thistle 4</colorName><RGB8><red>139</red><green>123</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Plum 1</colorName><RGB8><red>255</red><green>187</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Plum 2</colorName><RGB8><red>238</red><green>174</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Plum 3</colorName><RGB8><red>205</red><green>150</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Plum 4</colorName><RGB8><red>139</red><green>102</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Plum</colorName><RGB8><red>221</red><green>160</green><blue>221</blue></RGB8></colorEntry>
+<colorEntry><colorName>Violet</colorName><RGB8><red>238</red><green>130</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Magenta (Fuchsia*)</colorName><RGB8><red>255</red><green>0</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Magenta 2</colorName><RGB8><red>238</red><green>0</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Magenta 3</colorName><RGB8><red>205</red><green>0</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Magenta 4 (Darkmagenta)</colorName><RGB8><red>139</red><green>0</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Purple*</colorName><RGB8><red>128</red><green>0</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumorchid</colorName><RGB8><red>186</red><green>85</green><blue>211</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumorchid 1</colorName><RGB8><red>224</red><green>102</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumorchid 2</colorName><RGB8><red>209</red><green>95</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumorchid 3</colorName><RGB8><red>180</red><green>82</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumorchid 4</colorName><RGB8><red>122</red><green>55</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkviolet</colorName><RGB8><red>148</red><green>0</green><blue>211</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorchid</colorName><RGB8><red>153</red><green>50</green><blue>204</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorchid 1</colorName><RGB8><red>191</red><green>62</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorchid 2</colorName><RGB8><red>178</red><green>58</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorchid 3</colorName><RGB8><red>154</red><green>50</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorchid 4</colorName><RGB8><red>104</red><green>34</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indigo</colorName><RGB8><red>75</red><green>0</green><blue>130</blue></RGB8></colorEntry>
+<colorEntry><colorName>Blueviolet</colorName><RGB8><red>138</red><green>43</green><blue>226</blue></RGB8></colorEntry>
+<colorEntry><colorName>Purple 1</colorName><RGB8><red>155</red><green>48</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Purple 2</colorName><RGB8><red>145</red><green>44</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Purple 3</colorName><RGB8><red>125</red><green>38</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Purple 4</colorName><RGB8><red>85</red><green>26</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumpurple</colorName><RGB8><red>147</red><green>112</green><blue>219</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumpurple 1</colorName><RGB8><red>171</red><green>130</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumpurple 2</colorName><RGB8><red>159</red><green>121</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumpurple 3</colorName><RGB8><red>137</red><green>104</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumpurple 4</colorName><RGB8><red>93</red><green>71</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkslateblue</colorName><RGB8><red>72</red><green>61</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightslateblue</colorName><RGB8><red>132</red><green>112</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumslateblue</colorName><RGB8><red>123</red><green>104</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slateblue</colorName><RGB8><red>106</red><green>90</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slateblue 1</colorName><RGB8><red>131</red><green>111</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slateblue 2</colorName><RGB8><red>122</red><green>103</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slateblue 3</colorName><RGB8><red>105</red><green>89</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slateblue 4</colorName><RGB8><red>71</red><green>60</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Ghostwhite</colorName><RGB8><red>248</red><green>248</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lavender</colorName><RGB8><red>230</red><green>230</green><blue>250</blue></RGB8></colorEntry>
+<colorEntry><colorName>Blue*</colorName><RGB8><red>0</red><green>0</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Blue 2</colorName><RGB8><red>0</red><green>0</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Blue 3 (Mediumblue)</colorName><RGB8><red>0</red><green>0</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Blue 4 (Darkblue)</colorName><RGB8><red>0</red><green>0</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Navy*</colorName><RGB8><red>0</red><green>0</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Midnightblue</colorName><RGB8><red>25</red><green>25</green><blue>112</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cobalt</colorName><RGB8><red>61</red><green>89</green><blue>171</blue></RGB8></colorEntry>
+<colorEntry><colorName>Royalblue</colorName><RGB8><red>65</red><green>105</green><blue>225</blue></RGB8></colorEntry>
+<colorEntry><colorName>Royalblue 1</colorName><RGB8><red>72</red><green>118</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Royalblue 2</colorName><RGB8><red>67</red><green>110</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Royalblue 3</colorName><RGB8><red>58</red><green>95</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Royalblue 4</colorName><RGB8><red>39</red><green>64</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cornflowerblue</colorName><RGB8><red>100</red><green>149</green><blue>237</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsteelblue</colorName><RGB8><red>176</red><green>196</green><blue>222</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsteelblue 1</colorName><RGB8><red>202</red><green>225</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsteelblue 2</colorName><RGB8><red>188</red><green>210</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsteelblue 3</colorName><RGB8><red>162</red><green>181</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsteelblue 4</colorName><RGB8><red>110</red><green>123</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightslategray</colorName><RGB8><red>119</red><green>136</green><blue>153</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slategray</colorName><RGB8><red>112</red><green>128</green><blue>144</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slategray 1</colorName><RGB8><red>198</red><green>226</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slategray 2</colorName><RGB8><red>185</red><green>211</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slategray 3</colorName><RGB8><red>159</red><green>182</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Slategray 4</colorName><RGB8><red>108</red><green>123</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Dodgerblue 1 (Dodgerblue)</colorName><RGB8><red>30</red><green>144</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Dodgerblue 2</colorName><RGB8><red>28</red><green>134</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Dodgerblue 3</colorName><RGB8><red>24</red><green>116</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Dodgerblue 4</colorName><RGB8><red>16</red><green>78</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Aliceblue</colorName><RGB8><red>240</red><green>248</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Steelblue</colorName><RGB8><red>70</red><green>130</green><blue>180</blue></RGB8></colorEntry>
+<colorEntry><colorName>Steelblue 1</colorName><RGB8><red>99</red><green>184</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Steelblue 2</colorName><RGB8><red>92</red><green>172</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Steelblue 3</colorName><RGB8><red>79</red><green>148</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Steelblue 4</colorName><RGB8><red>54</red><green>100</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightskyblue</colorName><RGB8><red>135</red><green>206</green><blue>250</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightskyblue 1</colorName><RGB8><red>176</red><green>226</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightskyblue 2</colorName><RGB8><red>164</red><green>211</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightskyblue 3</colorName><RGB8><red>141</red><green>182</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightskyblue 4</colorName><RGB8><red>96</red><green>123</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Skyblue 1</colorName><RGB8><red>135</red><green>206</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Skyblue 2</colorName><RGB8><red>126</red><green>192</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Skyblue 3</colorName><RGB8><red>108</red><green>166</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Skyblue 4</colorName><RGB8><red>74</red><green>112</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Skyblue</colorName><RGB8><red>135</red><green>206</green><blue>235</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deepskyblue 1 (Deepskyblue)</colorName><RGB8><red>0</red><green>191</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deepskyblue 2</colorName><RGB8><red>0</red><green>178</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deepskyblue 3</colorName><RGB8><red>0</red><green>154</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Deepskyblue 4</colorName><RGB8><red>0</red><green>104</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Peacock</colorName><RGB8><red>51</red><green>161</green><blue>201</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightblue</colorName><RGB8><red>173</red><green>216</green><blue>230</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightblue 1</colorName><RGB8><red>191</red><green>239</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightblue 2</colorName><RGB8><red>178</red><green>223</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightblue 3</colorName><RGB8><red>154</red><green>192</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightblue 4</colorName><RGB8><red>104</red><green>131</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Powderblue</colorName><RGB8><red>176</red><green>224</green><blue>230</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadetblue 1</colorName><RGB8><red>152</red><green>245</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadetblue 2</colorName><RGB8><red>142</red><green>229</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadetblue 3</colorName><RGB8><red>122</red><green>197</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadetblue 4</colorName><RGB8><red>83</red><green>134</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Turquoise 1</colorName><RGB8><red>0</red><green>245</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Turquoise 2</colorName><RGB8><red>0</red><green>229</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Turquoise 3</colorName><RGB8><red>0</red><green>197</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Turquoise 4</colorName><RGB8><red>0</red><green>134</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadetblue</colorName><RGB8><red>95</red><green>158</green><blue>160</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkturquoise</colorName><RGB8><red>0</red><green>206</green><blue>209</blue></RGB8></colorEntry>
+<colorEntry><colorName>Azure 1 (Azure)</colorName><RGB8><red>240</red><green>255</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Azure 2</colorName><RGB8><red>224</red><green>238</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Azure 3</colorName><RGB8><red>193</red><green>205</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Azure 4</colorName><RGB8><red>131</red><green>139</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightcyan 1 (Lightcyan)</colorName><RGB8><red>224</red><green>255</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightcyan 2</colorName><RGB8><red>209</red><green>238</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightcyan 3</colorName><RGB8><red>180</red><green>205</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightcyan 4</colorName><RGB8><red>122</red><green>139</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Paleturquoise 1</colorName><RGB8><red>187</red><green>255</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Paleturquoise 2 (Paleturquoise)</colorName><RGB8><red>174</red><green>238</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Paleturquoise 3</colorName><RGB8><red>150</red><green>205</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Paleturquoise 4</colorName><RGB8><red>102</red><green>139</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkslategray</colorName><RGB8><red>47</red><green>79</green><blue>79</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkslategray 1</colorName><RGB8><red>151</red><green>255</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkslategray 2</colorName><RGB8><red>141</red><green>238</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkslategray 3</colorName><RGB8><red>121</red><green>205</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkslategray 4</colorName><RGB8><red>82</red><green>139</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cyan / Aqua*</colorName><RGB8><red>0</red><green>255</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cyan 2</colorName><RGB8><red>0</red><green>238</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cyan 3</colorName><RGB8><red>0</red><green>205</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cyan 4 (Darkcyan)</colorName><RGB8><red>0</red><green>139</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Teal*</colorName><RGB8><red>0</red><green>128</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumturquoise</colorName><RGB8><red>72</red><green>209</green><blue>204</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightseagreen</colorName><RGB8><red>32</red><green>178</green><blue>170</blue></RGB8></colorEntry>
+<colorEntry><colorName>Manganeseblue</colorName><RGB8><red>3</red><green>168</green><blue>158</blue></RGB8></colorEntry>
+<colorEntry><colorName>Turquoise</colorName><RGB8><red>64</red><green>224</green><blue>208</blue></RGB8></colorEntry>
+<colorEntry><colorName>Coldgrey</colorName><RGB8><red>128</red><green>138</green><blue>135</blue></RGB8></colorEntry>
+<colorEntry><colorName>Turquoiseblue</colorName><RGB8><red>0</red><green>199</green><blue>140</blue></RGB8></colorEntry>
+<colorEntry><colorName>Aquamarine 1 (Aquamarine)</colorName><RGB8><red>127</red><green>255</green><blue>212</blue></RGB8></colorEntry>
+<colorEntry><colorName>Aquamarine 2</colorName><RGB8><red>118</red><green>238</green><blue>198</blue></RGB8></colorEntry>
+<colorEntry><colorName>Aquamarine 3 (Mediumaquamarine)</colorName><RGB8><red>102</red><green>205</green><blue>170</blue></RGB8></colorEntry>
+<colorEntry><colorName>Aquamarine 4</colorName><RGB8><red>69</red><green>139</green><blue>116</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumspringgreen</colorName><RGB8><red>0</red><green>250</green><blue>154</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mintcream</colorName><RGB8><red>245</red><green>255</green><blue>250</blue></RGB8></colorEntry>
+<colorEntry><colorName>Springgreen</colorName><RGB8><red>0</red><green>255</green><blue>127</blue></RGB8></colorEntry>
+<colorEntry><colorName>Springgreen 1</colorName><RGB8><red>0</red><green>238</green><blue>118</blue></RGB8></colorEntry>
+<colorEntry><colorName>Springgreen 2</colorName><RGB8><red>0</red><green>205</green><blue>102</blue></RGB8></colorEntry>
+<colorEntry><colorName>Springgreen 3</colorName><RGB8><red>0</red><green>139</green><blue>69</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mediumseagreen</colorName><RGB8><red>60</red><green>179</green><blue>113</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seagreen 1</colorName><RGB8><red>84</red><green>255</green><blue>159</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seagreen 2</colorName><RGB8><red>78</red><green>238</green><blue>148</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seagreen 3</colorName><RGB8><red>67</red><green>205</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seagreen 4 (Seagreen)</colorName><RGB8><red>46</red><green>139</green><blue>87</blue></RGB8></colorEntry>
+<colorEntry><colorName>Emeraldgreen</colorName><RGB8><red>0</red><green>201</green><blue>87</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mint</colorName><RGB8><red>189</red><green>252</green><blue>201</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cobaltgreen</colorName><RGB8><red>61</red><green>145</green><blue>64</blue></RGB8></colorEntry>
+<colorEntry><colorName>Honeydew 1 (Honeydew)</colorName><RGB8><red>240</red><green>255</green><blue>240</blue></RGB8></colorEntry>
+<colorEntry><colorName>Honeydew 2</colorName><RGB8><red>224</red><green>238</green><blue>224</blue></RGB8></colorEntry>
+<colorEntry><colorName>Honeydew 3</colorName><RGB8><red>193</red><green>205</green><blue>193</blue></RGB8></colorEntry>
+<colorEntry><colorName>Honeydew 4</colorName><RGB8><red>131</red><green>139</green><blue>131</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkseagreen</colorName><RGB8><red>143</red><green>188</green><blue>143</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkseagreen 1</colorName><RGB8><red>193</red><green>255</green><blue>193</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkseagreen 2</colorName><RGB8><red>180</red><green>238</green><blue>180</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkseagreen 3</colorName><RGB8><red>155</red><green>205</green><blue>155</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkseagreen 4</colorName><RGB8><red>105</red><green>139</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palegreen</colorName><RGB8><red>152</red><green>251</green><blue>152</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palegreen 1</colorName><RGB8><red>154</red><green>255</green><blue>154</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palegreen 2 (Lightgreen)</colorName><RGB8><red>144</red><green>238</green><blue>144</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palegreen 3</colorName><RGB8><red>124</red><green>205</green><blue>124</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palegreen 4</colorName><RGB8><red>84</red><green>139</green><blue>84</blue></RGB8></colorEntry>
+<colorEntry><colorName>Limegreen</colorName><RGB8><red>50</red><green>205</green><blue>50</blue></RGB8></colorEntry>
+<colorEntry><colorName>Forestgreen</colorName><RGB8><red>34</red><green>139</green><blue>34</blue></RGB8></colorEntry>
+<colorEntry><colorName>Green 1 (Lime*)</colorName><RGB8><red>0</red><green>255</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Green 2</colorName><RGB8><red>0</red><green>238</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Green 3</colorName><RGB8><red>0</red><green>205</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Green 4</colorName><RGB8><red>0</red><green>139</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Green*</colorName><RGB8><red>0</red><green>128</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgreen</colorName><RGB8><red>0</red><green>100</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sapgreen</colorName><RGB8><red>48</red><green>128</green><blue>20</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lawngreen</colorName><RGB8><red>124</red><green>252</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chartreuse 1 (Chartreuse)</colorName><RGB8><red>127</red><green>255</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chartreuse 2</colorName><RGB8><red>118</red><green>238</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chartreuse 3</colorName><RGB8><red>102</red><green>205</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chartreuse 4</colorName><RGB8><red>69</red><green>139</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Greenyellow</colorName><RGB8><red>173</red><green>255</green><blue>47</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkolivegreen 1</colorName><RGB8><red>202</red><green>255</green><blue>112</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkolivegreen 2</colorName><RGB8><red>188</red><green>238</green><blue>104</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkolivegreen 3</colorName><RGB8><red>162</red><green>205</green><blue>90</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkolivegreen 4</colorName><RGB8><red>110</red><green>139</green><blue>61</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkolivegreen</colorName><RGB8><red>85</red><green>107</green><blue>47</blue></RGB8></colorEntry>
+<colorEntry><colorName>Olivedrab</colorName><RGB8><red>107</red><green>142</green><blue>35</blue></RGB8></colorEntry>
+<colorEntry><colorName>Olivedrab 1</colorName><RGB8><red>192</red><green>255</green><blue>62</blue></RGB8></colorEntry>
+<colorEntry><colorName>Olivedrab 2</colorName><RGB8><red>179</red><green>238</green><blue>58</blue></RGB8></colorEntry>
+<colorEntry><colorName>Olivedrab 3 (Yellowgreen)</colorName><RGB8><red>154</red><green>205</green><blue>50</blue></RGB8></colorEntry>
+<colorEntry><colorName>Olivedrab 4</colorName><RGB8><red>105</red><green>139</green><blue>34</blue></RGB8></colorEntry>
+<colorEntry><colorName>Ivory 1 (Ivory)</colorName><RGB8><red>255</red><green>255</green><blue>240</blue></RGB8></colorEntry>
+<colorEntry><colorName>Ivory 2</colorName><RGB8><red>238</red><green>238</green><blue>224</blue></RGB8></colorEntry>
+<colorEntry><colorName>Ivory 3</colorName><RGB8><red>205</red><green>205</green><blue>193</blue></RGB8></colorEntry>
+<colorEntry><colorName>Ivory 4</colorName><RGB8><red>139</red><green>139</green><blue>131</blue></RGB8></colorEntry>
+<colorEntry><colorName>Beige</colorName><RGB8><red>245</red><green>245</green><blue>220</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightyellow 1 (Lightyellow)</colorName><RGB8><red>255</red><green>255</green><blue>224</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightyellow 2</colorName><RGB8><red>238</red><green>238</green><blue>209</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightyellow 3</colorName><RGB8><red>205</red><green>205</green><blue>180</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightyellow 4</colorName><RGB8><red>139</red><green>139</green><blue>122</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgoldenrodyellow</colorName><RGB8><red>250</red><green>250</green><blue>210</blue></RGB8></colorEntry>
+<colorEntry><colorName>Yellow 1 (Yellow*)</colorName><RGB8><red>255</red><green>255</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Yellow 2</colorName><RGB8><red>238</red><green>238</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Yellow 3</colorName><RGB8><red>205</red><green>205</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Yellow 4</colorName><RGB8><red>139</red><green>139</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Warmgrey</colorName><RGB8><red>128</red><green>128</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Olive*</colorName><RGB8><red>128</red><green>128</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkkhaki</colorName><RGB8><red>189</red><green>183</green><blue>107</blue></RGB8></colorEntry>
+<colorEntry><colorName>Khaki 1</colorName><RGB8><red>255</red><green>246</green><blue>143</blue></RGB8></colorEntry>
+<colorEntry><colorName>Khaki 2</colorName><RGB8><red>238</red><green>230</green><blue>133</blue></RGB8></colorEntry>
+<colorEntry><colorName>Khaki 3</colorName><RGB8><red>205</red><green>198</green><blue>115</blue></RGB8></colorEntry>
+<colorEntry><colorName>Khaki 4</colorName><RGB8><red>139</red><green>134</green><blue>78</blue></RGB8></colorEntry>
+<colorEntry><colorName>Khaki</colorName><RGB8><red>240</red><green>230</green><blue>140</blue></RGB8></colorEntry>
+<colorEntry><colorName>Palegoldenrod</colorName><RGB8><red>238</red><green>232</green><blue>170</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lemonchiffon 1 (Lemonchiffon)</colorName><RGB8><red>255</red><green>250</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lemonchiffon 2</colorName><RGB8><red>238</red><green>233</green><blue>191</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lemonchiffon 3</colorName><RGB8><red>205</red><green>201</green><blue>165</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lemonchiffon 4</colorName><RGB8><red>139</red><green>137</green><blue>112</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgoldenrod 1</colorName><RGB8><red>255</red><green>236</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgoldenrod 2</colorName><RGB8><red>238</red><green>220</green><blue>130</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgoldenrod 3</colorName><RGB8><red>205</red><green>190</green><blue>112</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgoldenrod 4</colorName><RGB8><red>139</red><green>129</green><blue>76</blue></RGB8></colorEntry>
+<colorEntry><colorName>Banana</colorName><RGB8><red>227</red><green>207</green><blue>87</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gold 1 (Gold)</colorName><RGB8><red>255</red><green>215</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gold 2</colorName><RGB8><red>238</red><green>201</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gold 3</colorName><RGB8><red>205</red><green>173</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gold 4</colorName><RGB8><red>139</red><green>117</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cornsilk 1 (Cornsilk)</colorName><RGB8><red>255</red><green>248</green><blue>220</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cornsilk 2</colorName><RGB8><red>238</red><green>232</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cornsilk 3</colorName><RGB8><red>205</red><green>200</green><blue>177</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cornsilk 4</colorName><RGB8><red>139</red><green>136</green><blue>120</blue></RGB8></colorEntry>
+<colorEntry><colorName>Goldenrod</colorName><RGB8><red>218</red><green>165</green><blue>32</blue></RGB8></colorEntry>
+<colorEntry><colorName>Goldenrod 1</colorName><RGB8><red>255</red><green>193</green><blue>37</blue></RGB8></colorEntry>
+<colorEntry><colorName>Goldenrod 2</colorName><RGB8><red>238</red><green>180</green><blue>34</blue></RGB8></colorEntry>
+<colorEntry><colorName>Goldenrod 3</colorName><RGB8><red>205</red><green>155</green><blue>29</blue></RGB8></colorEntry>
+<colorEntry><colorName>Goldenrod 4</colorName><RGB8><red>139</red><green>105</green><blue>20</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgoldenrod</colorName><RGB8><red>184</red><green>134</green><blue>11</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgoldenrod 1</colorName><RGB8><red>255</red><green>185</green><blue>15</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgoldenrod 2</colorName><RGB8><red>238</red><green>173</green><blue>14</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgoldenrod 3</colorName><RGB8><red>205</red><green>149</green><blue>12</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgoldenrod 4</colorName><RGB8><red>139</red><green>101</green><blue>8</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orange 1 (Orange)</colorName><RGB8><red>255</red><green>165</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orange 2</colorName><RGB8><red>238</red><green>154</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orange 3</colorName><RGB8><red>205</red><green>133</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orange 4</colorName><RGB8><red>139</red><green>90</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Floralwhite</colorName><RGB8><red>255</red><green>250</green><blue>240</blue></RGB8></colorEntry>
+<colorEntry><colorName>Oldlace</colorName><RGB8><red>253</red><green>245</green><blue>230</blue></RGB8></colorEntry>
+<colorEntry><colorName>Wheat</colorName><RGB8><red>245</red><green>222</green><blue>179</blue></RGB8></colorEntry>
+<colorEntry><colorName>Wheat 1</colorName><RGB8><red>255</red><green>231</green><blue>186</blue></RGB8></colorEntry>
+<colorEntry><colorName>Wheat 2</colorName><RGB8><red>238</red><green>216</green><blue>174</blue></RGB8></colorEntry>
+<colorEntry><colorName>Wheat 3</colorName><RGB8><red>205</red><green>186</green><blue>150</blue></RGB8></colorEntry>
+<colorEntry><colorName>Wheat 4</colorName><RGB8><red>139</red><green>126</green><blue>102</blue></RGB8></colorEntry>
+<colorEntry><colorName>Moccasin</colorName><RGB8><red>255</red><green>228</green><blue>181</blue></RGB8></colorEntry>
+<colorEntry><colorName>Papayawhip</colorName><RGB8><red>255</red><green>239</green><blue>213</blue></RGB8></colorEntry>
+<colorEntry><colorName>Blanchedalmond</colorName><RGB8><red>255</red><green>235</green><blue>205</blue></RGB8></colorEntry>
+<colorEntry><colorName>Navajowhite 1 (Navajowhite)</colorName><RGB8><red>255</red><green>222</green><blue>173</blue></RGB8></colorEntry>
+<colorEntry><colorName>Navajowhite 2</colorName><RGB8><red>238</red><green>207</green><blue>161</blue></RGB8></colorEntry>
+<colorEntry><colorName>Navajowhite 3</colorName><RGB8><red>205</red><green>179</green><blue>139</blue></RGB8></colorEntry>
+<colorEntry><colorName>Navajowhite 4</colorName><RGB8><red>139</red><green>121</green><blue>94</blue></RGB8></colorEntry>
+<colorEntry><colorName>Eggshell</colorName><RGB8><red>252</red><green>230</green><blue>201</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tan</colorName><RGB8><red>210</red><green>180</green><blue>140</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brick</colorName><RGB8><red>156</red><green>102</green><blue>31</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadmiumyellow</colorName><RGB8><red>255</red><green>153</green><blue>18</blue></RGB8></colorEntry>
+<colorEntry><colorName>Antiquewhite</colorName><RGB8><red>250</red><green>235</green><blue>215</blue></RGB8></colorEntry>
+<colorEntry><colorName>Antiquewhite 1</colorName><RGB8><red>255</red><green>239</green><blue>219</blue></RGB8></colorEntry>
+<colorEntry><colorName>Antiquewhite 2</colorName><RGB8><red>238</red><green>223</green><blue>204</blue></RGB8></colorEntry>
+<colorEntry><colorName>Antiquewhite 3</colorName><RGB8><red>205</red><green>192</green><blue>176</blue></RGB8></colorEntry>
+<colorEntry><colorName>Antiquewhite 4</colorName><RGB8><red>139</red><green>131</green><blue>120</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burlywood</colorName><RGB8><red>222</red><green>184</green><blue>135</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burlywood 1</colorName><RGB8><red>255</red><green>211</green><blue>155</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burlywood 2</colorName><RGB8><red>238</red><green>197</green><blue>145</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burlywood 3</colorName><RGB8><red>205</red><green>170</green><blue>125</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burlywood 4</colorName><RGB8><red>139</red><green>115</green><blue>85</blue></RGB8></colorEntry>
+<colorEntry><colorName>Bisque 1 (Bisque)</colorName><RGB8><red>255</red><green>228</green><blue>196</blue></RGB8></colorEntry>
+<colorEntry><colorName>Bisque 2</colorName><RGB8><red>238</red><green>213</green><blue>183</blue></RGB8></colorEntry>
+<colorEntry><colorName>Bisque 3</colorName><RGB8><red>205</red><green>183</green><blue>158</blue></RGB8></colorEntry>
+<colorEntry><colorName>Bisque 4</colorName><RGB8><red>139</red><green>125</green><blue>107</blue></RGB8></colorEntry>
+<colorEntry><colorName>Melon</colorName><RGB8><red>227</red><green>168</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Carrot</colorName><RGB8><red>237</red><green>145</green><blue>33</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorange</colorName><RGB8><red>255</red><green>140</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorange 1</colorName><RGB8><red>255</red><green>127</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorange 2</colorName><RGB8><red>238</red><green>118</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorange 3</colorName><RGB8><red>205</red><green>102</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkorange 4</colorName><RGB8><red>139</red><green>69</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orange</colorName><RGB8><red>255</red><green>128</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tan 1</colorName><RGB8><red>255</red><green>165</green><blue>79</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tan 2</colorName><RGB8><red>238</red><green>154</green><blue>73</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tan 3 (Peru)</colorName><RGB8><red>205</red><green>133</green><blue>63</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tan 4</colorName><RGB8><red>139</red><green>90</green><blue>43</blue></RGB8></colorEntry>
+<colorEntry><colorName>Linen</colorName><RGB8><red>250</red><green>240</green><blue>230</blue></RGB8></colorEntry>
+<colorEntry><colorName>Peachpuff 1 (Peachpuff)</colorName><RGB8><red>255</red><green>218</green><blue>185</blue></RGB8></colorEntry>
+<colorEntry><colorName>Peachpuff 2</colorName><RGB8><red>238</red><green>203</green><blue>173</blue></RGB8></colorEntry>
+<colorEntry><colorName>Peachpuff 3</colorName><RGB8><red>205</red><green>175</green><blue>149</blue></RGB8></colorEntry>
+<colorEntry><colorName>Peachpuff 4</colorName><RGB8><red>139</red><green>119</green><blue>101</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seashell 1 (Seashell)</colorName><RGB8><red>255</red><green>245</green><blue>238</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seashell 2</colorName><RGB8><red>238</red><green>229</green><blue>222</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seashell 3</colorName><RGB8><red>205</red><green>197</green><blue>191</blue></RGB8></colorEntry>
+<colorEntry><colorName>Seashell 4</colorName><RGB8><red>139</red><green>134</green><blue>130</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sandybrown</colorName><RGB8><red>244</red><green>164</green><blue>96</blue></RGB8></colorEntry>
+<colorEntry><colorName>Rawsienna</colorName><RGB8><red>199</red><green>97</green><blue>20</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chocolate</colorName><RGB8><red>210</red><green>105</green><blue>30</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chocolate 1</colorName><RGB8><red>255</red><green>127</green><blue>36</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chocolate 2</colorName><RGB8><red>238</red><green>118</green><blue>33</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chocolate 3</colorName><RGB8><red>205</red><green>102</green><blue>29</blue></RGB8></colorEntry>
+<colorEntry><colorName>Chocolate 4 (Saddlebrown)</colorName><RGB8><red>139</red><green>69</green><blue>19</blue></RGB8></colorEntry>
+<colorEntry><colorName>Ivoryblack</colorName><RGB8><red>41</red><green>36</green><blue>33</blue></RGB8></colorEntry>
+<colorEntry><colorName>Flesh</colorName><RGB8><red>255</red><green>125</green><blue>64</blue></RGB8></colorEntry>
+<colorEntry><colorName>Cadmiumorange</colorName><RGB8><red>255</red><green>97</green><blue>3</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burntsienna</colorName><RGB8><red>138</red><green>54</green><blue>15</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sienna</colorName><RGB8><red>160</red><green>82</green><blue>45</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sienna 1</colorName><RGB8><red>255</red><green>130</green><blue>71</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sienna 2</colorName><RGB8><red>238</red><green>121</green><blue>66</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sienna 3</colorName><RGB8><red>205</red><green>104</green><blue>57</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sienna 4</colorName><RGB8><red>139</red><green>71</green><blue>38</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsalmon 1 (Lightsalmon)</colorName><RGB8><red>255</red><green>160</green><blue>122</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsalmon 2</colorName><RGB8><red>238</red><green>149</green><blue>114</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsalmon 3</colorName><RGB8><red>205</red><green>129</green><blue>98</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightsalmon 4</colorName><RGB8><red>139</red><green>87</green><blue>66</blue></RGB8></colorEntry>
+<colorEntry><colorName>Coral</colorName><RGB8><red>255</red><green>127</green><blue>80</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orangered 1 (Orangered)</colorName><RGB8><red>255</red><green>69</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orangered 2</colorName><RGB8><red>238</red><green>64</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orangered 3</colorName><RGB8><red>205</red><green>55</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Orangered 4</colorName><RGB8><red>139</red><green>37</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sepia</colorName><RGB8><red>94</red><green>38</green><blue>18</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darksalmon</colorName><RGB8><red>233</red><green>150</green><blue>122</blue></RGB8></colorEntry>
+<colorEntry><colorName>Salmon 1</colorName><RGB8><red>255</red><green>140</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Salmon 2</colorName><RGB8><red>238</red><green>130</green><blue>98</blue></RGB8></colorEntry>
+<colorEntry><colorName>Salmon 3</colorName><RGB8><red>205</red><green>112</green><blue>84</blue></RGB8></colorEntry>
+<colorEntry><colorName>Salmon 4</colorName><RGB8><red>139</red><green>76</green><blue>57</blue></RGB8></colorEntry>
+<colorEntry><colorName>Coral 1</colorName><RGB8><red>255</red><green>114</green><blue>86</blue></RGB8></colorEntry>
+<colorEntry><colorName>Coral 2</colorName><RGB8><red>238</red><green>106</green><blue>80</blue></RGB8></colorEntry>
+<colorEntry><colorName>Coral 3</colorName><RGB8><red>205</red><green>91</green><blue>69</blue></RGB8></colorEntry>
+<colorEntry><colorName>Coral 4</colorName><RGB8><red>139</red><green>62</green><blue>47</blue></RGB8></colorEntry>
+<colorEntry><colorName>Burntumber</colorName><RGB8><red>138</red><green>51</green><blue>36</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tomato 1 (Tomato)</colorName><RGB8><red>255</red><green>99</green><blue>71</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tomato 2</colorName><RGB8><red>238</red><green>92</green><blue>66</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tomato 3</colorName><RGB8><red>205</red><green>79</green><blue>57</blue></RGB8></colorEntry>
+<colorEntry><colorName>Tomato 4</colorName><RGB8><red>139</red><green>54</green><blue>38</blue></RGB8></colorEntry>
+<colorEntry><colorName>Salmon</colorName><RGB8><red>250</red><green>128</green><blue>114</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mistyrose 1 (Mistyrose)</colorName><RGB8><red>255</red><green>228</green><blue>225</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mistyrose 2</colorName><RGB8><red>238</red><green>213</green><blue>210</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mistyrose 3</colorName><RGB8><red>205</red><green>183</green><blue>181</blue></RGB8></colorEntry>
+<colorEntry><colorName>Mistyrose 4</colorName><RGB8><red>139</red><green>125</green><blue>123</blue></RGB8></colorEntry>
+<colorEntry><colorName>Snow 1 (Snow)</colorName><RGB8><red>255</red><green>250</green><blue>250</blue></RGB8></colorEntry>
+<colorEntry><colorName>Snow 2</colorName><RGB8><red>238</red><green>233</green><blue>233</blue></RGB8></colorEntry>
+<colorEntry><colorName>Snow 3</colorName><RGB8><red>205</red><green>201</green><blue>201</blue></RGB8></colorEntry>
+<colorEntry><colorName>Snow 4</colorName><RGB8><red>139</red><green>137</green><blue>137</blue></RGB8></colorEntry>
+<colorEntry><colorName>Rosybrown</colorName><RGB8><red>188</red><green>143</green><blue>143</blue></RGB8></colorEntry>
+<colorEntry><colorName>Rosybrown 1</colorName><RGB8><red>255</red><green>193</green><blue>193</blue></RGB8></colorEntry>
+<colorEntry><colorName>Rosybrown 2</colorName><RGB8><red>238</red><green>180</green><blue>180</blue></RGB8></colorEntry>
+<colorEntry><colorName>Rosybrown 3</colorName><RGB8><red>205</red><green>155</green><blue>155</blue></RGB8></colorEntry>
+<colorEntry><colorName>Rosybrown 4</colorName><RGB8><red>139</red><green>105</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightcoral</colorName><RGB8><red>240</red><green>128</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indianred</colorName><RGB8><red>205</red><green>92</green><blue>92</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indianred 1</colorName><RGB8><red>255</red><green>106</green><blue>106</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indianred 2</colorName><RGB8><red>238</red><green>99</green><blue>99</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indianred 4</colorName><RGB8><red>139</red><green>58</green><blue>58</blue></RGB8></colorEntry>
+<colorEntry><colorName>Indianred 3</colorName><RGB8><red>205</red><green>85</green><blue>85</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brown</colorName><RGB8><red>165</red><green>42</green><blue>42</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brown 1</colorName><RGB8><red>255</red><green>64</green><blue>64</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brown 2</colorName><RGB8><red>238</red><green>59</green><blue>59</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brown 3</colorName><RGB8><red>205</red><green>51</green><blue>51</blue></RGB8></colorEntry>
+<colorEntry><colorName>Brown 4</colorName><RGB8><red>139</red><green>35</green><blue>35</blue></RGB8></colorEntry>
+<colorEntry><colorName>Firebrick</colorName><RGB8><red>178</red><green>34</green><blue>34</blue></RGB8></colorEntry>
+<colorEntry><colorName>Firebrick 1</colorName><RGB8><red>255</red><green>48</green><blue>48</blue></RGB8></colorEntry>
+<colorEntry><colorName>Firebrick 2</colorName><RGB8><red>238</red><green>44</green><blue>44</blue></RGB8></colorEntry>
+<colorEntry><colorName>Firebrick 3</colorName><RGB8><red>205</red><green>38</green><blue>38</blue></RGB8></colorEntry>
+<colorEntry><colorName>Firebrick 4</colorName><RGB8><red>139</red><green>26</green><blue>26</blue></RGB8></colorEntry>
+<colorEntry><colorName>Red 1 (Red*)</colorName><RGB8><red>255</red><green>0</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Red 2</colorName><RGB8><red>238</red><green>0</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Red 3</colorName><RGB8><red>205</red><green>0</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Red 4 (Darkred)</colorName><RGB8><red>139</red><green>0</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Maroon*</colorName><RGB8><red>128</red><green>0</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Beet</colorName><RGB8><red>142</red><green>56</green><blue>142</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Slateblue</colorName><RGB8><red>113</red><green>113</green><blue>198</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Lightblue</colorName><RGB8><red>125</red><green>158</green><blue>192</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Teal</colorName><RGB8><red>56</red><green>142</green><blue>142</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Chartreuse</colorName><RGB8><red>113</red><green>198</green><blue>113</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Olivedrab</colorName><RGB8><red>142</red><green>142</green><blue>56</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Brightgray</colorName><RGB8><red>197</red><green>193</green><blue>170</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Salmon</colorName><RGB8><red>198</red><green>113</green><blue>113</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Darkgray</colorName><RGB8><red>85</red><green>85</green><blue>85</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 12</colorName><RGB8><red>30</red><green>30</green><blue>30</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 16</colorName><RGB8><red>40</red><green>40</green><blue>40</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 32</colorName><RGB8><red>81</red><green>81</green><blue>81</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 36</colorName><RGB8><red>91</red><green>91</green><blue>91</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 52</colorName><RGB8><red>132</red><green>132</green><blue>132</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 56</colorName><RGB8><red>142</red><green>142</green><blue>142</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Lightgray</colorName><RGB8><red>170</red><green>170</green><blue>170</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 72</colorName><RGB8><red>183</red><green>183</green><blue>183</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 76</colorName><RGB8><red>193</red><green>193</green><blue>193</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 92</colorName><RGB8><red>234</red><green>234</green><blue>234</blue></RGB8></colorEntry>
+<colorEntry><colorName>Sgi Gray 96</colorName><RGB8><red>244</red><green>244</green><blue>244</blue></RGB8></colorEntry>
+<colorEntry><colorName>White*</colorName><RGB8><red>255</red><green>255</green><blue>255</blue></RGB8></colorEntry>
+<colorEntry><colorName>White Smoke (Gray 96)</colorName><RGB8><red>245</red><green>245</green><blue>245</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gainsboro</colorName><RGB8><red>220</red><green>220</green><blue>220</blue></RGB8></colorEntry>
+<colorEntry><colorName>Lightgrey</colorName><RGB8><red>211</red><green>211</green><blue>211</blue></RGB8></colorEntry>
+<colorEntry><colorName>Silver*</colorName><RGB8><red>192</red><green>192</green><blue>192</blue></RGB8></colorEntry>
+<colorEntry><colorName>Darkgray</colorName><RGB8><red>169</red><green>169</green><blue>169</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray*</colorName><RGB8><red>128</red><green>128</green><blue>128</blue></RGB8></colorEntry>
+<colorEntry><colorName>Dimgray (Gray 42)</colorName><RGB8><red>105</red><green>105</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Black*</colorName><RGB8><red>0</red><green>0</green><blue>0</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 99</colorName><RGB8><red>252</red><green>252</green><blue>252</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 98</colorName><RGB8><red>250</red><green>250</green><blue>250</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 97</colorName><RGB8><red>247</red><green>247</green><blue>247</blue></RGB8></colorEntry>
+<colorEntry><colorName>White Smoke (Gray 96)</colorName><RGB8><red>245</red><green>245</green><blue>245</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 95</colorName><RGB8><red>242</red><green>242</green><blue>242</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 94</colorName><RGB8><red>240</red><green>240</green><blue>240</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 93</colorName><RGB8><red>237</red><green>237</green><blue>237</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 92</colorName><RGB8><red>235</red><green>235</green><blue>235</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 91</colorName><RGB8><red>232</red><green>232</green><blue>232</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 90</colorName><RGB8><red>229</red><green>229</green><blue>229</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 89</colorName><RGB8><red>227</red><green>227</green><blue>227</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 88</colorName><RGB8><red>224</red><green>224</green><blue>224</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 87</colorName><RGB8><red>222</red><green>222</green><blue>222</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 86</colorName><RGB8><red>219</red><green>219</green><blue>219</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 85</colorName><RGB8><red>217</red><green>217</green><blue>217</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 84</colorName><RGB8><red>214</red><green>214</green><blue>214</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 83</colorName><RGB8><red>212</red><green>212</green><blue>212</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 82</colorName><RGB8><red>209</red><green>209</green><blue>209</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 81</colorName><RGB8><red>207</red><green>207</green><blue>207</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 80</colorName><RGB8><red>204</red><green>204</green><blue>204</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 79</colorName><RGB8><red>201</red><green>201</green><blue>201</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 78</colorName><RGB8><red>199</red><green>199</green><blue>199</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 77</colorName><RGB8><red>196</red><green>196</green><blue>196</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 76</colorName><RGB8><red>194</red><green>194</green><blue>194</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 75</colorName><RGB8><red>191</red><green>191</green><blue>191</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 74</colorName><RGB8><red>189</red><green>189</green><blue>189</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 73</colorName><RGB8><red>186</red><green>186</green><blue>186</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 72</colorName><RGB8><red>184</red><green>184</green><blue>184</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 71</colorName><RGB8><red>181</red><green>181</green><blue>181</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 70</colorName><RGB8><red>179</red><green>179</green><blue>179</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 69</colorName><RGB8><red>176</red><green>176</green><blue>176</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 68</colorName><RGB8><red>173</red><green>173</green><blue>173</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 67</colorName><RGB8><red>171</red><green>171</green><blue>171</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 66</colorName><RGB8><red>168</red><green>168</green><blue>168</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 65</colorName><RGB8><red>166</red><green>166</green><blue>166</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 64</colorName><RGB8><red>163</red><green>163</green><blue>163</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 63</colorName><RGB8><red>161</red><green>161</green><blue>161</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 62</colorName><RGB8><red>158</red><green>158</green><blue>158</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 61</colorName><RGB8><red>156</red><green>156</green><blue>156</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 60</colorName><RGB8><red>153</red><green>153</green><blue>153</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 59</colorName><RGB8><red>150</red><green>150</green><blue>150</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 58</colorName><RGB8><red>148</red><green>148</green><blue>148</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 57</colorName><RGB8><red>145</red><green>145</green><blue>145</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 56</colorName><RGB8><red>143</red><green>143</green><blue>143</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 55</colorName><RGB8><red>140</red><green>140</green><blue>140</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 54</colorName><RGB8><red>138</red><green>138</green><blue>138</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 53</colorName><RGB8><red>135</red><green>135</green><blue>135</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 52</colorName><RGB8><red>133</red><green>133</green><blue>133</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 51</colorName><RGB8><red>130</red><green>130</green><blue>130</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 50</colorName><RGB8><red>127</red><green>127</green><blue>127</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 49</colorName><RGB8><red>125</red><green>125</green><blue>125</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 48</colorName><RGB8><red>122</red><green>122</green><blue>122</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 47</colorName><RGB8><red>120</red><green>120</green><blue>120</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 46</colorName><RGB8><red>117</red><green>117</green><blue>117</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 45</colorName><RGB8><red>115</red><green>115</green><blue>115</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 44</colorName><RGB8><red>112</red><green>112</green><blue>112</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 43</colorName><RGB8><red>110</red><green>110</green><blue>110</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 42</colorName><RGB8><red>107</red><green>107</green><blue>107</blue></RGB8></colorEntry>
+<colorEntry><colorName>Dimgray (Gray 42)</colorName><RGB8><red>105</red><green>105</green><blue>105</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 40</colorName><RGB8><red>102</red><green>102</green><blue>102</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 39</colorName><RGB8><red>99</red><green>99</green><blue>99</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 38</colorName><RGB8><red>97</red><green>97</green><blue>97</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 37</colorName><RGB8><red>94</red><green>94</green><blue>94</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 36</colorName><RGB8><red>92</red><green>92</green><blue>92</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 35</colorName><RGB8><red>89</red><green>89</green><blue>89</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 34</colorName><RGB8><red>87</red><green>87</green><blue>87</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 33</colorName><RGB8><red>84</red><green>84</green><blue>84</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 32</colorName><RGB8><red>82</red><green>82</green><blue>82</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 31</colorName><RGB8><red>79</red><green>79</green><blue>79</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 30</colorName><RGB8><red>77</red><green>77</green><blue>77</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 29</colorName><RGB8><red>74</red><green>74</green><blue>74</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 28</colorName><RGB8><red>71</red><green>71</green><blue>71</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 27</colorName><RGB8><red>69</red><green>69</green><blue>69</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 26</colorName><RGB8><red>66</red><green>66</green><blue>66</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 25</colorName><RGB8><red>64</red><green>64</green><blue>64</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 24</colorName><RGB8><red>61</red><green>61</green><blue>61</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 23</colorName><RGB8><red>59</red><green>59</green><blue>59</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 22</colorName><RGB8><red>56</red><green>56</green><blue>56</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 21</colorName><RGB8><red>54</red><green>54</green><blue>54</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 20</colorName><RGB8><red>51</red><green>51</green><blue>51</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 19</colorName><RGB8><red>48</red><green>48</green><blue>48</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 18</colorName><RGB8><red>46</red><green>46</green><blue>46</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 17</colorName><RGB8><red>43</red><green>43</green><blue>43</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 16</colorName><RGB8><red>41</red><green>41</green><blue>41</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 15</colorName><RGB8><red>38</red><green>38</green><blue>38</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 14</colorName><RGB8><red>36</red><green>36</green><blue>36</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 13</colorName><RGB8><red>33</red><green>33</green><blue>33</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 12</colorName><RGB8><red>31</red><green>31</green><blue>31</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 11</colorName><RGB8><red>28</red><green>28</green><blue>28</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 10</colorName><RGB8><red>26</red><green>26</green><blue>26</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 9</colorName><RGB8><red>23</red><green>23</green><blue>23</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 8</colorName><RGB8><red>20</red><green>20</green><blue>20</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 7</colorName><RGB8><red>18</red><green>18</green><blue>18</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 6</colorName><RGB8><red>15</red><green>15</green><blue>15</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 5</colorName><RGB8><red>13</red><green>13</green><blue>13</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 4</colorName><RGB8><red>10</red><green>10</green><blue>10</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 3</colorName><RGB8><red>8</red><green>8</green><blue>8</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 2</colorName><RGB8><red>5</red><green>5</green><blue>5</blue></RGB8></colorEntry>
+<colorEntry><colorName>Gray 1</colorName><RGB8><red>3</red><green>3</green><blue>3</blue></RGB8></colorEntry>
+</colorPage>
+</colorBook>

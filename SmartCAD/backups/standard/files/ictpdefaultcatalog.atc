@@ -1,0 +1,5496 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Catalog FileRevision="1.2.5" Revision="1.0.1">
+
+  <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+
+  <ItemID idValue="{6442ECC1-5F16-49C3-B89E-3444B89C34B7}"/>
+
+  <Properties>
+    <ItemName>Tool Palettes Window</ItemName>
+  </Properties>
+
+  <Source/>
+
+  <Palettes>
+    <Palette Revision="1.2.1">
+      <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+      <ItemID idValue="{tp-modify}"/>
+      <Properties>
+        <ItemName resource="48052"/>
+        <Images/>
+      </Properties>
+      <Source/>
+      <Tools>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{move}"/>
+          <Properties>
+            <ItemName resource="28697"/>
+            <Images>
+              <Image resource="128">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="417">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28698"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="FALSE" value="DASHED2" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="FALSE" value="35" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_MOVE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{copyob}"/>
+          <Properties>
+            <ItemName resource="28700"/>
+            <Images>
+              <Image resource="119">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="303">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28701"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_COPY</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{addselected}"/>
+          <Properties>
+            <ItemName resource="36392"/>
+            <Images>
+              <Image resource="398">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="415">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="36393"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ADDSELECTED</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{offset}"/>
+          <Properties>
+            <ItemName resource="28703"/>
+            <Images>
+              <Image resource="129">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="422">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28704"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_OFFSET</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{scale}"/>
+          <Properties>
+            <ItemName resource="28706"/>
+            <Images>
+              <Image resource="132">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="459">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28707"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_SCALE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{erase}"/>
+          <Properties>
+            <ItemName resource="28538"/>
+            <Images>
+              <Image resource="790">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="791">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28539"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_DELETE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{rotate}"/>
+          <Properties>
+            <ItemName resource="28709"/>
+            <Images>
+              <Image resource="131">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="457">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28710"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ROTATE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{rotate3d}"/>
+          <Properties>
+            <ItemName resource="28711"/>
+            <Images>
+              <Image resource="1701">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1704">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28712"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ROTATE3D</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{mirror}"/>
+          <Properties>
+            <ItemName resource="28714"/>
+            <Images>
+              <Image resource="127">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="416">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28715"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_MIRROR</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{mir3d}"/>
+          <Properties>
+            <ItemName resource="28717"/>
+            <Images>
+              <Image resource="1086">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1087">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28718"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_MIRROR3D</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{arrayrect}"/>
+          <Properties>
+            <ItemName resource="36454"/>
+            <Images>
+              <Image resource="61897">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="61898">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="36465"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ARRAYRECT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{arraypolar}"/>
+          <Properties>
+            <ItemName resource="36466"/>
+            <Images>
+              <Image resource="61899">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="61900">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="36467"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ARRAYPOLAR</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{arraypath}"/>
+          <Properties>
+            <ItemName resource="36469"/>
+            <Images>
+              <Image resource="61901">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="61902">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="36470"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ARRAYPATH</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{arrayedit}"/>
+          <Properties>
+            <ItemName resource="36473"/>
+            <Images>
+              <Image resource="61963">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="61964">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="36474"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ARRAYEDIT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{bre2pt}"/>
+          <Properties>
+            <ItemName resource="28725"/>
+            <Images>
+              <Image resource="877">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="306">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28726"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_BREAK</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{breakatpoint}"/>
+          <Properties>
+            <ItemName resource="39792"/>
+            <Images>
+              <Image resource="535">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="536">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29482"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_BREAKATPOINT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{join}"/>
+          <Properties>
+            <ItemName resource="28727"/>
+            <Images>
+              <Image resource="1523">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1526">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28728"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_JOIN</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{trim}"/>
+          <Properties>
+            <ItemName resource="28730"/>
+            <Images>
+              <Image resource="268">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="477">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28731"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TRIM</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{reverse2}"/>
+          <Properties>
+            <ItemName resource="36483"/>
+            <Images>
+              <Image resource="533">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="534">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="37898"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_REVERSE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{flatten}"/>
+          <Properties>
+            <ItemName resource="28732"/>
+            <Images>
+              <Image resource="1522">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1525">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28733"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_FLATTEN</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{align}"/>
+          <Properties>
+            <ItemName resource="29778"/>
+            <Images>
+              <Image resource="2002">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="2004">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29779"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_ALIGN</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{extend}"/>
+          <Properties>
+            <ItemName resource="28759"/>
+            <Images>
+              <Image resource="270">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="397">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28760"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_EXTEND</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{length}"/>
+          <Properties>
+            <ItemName resource="28762"/>
+            <Images>
+              <Image resource="125">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="408">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28763"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_LENGTHEN</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{stretc}"/>
+          <Properties>
+            <ItemName resource="28765"/>
+            <Images>
+              <Image resource="272">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="468">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28766"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_STRETCH</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{fillet}"/>
+          <Properties>
+            <ItemName resource="28777"/>
+            <Images>
+              <Image resource="124">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="400">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28778"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_FILLET</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{chamfe}"/>
+          <Properties>
+            <ItemName resource="28774"/>
+            <Images>
+              <Image resource="638">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="308">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28775"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_CHAMFER</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{pedit}"/>
+          <Properties>
+            <ItemName resource="28744"/>
+            <Images>
+              <Image resource="130">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="462">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28745"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_EDITPLINE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{splinedit}"/>
+          <Properties>
+            <ItemName resource="30036"/>
+            <Images>
+              <Image resource="3555">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="3554">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30037"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_SPLINEDIT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{texedi}"/>
+          <Properties>
+            <ItemName resource="28747"/>
+            <Images>
+              <Image resource="1680">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1681">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28748"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TEXTEDIT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{explod}"/>
+          <Properties>
+            <ItemName resource="28750"/>
+            <Images>
+              <Image resource="123">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="396">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28751"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_EXPLODE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{xplode}"/>
+          <Properties>
+            <ItemName resource="30411"/>
+            <Images>
+              <Image resource="1110">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1133">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30412"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_XPLODE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{change}"/>
+          <Properties>
+            <ItemName resource="28753"/>
+            <Images>
+              <Image resource="120">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="309">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28754"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_CHANGE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{chspace}"/>
+          <Properties>
+            <ItemName resource="30107"/>
+            <Images>
+              <Image resource="6489">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="6490">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30108"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_CHSPACE</Macro>
+            </Command>
+          </Data>
+        </Tool>
+      </Tools>
+    </Palette>
+    <Palette Revision="1.0.9">
+      <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+      <ItemID idValue="{tp-inquiry}"/>
+      <Properties>
+        <ItemName resource="48055"/>
+        <Images/>
+      </Properties>
+      <Source/>
+      <Tools>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{dist}"/>
+          <Properties>
+            <ItemName resource="28897"/>
+            <Images>
+              <Image resource="179">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="383">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28898"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_DIST</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{area}"/>
+          <Properties>
+            <ItemName resource="28900"/>
+            <Images>
+              <Image resource="183">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="297">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28901"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_AREA</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{id}"/>
+          <Properties>
+            <ItemName resource="28903"/>
+            <Images>
+              <Image resource="180">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="405">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28904"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_IDPOINT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{itc-separator-0014400}"/>
+          <Properties>
+            <Images/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>4</ToolType>
+          <Data/>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_ALL</Visibility>
+          <ItemID idValue="{list}"/>
+          <Properties>
+            <ItemName resource="28906"/>
+            <Images>
+              <Image resource="181">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="411">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28907"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_LIST</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{setvar}"/>
+          <Properties>
+            <ItemName resource="30116"/>
+            <Images>
+              <Image resource="194">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="461">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30117"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_SETVAR</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{status}"/>
+          <Properties>
+            <ItemName resource="28908"/>
+            <Images>
+              <Image resource="182">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="467">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28909"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_STATUS</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{time}"/>
+          <Properties>
+            <ItemName resource="28910"/>
+            <Images>
+              <Image resource="178">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="474">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="28911"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TIME</Macro>
+            </Command>
+          </Data>
+        </Tool>
+      </Tools>
+    </Palette>
+    <Palette Revision="1.0.9">
+      <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+      <ItemID idValue="{tp-view}"/>
+      <Properties>
+        <ItemName resource="48059"/>
+        <Images/>
+      </Properties>
+      <Source/>
+      <Tools>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{view}"/>
+          <Properties>
+            <ItemName resource="29096"/>
+            <Images>
+              <Image resource="79">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="80">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29097"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_VIEW</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{viewctl}"/>
+          <Properties>
+            <ItemName resource="29086"/>
+            <Images>
+              <Image resource="1443">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1441">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29087"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_VIEWCTL</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vietop}"/>
+          <Properties>
+            <ItemName resource="29091"/>
+            <Images>
+              <Image resource="230">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="444">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29092"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_PLAN</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{camera}"/>
+          <Properties>
+            <ItemName resource="30852"/>
+            <Images>
+              <Image resource="2168">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="2170">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30853"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_CAMERA</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{itc-separator-0014752}"/>
+          <Properties>
+            <Images/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>4</ToolType>
+          <Data/>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vietop8}"/>
+          <Properties>
+            <ItemName resource="30291"/>
+            <Images>
+              <Image resource="2033">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4749">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29264"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_-VIEW;_Top</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{viefro}"/>
+          <Properties>
+            <ItemName resource="30292"/>
+            <Images>
+              <Image resource="2034">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4742">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29266"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_-VIEW;_Front</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vierig}"/>
+          <Properties>
+            <ItemName resource="30293"/>
+            <Images>
+              <Image resource="2035">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4748">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29268"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_-VIEW;_Right</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vielef}"/>
+          <Properties>
+            <ItemName resource="30294"/>
+            <Images>
+              <Image resource="2036">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4747">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29270"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_-VIEW;_Left</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{viebac}"/>
+          <Properties>
+            <ItemName resource="30295"/>
+            <Images>
+              <Image resource="2037">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4740">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29272"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_-VIEW;_Back</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{viebot}"/>
+          <Properties>
+            <ItemName resource="30296"/>
+            <Images>
+              <Image resource="2038">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4741">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29274"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_-VIEW;_Bottom</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="0.0.0">
+          <Visibility>CUI_DEFAULT</Visibility>
+          <ItemID idValue="itc-tool0T1J7NB8S8"/>
+          <Properties/>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>4</ToolType>
+          <Data/>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vieswi}"/>
+          <Properties>
+            <ItemName resource="30297"/>
+            <Images>
+              <Image resource="4751">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4744">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29278"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_VIEWPOINT;-1,-1,1</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{viesei}"/>
+          <Properties>
+            <ItemName resource="30298"/>
+            <Images>
+              <Image resource="4753">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4746">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29276"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_VIEWPOINT;1,-1,1</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vienei}"/>
+          <Properties>
+            <ItemName resource="30299"/>
+            <Images>
+              <Image resource="4752">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4745">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29280"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_VIEWPOINT;1,1,1</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{vienwi}"/>
+          <Properties>
+            <ItemName resource="30300"/>
+            <Images>
+              <Image resource="4750">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="4743">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29282"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_VIEWPOINT;-1,1,1</Macro>
+            </Command>
+          </Data>
+        </Tool>
+      </Tools>
+    </Palette>
+    <Palette Revision="1.0.9">
+      <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+      <ItemID idValue="{tp-3dorbit}"/>
+      <Properties>
+        <ItemName resource="39131"/>
+        <Images/>
+      </Properties>
+      <Source/>
+      <Tools>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{3dorbit}"/>
+          <Properties>
+            <ItemName resource="30320"/>
+            <Images>
+              <Image resource="11662">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11652">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39187"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_3DORBIT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{3dforbit}"/>
+          <Properties>
+            <ItemName resource="30321"/>
+            <Images>
+              <Image resource="1935">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1914">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39190"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_3DFORBIT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{3dcorbit}"/>
+          <Properties>
+            <ItemName resource="30322"/>
+            <Images>
+              <Image resource="11657">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11651">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39193"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_3DCORBIT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{rtrotx}"/>
+          <Properties>
+            <ItemName resource="29756"/>
+            <Images>
+              <Image resource="1936">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1915">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29757"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_RTROTX</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{rtroty}"/>
+          <Properties>
+            <ItemName resource="29758"/>
+            <Images>
+              <Image resource="1937">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1931">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29759"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_RTROTY</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{rtrotz}"/>
+          <Properties>
+            <ItemName resource="29760"/>
+            <Images>
+              <Image resource="1938">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="1932">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="29761"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>'_RTROTZ</Macro>
+            </Command>
+          </Data>
+        </Tool>
+      </Tools>
+    </Palette>
+    <Palette Revision="1.1.7">
+      <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+      <ItemID idValue="{tp-draworder}"/>
+      <Properties>
+        <ItemName resource="48087"/>
+        <Images/>
+      </Properties>
+      <Source/>
+      <Tools>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworderfront}"/>
+          <Properties>
+            <ItemName resource="28740"/>
+            <Images>
+              <Image resource="3558">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="3560">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30089"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_AI_DRAWORDER;_FRONT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworderback}"/>
+          <Properties>
+            <ItemName resource="29084"/>
+            <Images>
+              <Image resource="3562">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="3564">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30091"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_AI_DRAWORDER;_BACK</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworderabove}"/>
+          <Properties>
+            <ItemName resource="29150"/>
+            <Images>
+              <Image resource="3566">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="3568">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30093"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_AI_DRAWORDER;_ABOVE;\</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworderunder}"/>
+          <Properties>
+            <ItemName resource="29158"/>
+            <Images>
+              <Image resource="3570">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="3572">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="30095"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_AI_DRAWORDER;_UNDER;\</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{itc-separator-0014753}"/>
+          <Properties>
+            <Images/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>4</ToolType>
+          <Data/>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworder_hatch_back}"/>
+          <Properties>
+            <ItemName resource="30323"/>
+            <Images>
+              <Image resource="11664">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11665">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39283"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_HATCHTOBACK</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworder_text_front}"/>
+          <Properties>
+            <ItemName resource="30324"/>
+            <Images>
+              <Image resource="11661">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11656">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39286"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TEXTTOFRONT _TEXT</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworder_leader_front}"/>
+          <Properties>
+            <ItemName resource="30325"/>
+            <Images>
+              <Image resource="11660">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11655">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39289"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TEXTTOFRONT _LEADERS</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworder_dims_front}"/>
+          <Properties>
+            <ItemName resource="30326"/>
+            <Images>
+              <Image resource="11659">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11654">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39292"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TEXTTOFRONT _DIMENSION</Macro>
+            </Command>
+          </Data>
+        </Tool>
+        <Tool Revision="1.2.5">
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_DOC_DWG</Visibility>
+          <ItemID idValue="{aidraworder_anno_front}"/>
+          <Properties>
+            <ItemName resource="30327"/>
+            <Images>
+              <Image resource="11658">
+                <cx>16</cx>
+                <cy>16</cy>
+              </Image>
+              <Image resource="11653">
+                <cx>32</cx>
+                <cy>32</cy>
+              </Image>
+            </Images>
+            <Description resource="39295"/>
+          </Properties>
+          <Source/>
+          <StockToolRef idValue=""/>
+          <ToolType>1</ToolType>
+          <Data>
+            <GeneralProperties>
+              <Color>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE"/>
+                </BasicPropInfo>
+              </Color>
+              <Layer>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Layer>
+              <Linetype>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Linetype>
+              <LinetypeScale>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="3"/>
+                </BasicPropInfo>
+              </LinetypeScale>
+              <PlotStyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </PlotStyle>
+              <LineWeight>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" value="0" valueType="2"/>
+                </BasicPropInfo>
+              </LineWeight>
+              <Textstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Textstyle>
+              <Dimstyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Dimstyle>
+              <Tablestyle>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Tablestyle>
+              <Transparency>
+                <BasicPropInfo>
+                  <PropValue unspecified="TRUE" valueType="1"/>
+                </BasicPropInfo>
+              </Transparency>
+            </GeneralProperties>
+            <Command>
+              <Macro>^C^C^C_TEXTTOFRONT _ALL</Macro>
+            </Command>
+          </Data>
+        </Tool>
+      </Tools>
+    </Palette>
+  </Palettes>
+
+</Catalog>

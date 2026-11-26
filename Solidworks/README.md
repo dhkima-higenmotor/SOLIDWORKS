@@ -1,7 +1,7 @@
 # `Solidworks/` — SOLIDWORKS 표준 환경 자동 설정 (GUI)
 
 [`solidworks_config.md`](../solidworks_config.md) 의 수동 설정 절차를 코드로 옮긴 도구다.
-GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 시스템 옵션 관리** 를 수행한다.
+GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 시스템 옵션 관리 · 폰트 설치 · SmartCAD 설정 관리** 를 수행한다.
 화면 스타일은 `D:\codeberg\GIT4SW` 프로젝트와 동일하다(clam 테마, `#059669` 포인트,
 사이드바 + 카드 + 하단 System Log).
 **GUI 문구와 Python 소스는 모두 영어**로 작성한다 (한글 사용 안 함).
@@ -25,6 +25,8 @@ GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 시스템 옵션 관리*
 | 💾 Backup | 현재 PC 설정 전체를 `backups\<시각>\` 에 저장 (`Create backup now`) |
 | ♻️ Restore | 백업 선택(`Load`) → **경로 자동 조정 확인**(`Path Adjustment`) → 미리보기 → 실행(`Run restore`, 적용 전 자동 백업). 누락 경로는 자동 탐색·수정하고, 실행 후 경로를 다시 검사한다 |
 | ⚙️ Check Options | **읽기 전용** 점검 화면: 시스템 옵션 섹션 커버리지(포함/제외), 버전별 현황, 섹션별 백업 대비 상태(`Verify against backup`). 백업·복원은 Backup/Restore 화면에서 수행 |
+| 🧩 More → Add Fonts | `Fonts_TrueType\` 의 모든 폰트를 사용자 폰트 폴더에 복사하고 현재 사용자용으로 등록 (관리자 권한 불필요) |
+| 🧩 More → SmartCAD | SmartCAD 프로필 폴더 + `HKCU\Software\SOFTLOID` 설정 백업/복원, `SmartCAD\backups\standard` 팀 표준 강조 |
 | ℹ️ About | 사용 안내 |
 
 ![Restore view](../img/swconfig_restore.png)
@@ -136,6 +138,97 @@ SOLIDWORKS 를 다시 설치하면 Toolbox/Hole Wizard 데이터 폴더가
 ```powershell
 uv run swconfig organize-data --dry-run   # 이동/삭제 목록만 확인
 uv run swconfig organize-data --yes       # 실제 정리 (관리자 권한 필요)
+```
+
+## More — 추가 도구
+
+사이드바의 `More` 카테고리 아래에 SOLIDWORKS 설정과 직접 관련 없는 도구를 모아 둔다.
+
+### Add Fonts — 저장소 폰트 설치
+
+`Fonts_TrueType\` 의 폰트(현재 31개, 약 138MB)를 **현재 Windows 사용자**의 폰트 폴더에
+복사하고 등록한다. 관리자 권한이 없어도 되고, 다른 사용자의 폰트 목록은 건드리지 않는다.
+
+| 단계 | 내용 |
+| --- | --- |
+| 복사 | `%UserProfile%\AppData\Local\Microsoft\Windows\Fonts` (= `%LOCALAPPDATA%\Microsoft\Windows\Fonts`) |
+| 등록 | `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts` 에 표시 이름 + 파일 전체 경로 추가 |
+| 즉시 적용 | `AddFontResourceW` + `WM_FONTCHANGE` 브로드캐스트. SOLIDWORKS 는 재시작 후 목록에 반영 |
+| 중복 방지 | 같은 내용의 파일이 다른 이름으로 이미 있으면 복사 생략, 같은 폰트 패밀리가 이미 설치되어 있으면 등록 생략, 이름이 겹치면 `_1` 접미사 |
+
+* `Fonts_TrueType` 폴더에 폰트를 추가하면 다음 `Refresh` / `Add fonts` 때 함께 설치된다.
+* TTF·OTF·TTC 를 지원하며, 폰트 이름은 `name` 테이블에서 읽는다(파싱 실패 시 파일명 사용).
+* 화면에서 폰트별 `Add`/`Installed` 와 `Windows`(`To register`/`Registered`/`Already installed`) 상태를 미리 확인할 수 있다.
+
+```powershell
+uv run swconfig fonts --dry-run             # 계획만 표시
+uv run swconfig fonts --yes                 # 복사 + 사용자 등록
+uv run swconfig fonts --no-register --yes   # 복사만 (등록 안 함)
+```
+
+### SmartCAD — 설정 백업 / 복원
+
+SmartCAD(SOFTLOID) 사용자 설정은 두 곳에 있다.
+
+| 위치 | 내용 |
+| --- | --- |
+| `%APPDATA%\SOFTLOID\SmartCAD <버전> <에디션>` | CUI 메뉴, 프로파일(xml), 템플릿, 색상, 맞춤법 사전, 카탈로그 |
+| `HKCU\Software\SOFTLOID\SmartCAD <버전> <에디션>` | 도구 > 옵션 전체 값, 대화상자 상태, 최근 파일 목록 |
+
+`Create backup now` 는 두 트리를 `SmartCAD\backups\<시각>\` 에 저장한다.
+
+```
+SmartCAD/backups/20261126-231500/
+    manifest.json    만든 시각/이름/PC/제품/버전/통계 + environment/products/install 정보
+    registry.json    HKCU\Software\SOFTLOID\SmartCAD ... 트리 (타입 보존)
+    files/           %APPDATA%\SOFTLOID\SmartCAD ... 의 파일 사본
+```
+
+* 백업에는 프로필 파일과 함께 **HKCU 설정 트리 전체**(현재 1,890개 값), **HKLM 설치 정보**
+  (`InstallDir` 등), 백업 PC의 사용자/AppData/ProgramData/설치/저장소 경로, 설치된 모든
+  SmartCAD 버전의 폴더 목록이 기록된다. 목록의 `Values` 열에서 레지스트리 값 개수를 확인할 수 있다.
+  HKLM 정보는 설치 경로 파악·비교용으로만 쓰고, 복원할 때 HKLM 을 덮어쓰지 않는다.
+* SmartCAD 자체의 자동 백업 폴더(`Backup\`)와 `%LOCALAPPDATA%\...\GraphicsCache` 는 제외한다.
+  `%PROGRAMDATA%\SOFTLOID\...\Textures` 같은 설치 리소스도 백업 대상이 아니다.
+* **SmartCAD 가 설치되어 있지 않으면 복원을 시작하지 않고 팝업으로 알린 뒤 중단한다.**
+* 복원은 이 PC에서 감지한 설치 폴더·사용자 폴더·레지스트리 키를 기준으로 저장된 경로를
+  자동 변환한다.
+
+| 저장된 경로 | 복원 시 적용되는 경로 |
+| --- | --- |
+| 사용자 폴더 `C:\Users\<old user>` | 현재 사용자 폴더 |
+| `AppData\Roaming`, `AppData\Local` | 현재 사용자 폴더 기준 |
+| `C:\ProgramData\SOFTLOID\<old user>` | `C:\ProgramData\SOFTLOID\<current user>` (ProgramData 루트 포함) |
+| 설치 폴더 `...\SOFTLOID\SmartCAD <old version> <edition>` | 이 PC의 설치 폴더 (`HKLM\...\InstallDir` 또는 Program Files 검색) |
+| 저장소 `D:\github\SOLIDWORKS` | 이 저장소의 현재 위치 (`RepoLayout.root`) |
+| `<user>\github\SOLIDWORKS` (예전 클론) | 이 저장소의 현재 위치 |
+| `...\SOFTLOID\SmartCAD <old version> <edition>` | 현재 제품의 Roaming/Local/ProgramData 폴더 |
+| 레지스트리 키 `HKCU\Software\SOFTLOID\SmartCAD <old version>` | 현재 제품의 레지스트리 키 |
+
+* 문자열 레지스트리 값(`REG_SZ`, `REG_EXPAND_SZ`, `REG_MULTI_SZ`)과 XML/CUI/ATC/PGP 같은
+  텍스트 설정 파일 안의 경로도 같은 규칙으로 바꾼다. 바이너리 템플릿·색상 파일은 건드리지 않는다.
+* 백업이 다른 버전·에디션(예: 2025 Standard)이면 현재 제품(예: 2026 Professional)의 경로와
+  레지스트리 키로 이름을 바꿔 적용한다.
+* 복원 전에 현재 설정을 `Before restore` 라벨로 자동 백업한다.
+* SmartCAD 가 실행 중이면 복원을 중단한다(파일 잠금 방지). 복원 후 SmartCAD 를 다시 시작한다.
+
+#### SmartCAD 팀 표준 (`SmartCAD/backups/standard/`)
+
+`standard` 이름의 백업은 **팀 표준**으로 강조 표시되고 목록 맨 위에 고정된다.
+`.gitignore` 는 `SmartCAD/backups/*` 를 제외하되 `SmartCAD/backups/standard/` 만 git 에 포함한다.
+
+1. 기준 백업을 선택
+2. `Set as team standard` → `SmartCAD\backups\standard` 로 복사
+3. `git add SmartCAD/backups/standard && git commit`
+
+팀 표준은 삭제할 수 없고 **교체만** 가능하다. 새 PC 는 `Restore selected` 로 이 항목을 적용한다.
+
+```powershell
+uv run swconfig smartcad list                       # 현재 설정 + 백업 목록
+uv run swconfig smartcad backup --label "initial setup"
+uv run swconfig smartcad restore standard --dry-run # 계획만 확인
+uv run swconfig smartcad restore standard --yes
+uv run swconfig smartcad promote-standard           # 가장 최근 백업을 팀 표준으로
 ```
 
 ## 시스템 옵션 전체 백업/복원
@@ -287,7 +380,10 @@ version_map = {2026: 2025}   ->  SOLIDWORKS 2026 설정을 2025 트리로 옮겨
 | `suggest.py` | 누락/미해결 경로를 이 PC 에서 검색해 대체 경로 후보 제안·자동 수정 |
 | `restore.py` | 복원 계획(plan) 생성 / 실행 (`scope=all|options`, `fix_paths`) |
 | `doctor.py` | 설치·레지스트리 점검(읽기 전용) |
-| `gui/` | tkinter GUI (`theme`, `app`, `navigation`, `dashboard`, `backup_page`, `restore_page`, `suggest_dialog`, `edit_path_dialog`, `options_page`, `about`) |
+| `fonts.py` | 폰트 스캔·이름 파싱, 사용자 폰트 폴더 복사·등록 |
+| `smartcad.py` | SmartCAD 프로필·레지스트리 백업/복원, 설치 감지·경로 자동 조정, `standard` 팀 표준 |
+| `formatting.py` | 바이트 크기 표시 (GUI/CLI 공용) |
+| `gui/` | tkinter GUI (`theme`, `app`, `navigation`, `dashboard`, `backup_page`, `restore_page`, `suggest_dialog`, `edit_path_dialog`, `options_page`, `fonts_page`, `smartcad_page`, `about`) |
 | `cli.py` | `swconfig` 명령줄 |
 
 ## CLI
@@ -306,6 +402,13 @@ uv run swconfig restore standard --no-fix-paths --dry-run  # 자동 수정 없�
 uv run swconfig promote-standard                         # 최근 백업을 팀 표준으로 승격
 uv run swconfig organize --keep 2026 --dry-run          # 설치된 버전 정리 계획
 uv run swconfig organize-data --dry-run                  # SOLIDWORKS Data 폴더 정리 계획
+uv run swconfig fonts --dry-run                          # 폰트 설치 계획
+uv run swconfig fonts --yes                              # 사용자 폰트로 등록 (관리자 권한 불필요)
+uv run swconfig smartcad list                            # SmartCAD 설정 + 백업 목록
+uv run swconfig smartcad backup --label "initial setup"
+uv run swconfig smartcad restore standard --dry-run      # 팀 표준 복원 계획
+uv run swconfig smartcad restore standard --yes
+uv run swconfig smartcad promote-standard                # 최근 백업을 팀 표준으로
 ```
 
 ## 개발
