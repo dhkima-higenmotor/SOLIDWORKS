@@ -1,7 +1,7 @@
 # `Solidworks/` — SOLIDWORKS 표준 환경 자동 설정 (GUI)
 
 [`solidworks_config.md`](../solidworks_config.md) 의 수동 설정 절차를 코드로 옮긴 도구다.
-GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 표준 정의** 를 수행한다.
+GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 시스템 옵션 관리** 를 수행한다.
 화면 스타일은 `D:\codeberg\GIT4SW` 프로젝트와 동일하다(clam 테마, `#059669` 포인트,
 사이드바 + 카드 + 하단 System Log).
 **GUI 문구와 Python 소스는 모두 영어**로 작성한다 (한글 사용 안 함).
@@ -21,11 +21,10 @@ GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 표준 정의** 를 수�
 
 | 화면 | 하는 일 |
 | --- | --- |
-| 📊 Dashboard | SOLIDWORKS 버전/설치 경로, 저장소, 표준 정의 상태, 최근 백업 요약 · `Compare with standard` |
+| 📊 Dashboard | SOLIDWORKS 버전/설치 경로, 저장소, 최근 백업 요약 · **`Organize SOLIDWORKS`**: 버전별 정리 · 내용이 길면 **세로 스크롤** |
 | 💾 Backup | 현재 PC 설정 전체를 `backups\<시각>\` 에 저장 (`Create backup now`) |
-| ♻️ Restore | 백업 선택(`Load`) → **경로 자동 조정 확인**(`Path Adjustment`) → 미리보기 → 실행(`Run restore`, 적용 전 자동 백업). `Find and Edit target path automatically` 로 이 PC 를 검색해 대체 경로를 제안받을 수 있다 |
-| ⚙️ Options | 시스템 옵션 섹션 83개 커버리지 확인 · 섹션별 백업 대비 상태(`Verify against backup`) · 옵션만 복원 |
-| 📐 Standard | 현재 설정을 `standard.toml` 로 캡처(`Capture from this system`) / 이 PC 에 적용(`Apply standard to system`) |
+| ♻️ Restore | 백업 선택(`Load`) → **경로 자동 조정 확인**(`Path Adjustment`) → 미리보기 → 실행(`Run restore`, 적용 전 자동 백업). 누락 경로는 자동 탐색·수정하고, 실행 후 경로를 다시 검사한다 |
+| ⚙️ Check Options | **읽기 전용** 점검 화면: 시스템 옵션 섹션 커버리지(포함/제외), 버전별 현황, 섹션별 백업 대비 상태(`Verify against backup`). 백업·복원은 Backup/Restore 화면에서 수행 |
 | ℹ️ About | 사용 안내 |
 
 ![Restore view](../img/swconfig_restore.png)
@@ -42,7 +41,6 @@ GUI(tkinter/ttk)로 **설정 백업 · 설정 복원 · 표준 정의** 를 수�
 backups/20261126-161026/
     manifest.json    만든 시각, 이름, 원본 PC 환경(설치 경로/ProgramData/사용자/버전), 통계
     registry.json    HKCU\Software\SolidWorks 전체 (타입 보존, 타입별 JSON)
-    standard.toml    백업 시점의 표준 정의 사본
 ```
 
 * `registry.json` 은 `{"path", "values": {"이름": {"type", "data"}}, "keys": {...}}` 트리다.
@@ -62,14 +60,15 @@ backups/20261126-161026/
 | --- | --- |
 | `manifest.json` | 원본 PC·SOLIDWORKS 버전·값 개수 |
 | `registry.json` | 설정 값 전체(타입 보존) |
-| `standard.toml` | 그 시점의 표준 정의 사본 |
+
+> 예전에 만든 백업에는 참고용 `standard.toml` 사본이 들어 있을 수 있다(현재는 생성하지 않음).
 
 **새 PC 에서 팀 표준 적용**
 
 1. SOLIDWORKS 설치 후 저장소를 클론
 2. `swconfig.bat` 실행 → `Restore` 화면
 3. `Select Backup` 에서 맨 위 `★ TEAM STANDARD — …` 선택 (선택하면 옆에 `★ TEAM STANDARD` 배지)
-4. `Load` → 미리보기 확인 → `Run restore`
+4. `Load` → 미리보기 확인 → `Run restore` (경로는 자동 검사·수정됨)
 
 **팀 표준 갱신**
 
@@ -81,6 +80,63 @@ git add backups/standard && git commit -m "Update team standard"
 
 GUI 에서는 `Backup` 화면 → 기준 백업 선택 → `Set as team standard`.
 팀 표준은 삭제할 수 없고 **교체만** 가능하다.
+
+## 설치된 버전 정리 (Organize SOLIDWORKS)
+
+Dashboard 의 `Organize SOLIDWORKS` 카드는 이 PC 에 있는 SOLIDWORKS 버전을 **모두** 찾아
+표로 보여준다(정상 설치 + 이전 제거 후 남은 흔적). 남길 버전만 `☑` 로 두고 `Organize…` 를
+누르면 나머지는 다음 항목까지 정리된다.
+
+| 대상 | 내용 |
+| --- | --- |
+| 프로그램 | MSI 제품을 `msiexec /x … /qn` 으로 제거 (관리자 권한, UAC 1회) |
+| 레지스트리 | `HKCU\Software\SolidWorks\SOLIDWORKS <연도>`, `HKLM\SOFTWARE\SolidWorks\SOLIDWORKS <연도>` |
+| 데이터 | `C:\ProgramData\SolidWorks\*<연도>*`, `%APPDATA%`·`%LOCALAPPDATA%\SolidWorks\*<연도>*` |
+| 바로가기 | 시작 메뉴의 `SOLIDWORKS <연도>`, `SOLIDWORKS 도구 <연도>` 그룹 |
+| 프로그램 폴더 | 설치 폴더(다른 버전과 공유하지 않을 때만), 비게 된 `SOLIDWORKS Corp` 폴더 |
+
+안전 장치
+
+* 실행 전 **확인 대화상자**로 삭제 목록을 보여주고, `REMOVE` 입력을 한 번 더 요구
+* 실행 전 현재 설정을 **자동 백업**(`backups\<시각>\`, 라벨 `Before organize: …`)
+* SOLIDWORKS 가 실행 중이면 중단
+* 다른 버전과 **공유하는 설치 폴더**는 지우지 않고 경고만 표시
+* 삭제 후 다시 검색해 **남은 흔적을 보고**(`still present: …`)
+* 남길 버전이 하나도 없으면 경고 후 진행
+
+```powershell
+uv run swconfig organize --keep 2026 --dry-run   # 삭제 목록만 확인
+uv run swconfig organize --keep 2026 --yes       # 실제 정리 (관리자 권한 필요)
+```
+
+### SOLIDWORKS Data 경로 정리
+
+SOLIDWORKS 를 다시 설치하면 Toolbox/Hole Wizard 데이터 폴더가
+`C:\SOLIDWORKS Data (1)`, `(2)` … 로 누적된다(폴더당 약 500MB). `Organize SOLIDWORKS Data path`
+버튼은 **남은 SOLIDWORKS 버전이 하나일 때만 활성화**되며, 누르면 다음을 한 번에 수행한다.
+
+1. 현재 SOLIDWORKS 가 실제로 쓰는 폴더를 `General\Toolbox Data Location` 설정에서 확인
+2. `C:\SOLIDWORKS Data` 가 있지만 사용 중이 아니면 먼저 삭제
+3. 사용 중인 폴더를 `C:\SOLIDWORKS Data` 로 이름 변경
+4. 설정(`HKCU`/`HKLM\…\SOLIDWORKS <연도>\General\Toolbox Data Location`)을 새 경로로 수정
+5. 나머지 `C:\SOLIDWORKS Data (n)` 폴더 삭제
+6. `C:\SOLIDWORKS Data (1)` ~ `(9)` 를 **정션(디렉터리 링크)** 으로 생성해 모두
+   `C:\SOLIDWORKS Data` 를 가리키게 함 (예전 모델·설정이 몇 번 경로를 참조해도 같은 데이터를 보도록)
+
+> 링크는 Windows **정션(junction)** 을 사용한다. 심볼릭 링크와 달리 관리자 권한·개발자 모드
+> 없이 동작하고, 응용 프로그램은 일반 폴더처럼 인식한다.
+
+안전 장치
+
+* SOLIDWORKS 가 실행 중이면 중단
+* 실제 데이터 폴더(`lang`, `browser` 포함)만 삭제하고, 다른 폴더는 경고 후 유지
+* `(1)`~`(9)` 자리에 이미 **다른 폴더**가 있으면 지우지 않고 건너뛴다(경고 표시)
+* 실행 전 설정 자동 백업, 실행 후 설정 경로·폴더·링크를 다시 확인
+
+```powershell
+uv run swconfig organize-data --dry-run   # 이동/삭제 목록만 확인
+uv run swconfig organize-data --yes       # 실제 정리 (관리자 권한 필요)
+```
 
 ## 시스템 옵션 전체 백업/복원
 
@@ -95,7 +151,7 @@ GUI 에서는 `Backup` 화면 → 기준 백업 선택 → `Set as team standard
   그중 PC 종속 7개 섹션(106개 값: 최근 목록, 보안, 이벤트 로그, 도킹 레이아웃 등)을
   제외한 **9,652개 값**이 기본 백업에 담긴다.
 * 백업은 `Software\SolidWorks` 트리를 통째로 덤프하므로 **옵션 값이 하나도 빠지지 않는다.**
-  `Options` 화면의 `Verify against backup` 로 섹션별 일치/차이를 눈으로 확인할 수 있다.
+  `Check Options` 화면의 `Verify against backup` 로 섹션별 일치/차이를 눈으로 확인할 수 있다.
 * 팀 표준 백업을 만든 뒤 SOLIDWORKS 를 실행하면 대화상자 위치·성능 카운터 등 몇 개 값이
   자동으로 바뀌어 `Verify` 에서 `Change 4` 처럼 표시될 수 있다(정상 동작).
 
@@ -137,6 +193,27 @@ GUI 복원 화면의 `Scope:` 에서 `System options only` 를 고르면 같은 
 * 복원 화면의 경로 표에서 행을 더블클릭하면 대상 경로를 직접 고칠 수 있다.
 * 복원 실행 전에 현재 설정을 자동으로 백업한다(`복원 전 자동 백업`).
 
+![Edit target path](../img/swconfig_editpath.png)
+
+### 경로 자동 검사·수정 (기본 동작)
+
+복원 계획을 만들 때 **경로 값을 검사하고, 이 PC 에 없는 폴더는 자동으로 찾아 고친다.**
+별도 화면을 열 필요 없이 `Load` 만 누르면 된다.
+
+| 단계 | 내용 |
+| --- | --- |
+| 검사 | 값의 `;` 목록을 구성 요소별로 확인해 절대 경로인데 존재하지 않는 항목을 찾는다 |
+| 자동 수정 | 그 폴더와 같은 이름(끝 2~1개 세그먼트)의 폴더를 이 PC 에서 검색해 대체한다. 다른 드라이브의 동일 경로도 인식 |
+| 기록 | 수정 내역은 계획의 `Auto-fixed N` 과 미리보기 `[Auto-fixed]` 목록에 남는다 |
+| 제외 | 파일 경로(`*.prtdot`, `*.txt` 등)는 추측하지 않는다. `%ProgramData%`·`CURRENT_USER` 같은 플레이스홀더도 건드리지 않는다 |
+| 끄기 | GUI 의 `Auto-fix missing paths` 체크 해제, CLI `--no-fix-paths` |
+| 실행 후 검사 | 복원이 끝나면 적용된 값을 다시 확인해 **남은 누락 경로를 경고**한다 (`Path check`) |
+
+```powershell
+uv run swconfig restore standard --dry-run      # 계획에 [auto-fix] 항목 표시
+uv run swconfig restore standard --no-fix-paths --dry-run
+```
+
 ### 경로 자동 탐색 (`Find and Edit target path automatically`)
 
 `Re-run auto detection` 은 고정된 4개 규칙(저장소/설치/ProgramData/사용자 폴더)만 다시
@@ -162,61 +239,55 @@ GUI 복원 화면의 `Scope:` 에서 `System options only` 를 고르면 같은 
 `Re-run auto detection` 은 사용자가 만든 수정(수동 입력·자동 탐색 결과)을 모두 지우고
 처음부터 다시 계산한다.
 
-## 표준 정의(`standard.toml`)
+## 여러 버전이 누적 설치된 PC
 
-"이 저장소를 클론한 PC 의 SOLIDWORKS 는 이렇게 설정되어야 한다" 는 단일 기준이다.
-`[[file_location]]`(파일 위치)과 `[[default_template]]`(기본 템플릿)을 선언한다.
+SOLIDWORKS 는 버전마다 설정 트리를 따로 만든다
+(`HKCU\...\SOLIDWORKS 2024`, `2025`, `2026`). 정리 없이 여러 버전이 쌓여 있어도
+다음과 같이 동작한다.
 
-```toml
-[[file_location]]
-id = "design_library"                   # 내부 식별자
-label = "Design Library"                # 화면 표시(영어)
-key = "ExtReferences"                   # HKCU\Software\SolidWorks\SOLIDWORKS <연도>\ 아래 키
-value_name = "Content Manager Folders"  # 값 이름
-mode = "merge"                          # merge: 기존 값 유지 + 추가 / replace: 지정 경로만
-paths = ["LIB"]                         # 저장소 루트 기준 상대 경로
+| 동작 | 내용 |
+| --- | --- |
+| 백업 | `Software\SolidWorks` 전체를 덤프하므로 **모든 버전 트리가 한 번에** 저장된다. `manifest.json` 의 `options.by_version` 에 버전별 섹션/값 수가 기록된다 |
+| 복원 | 최신 버전 → 이 PC 의 최신 버전, 나머지 버전 → **같은 버전이 설치되어 있을 때만** 같은 버전으로. 설치되어 있지 않으면 건너뛰고 `Skipped …` 로 표시(유령 키를 만들지 않음) |
+| 옵션 범위 복원 | `--scope options` 가 **설치된 모든 버전 트리**를 포함한다 (이전에는 최신 버전만 포함) |
+| Check Options 화면 | `Version:` 콤보박스로 버전별 섹션/값을 확인하고, 선택한 버전 기준으로 백업과 비교 |
+| 점검 | `doctor` 의 `Installed versions` 행에 HKCU 설정 트리 / HKLM 설치 버전을 함께 표시 |
+| CLI | `swconfig options --all` 로 버전별 요약 |
+
+예시 — 백업에 2025·2026 이 있고 이 PC 에는 2026 만 설치된 경우:
+
+```
+version_map = {2026: 2026, 2025: None}
+Skipped 1 version(s)  |  SOLIDWORKS 2025: not installed on this PC
 ```
 
-* **`Capture from this system`**: 이 PC 레지스트리 값을 읽어 `[meta]`(캡처 시각/PC/버전)와 함께
-  파일을 다시 쓴다. 저장소 안의 경로는 상대 경로로 바뀌므로 다른 PC 에서도 그대로 쓸 수 있다.
-* **`Apply standard to system`**: `mode = merge` 면 기존 항목을 유지하고 저장소 경로만 추가한다.
-* `standard.toml` 은 **파일 위치/기본 템플릿**(자주 바뀌는 소수 항목)만 담는다.
-  나머지 시스템 옵션 전체는 백업(`backups\`)으로 주고받는다.
+예시 — 백업은 2026 만, 이 PC 는 2025 만 설치된 경우:
 
-### 기준 폴더 (Base folder)
+```
+version_map = {2026: 2025}   ->  SOLIDWORKS 2026 설정을 2025 트리로 옮겨 적용
+```
 
-`standard.toml` 의 상대 경로는 **기준 폴더**를 기준으로 풀린다. 프로젝트를 다른 경로에
-클론했거나 패키지로 설치했다면 `Standard` 화면 상단에서 기준 폴더를 바꾼다.
+제약
 
-* `Change folder…` → 폴더 선택 → 표의 `Standard value (resolved)`/`Status` 가 즉시 갱신
-* `Use default` → 이 설치에서 자동으로 찾은 프로젝트 루트로 복귀
-* 설정은 저장소가 아니라 `%APPDATA%\SWConfig\config.json` 에 저장된다
-  (PC 로컬 경로가 git 에 들어가지 않음)
-* `standard.toml` 자체도 `<기준 폴더>\Solidworks\standard.toml` 을 우선 사용하고,
-  없으면 패키지에 포함된 사본을 읽는다 (설치형 패키지 대비)
-* `Status` 열: `OK` 또는 `missing N` (없는 항목은 주황색으로 표시)
-* CLI: `uv run swconfig --base D:\work\SOLIDWORKS standard`
-
-![Standard](../img/swconfig_standard.png)
+* 대상 PC 에 최신 버전 트리 하나만 있으면 **최신 버전 설정이 우선**한다
+  (같은 트리에 두 버전을 합치지는 않는다).
+* 값 안의 `...\SOLIDWORKS 2025\...` 같은 경로는 그 버전이 유지될 때 그대로 둔다.
+* 애드인(CAM/Visualize 등)의 버전별 데이터는 각 제품 저장소에 있으므로 대상이 아니다.
 
 ## 모듈 구조
 
 | 경로 | 역할 |
 | --- | --- |
-| `standard.toml` | 표준 정의(단일 기준) |
 | `paths.py` | 저장소 루트 탐색, 자산 경로 |
-| `config.py` | PC 로컬 설정(`%APPDATA%\SWConfig\config.json`) — 기준 폴더 |
 | `environment.py` | 이 PC 환경 스냅샷(경로 재매핑 기준) |
 | `registry.py` | 레지스트리 읽기/쓰기, 타입 보존 덤프 |
 | `options.py` | 시스템 옵션 섹션 카탈로그·커버리지·섹션별 비교 |
 | `backup.py` | 백업 생성/목록/삭제, 휘발성 키 제외 |
 | `remap.py` | 경로 재매핑 규칙과 문자열 재작성 |
-| `suggest.py` | 누락/미해결 경로를 이 PC 에서 검색해 대체 경로 후보 제안 |
-| `restore.py` | 복원 계획(plan) 생성 / 실행 (`scope=all|options`) |
-| `standard.py` | 표준 캡처·렌더·적용 계획 |
-| `settings.py` | 표준 정의 파싱/검증 |
+| `suggest.py` | 누락/미해결 경로를 이 PC 에서 검색해 대체 경로 후보 제안·자동 수정 |
+| `restore.py` | 복원 계획(plan) 생성 / 실행 (`scope=all|options`, `fix_paths`) |
 | `doctor.py` | 설치·레지스트리 점검(읽기 전용) |
-| `gui/` | tkinter GUI (`theme`, `app`, `navigation`, `dashboard`, `backup_page`, `restore_page`, `suggest_dialog`, `edit_path_dialog`, `options_page`, `standard_page`, `about`) |
+| `gui/` | tkinter GUI (`theme`, `app`, `navigation`, `dashboard`, `backup_page`, `restore_page`, `suggest_dialog`, `edit_path_dialog`, `options_page`, `about`) |
 | `cli.py` | `swconfig` 명령줄 |
 
 ## CLI
@@ -224,14 +295,17 @@ paths = ["LIB"]                         # 저장소 루트 기준 상대 경로
 ```powershell
 uv run swconfig                     # GUI
 uv run swconfig doctor              # 설치/레지스트리 점검 (읽기 전용)
-uv run swconfig options             # 시스템 옵션 83개 섹션 커버리지
+uv run swconfig options             # 시스템 옵션 섹션 커버리지
 uv run swconfig options --diff backups\standard          # 팀 표준과 섹션별 비교
+uv run swconfig options --all       # 설치된 모든 버전 요약
 uv run swconfig backup --label "initial setup"
 uv run swconfig restore standard --dry-run               # 팀 표준으로 계획만 확인
-uv run swconfig restore standard --scope options --yes   # 팀 표준의 옵션만 복원
+uv run swconfig restore standard --yes                   # 팀 표준 적용 (경로 자동 검사·수정)
+uv run swconfig restore standard --scope options --yes   # 옵션만 복원
+uv run swconfig restore standard --no-fix-paths --dry-run  # 자동 수정 없이 계획 확인
 uv run swconfig promote-standard                         # 최근 백업을 팀 표준으로 승격
-uv run swconfig standard --capture                       # 현재 설정을 표준으로 저장
-uv run swconfig --base D:\work\SOLIDWORKS standard       # 기준 폴더 지정
+uv run swconfig organize --keep 2026 --dry-run          # 설치된 버전 정리 계획
+uv run swconfig organize-data --dry-run                  # SOLIDWORKS Data 폴더 정리 계획
 ```
 
 ## 개발

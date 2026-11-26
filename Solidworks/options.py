@@ -15,6 +15,7 @@ administrator), the Toolbox database and other add-in data files.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from Solidworks import registry
@@ -155,11 +156,29 @@ def label_of(name: str) -> str:
     return GROUP_LABELS.get(name, name)
 
 
-def section_of(path: str, version: int | None) -> str | None:
-    """Section name (first node under the version key) of a registry path."""
-    if not version:
+_VERSION_SEGMENT_RE = re.compile(r"^SOLIDWORKS\s+(?P<year>\d{4})$", re.IGNORECASE)
+
+
+def version_of(path: str) -> int | None:
+    """Year of the ``SOLIDWORKS <year>`` node contained in a registry path."""
+    for segment in path.split("\\"):
+        match = _VERSION_SEGMENT_RE.match(segment.strip())
+        if match:
+            return int(match["year"])
+    return None
+
+
+def version_of_key(key_path: str) -> int | None:
+    """Year of a ``...\\SOLIDWORKS <year>`` key (any position)."""
+    return version_of(key_path)
+
+
+def section_name(path: str) -> str | None:
+    """Section name (first node under its version key) of a registry path."""
+    ring = version_of(path)
+    if ring is None:
         return None
-    root = version_root(version)
+    root = version_root(ring)
     if path == root:
         return ROOT_SECTION
     prefix = root + "\\"
@@ -169,6 +188,29 @@ def section_of(path: str, version: int | None) -> str | None:
     if not remainder:
         return ROOT_SECTION
     return remainder.split("\\")[0]
+
+
+def section_of(path: str, version: int | None) -> str | None:
+    """Section name when ``path`` belongs to ``version`` (else ``None``)."""
+    if not version or version_of(path) != version:
+        return None
+    return section_name(path)
+
+
+def live_versions() -> list[int]:
+    """SOLIDWORKS versions that have a settings tree for the current user."""
+    return registry.list_versions()
+
+
+def tree_versions(tree: dict) -> list[int]:
+    """SOLIDWORKS versions contained in a backup tree."""
+    node = _find_node(tree, registry.SW_ROOT) or tree
+    years: set[int] = set()
+    for name in node.get("keys", {}):
+        year = registry.parse_version_key(name)
+        if year is not None:
+            years.add(year)
+    return sorted(years)
 
 
 def count_values(path: str, hive=None) -> int:
@@ -237,18 +279,41 @@ def split_groups(groups: list[OptionGroup]) -> tuple[list[OptionGroup], list[Opt
     return covered, excluded
 
 
-def is_option_path(path: str, version: int | None) -> bool:
-    """Whether a registry path belongs to the system options of ``version``."""
-    return section_of(path, version) is not None
+def is_option_path(path: str, version: int | None = None) -> bool:
+    """Whether a registry path belongs to a system-option tree.
+
+    ``version`` is accepted for backwards compatibility; when omitted (or
+    ``None``) every ``SOLIDWORKS <year>`` subtree counts, which is what a PC
+    with several accumulated versions needs.
+    """
+    found = version_of(path)
+    if found is None:
+        return False
+    return version is None or found == version
 
 
-def plan_groups(plan, version: int | None) -> dict[str, dict[str, int]]:
-    """Count add/change/same operations per option section within a restore plan."""
+def plan_groups(plan, version: int | None = None) -> dict[str, dict[str, int]]:
+    """Count add/change/same operations per option section within a restore plan.
+
+    ``version=None`` aggregates every ``SOLIDWORKS <year>`` subtree.
+    """
     stats: dict[str, dict[str, int]] = {}
     for op in plan.ops:
-        section = section_of(op.key, version)
+        section = section_of(op.key, version) if version is not None else section_name(op.key)
         if section is None:
             continue
         bucket = stats.setdefault(section, {"create": 0, "update": 0, "same": 0})
+        bucket[op.kind] = bucket.get(op.kind, 0) + 1
+    return stats
+
+
+def plan_versions(plan) -> dict[int, dict[str, int]]:
+    """Count operations per SOLIDWORKS version (for multi-version backups)."""
+    stats: dict[int, dict[str, int]] = {}
+    for op in plan.ops:
+        year = version_of(op.key)
+        if year is None:
+            continue
+        bucket = stats.setdefault(year, {"create": 0, "update": 0, "same": 0})
         bucket[op.kind] = bucket.get(op.kind, 0) + 1
     return stats

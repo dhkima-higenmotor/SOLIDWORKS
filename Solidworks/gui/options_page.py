@@ -7,7 +7,7 @@ from tkinter import messagebox, ttk
 
 from Solidworks import backup as backup_module
 from Solidworks import options, restore
-from Solidworks.gui import navigation, theme
+from Solidworks.gui import theme
 
 
 class OptionsPage:
@@ -26,6 +26,22 @@ class OptionsPage:
         )
         body = tk.Frame(coverage_card, bg=theme.CARD)
         body.pack(fill="x", padx=12, pady=(2, 4))
+
+        version_row = tk.Frame(body, bg=theme.CARD)
+        version_row.pack(fill="x", pady=(0, 4))
+        tk.Label(
+            version_row, text="Version:", bg=theme.CARD, fg=theme.TEXT, width=13, anchor="w"
+        ).pack(side="left")
+        self.cb_options_version = ttk.Combobox(version_row, state="readonly", width=10)
+        self.cb_options_version.pack(side="left")
+        self.cb_options_version.bind(
+            "<<ComboboxSelected>>", lambda _event: self.refresh_options_view()
+        )
+        self.lbl_options_versions = tk.Label(
+            version_row, text="", bg=theme.CARD, fg=theme.MUTED, anchor="w"
+        )
+        self.lbl_options_versions.pack(side="left", padx=(10, 0))
+
         self.lbl_options_summary = tk.Label(
             body,
             text="",
@@ -56,15 +72,12 @@ class OptionsPage:
         ttk.Button(buttons, text="Verify against backup", command=self.on_verify_options).pack(
             side="left", padx=(8, 0)
         )
-        ttk.Button(
+        tk.Label(
             buttons,
-            text="Back up everything",
-            style="Primary.TButton",
-            command=self.on_create_backup,
-        ).pack(side="left", padx=(8, 0))
-        ttk.Button(
-            buttons, text="Restore options only…", command=self.on_goto_options_restore
-        ).pack(side="left", padx=(8, 0))
+            text="Read-only view: back up and restore from the Backup / Restore pages.",
+            bg=theme.CARD,
+            fg=theme.MUTED,
+        ).pack(side="left", padx=(12, 0))
 
         list_card = ttk.Frame(view, style="Card.TFrame")
         list_card.pack(fill="both", expand=True, padx=16, pady=(4, 12))
@@ -91,8 +104,41 @@ class OptionsPage:
         return view
 
     # ------------------------------------------------------------------
+    def _available_versions(self) -> list[int]:
+        versions = options.live_versions()
+        if not versions and self.env.sw_version is not None:
+            versions = [self.env.sw_version]
+        return versions
+
+    def _selected_version(self) -> int | None:
+        versions = getattr(self, "_option_versions", [])
+        index = self.cb_options_version.current()
+        if 0 <= index < len(versions):
+            return versions[index]
+        return self.env.sw_version
+
+    def _sync_version_choices(self) -> list[int]:
+        versions = self._available_versions()
+        self._option_versions = versions
+        labels = [str(year) for year in versions]
+        if list(self.cb_options_version["values"]) != labels:
+            self.cb_options_version["values"] = labels
+            preferred = self.env.sw_version if self.env.sw_version in versions else None
+            index = versions.index(preferred) if preferred in versions else len(versions) - 1
+            self.cb_options_version.current(max(index, 0))
+        return versions
+
     def refresh_options_view(self) -> None:
-        version = self.env.sw_version
+        versions = self._sync_version_choices()
+        if versions:
+            self.lbl_options_versions.config(
+                text=(
+                    f"{len(versions)} version(s) on this PC"
+                    if len(versions) > 1
+                    else "single version on this PC"
+                )
+            )
+        version = self._selected_version()
         if version is None:
             self.lbl_options_summary.config(text="No SOLIDWORKS installation found.")
             self.tree_options.delete(*self.tree_options.get_children())
@@ -108,14 +154,13 @@ class OptionsPage:
         latest = self._options_backup()
         backup_text = "(no backup yet)"
         if latest is not None:
-            stats = latest.option_stats
             backup_groups, backup_values = options.summary(
-                options.tree_groups(latest.tree, latest.sw_version or version)
+                options.tree_groups(latest.tree, version)
             )
             prefix = "Team standard" if backup_module.is_team_standard(latest) else "Latest backup"
             backup_text = (
-                f"{prefix}: {latest.label} — {stats.get('groups', backup_groups)} sections, "
-                f"{stats.get('values', backup_values):,} values"
+                f"{prefix}: {latest.label} — {backup_groups} sections, "
+                f"{backup_values:,} values (SOLIDWORKS {version})"
             )
 
         self.lbl_options_summary.config(
@@ -125,7 +170,7 @@ class OptionsPage:
                 f"Covered by a default backup: {covered_sections} sections · "
                 f"{covered_values:,} values  |  excluded as PC-specific: "
                 f"{excluded_sections} sections · {excluded_values:,} values\n"
-                f"Latest backup: {backup_text}"
+                f"{backup_text}"
             )
         )
         self._fill_options_tree(groups)
@@ -157,7 +202,7 @@ class OptionsPage:
             )
 
     def on_verify_options(self) -> None:
-        version = self.env.sw_version
+        version = self._selected_version()
         if version is None:
             messagebox.showerror("Cannot verify", "No SOLIDWORKS installation found.")
             return
@@ -177,9 +222,7 @@ class OptionsPage:
 
         stats = options.plan_groups(plan, version)
         groups = getattr(self, "_options_groups", None) or options.live_groups(version)
-        backup_sections = {
-            group.name for group in options.tree_groups(backup.tree, backup.sw_version or version)
-        }
+        backup_sections = {group.name for group in options.tree_groups(backup.tree, version)}
         self._fill_options_tree(groups, stats, backup_sections)
         counts = plan.counts()
         self.write_log(
@@ -196,19 +239,3 @@ class OptionsPage:
         if self.selected_backup is not None:
             return self.selected_backup
         return self.backups[0] if self.backups else None
-
-    def on_goto_options_restore(self) -> None:
-        self.switch_view(navigation.VIEW_RESTORE)
-        with_scope = getattr(self, "cb_scope", None)
-        if with_scope is not None:
-            with_scope.current(1)  # System options only
-            backup = self._options_backup()
-            if backup is not None and not self.cb_backup.get():
-                index = next(
-                    (i for i, item in enumerate(self.backups) if item.path == backup.path), 0
-                )
-                self.cb_backup.current(index)
-            if self.selected_backup is not None:
-                self._rebuild_plan()
-            else:
-                self.write_log("Choose a backup and press Load to continue.", "info")

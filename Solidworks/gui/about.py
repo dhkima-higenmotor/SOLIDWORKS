@@ -26,12 +26,18 @@ FEATURES: tuple[tuple[str, str], ...] = (
     ),
     (
         "Options",
-        "List every system-option section (Tools > Options) and restore only those "
-        "values when needed.",
+        "Read-only view of every system-option section (Tools > Options): coverage, "
+        "PC-specific exclusions and a section-by-section comparison with a backup.",
     ),
     (
-        "Standard",
-        "Capture the current settings as standard.toml and apply it to other PCs in one step.",
+        "Organize",
+        "Find every SOLIDWORKS version on this PC and remove the ones you do not keep: "
+        "programs, registry keys, data folders and shortcuts.",
+    ),
+    (
+        "Team standard",
+        "backups/standard/ is kept in git as the team standard and pinned first in the "
+        "Restore list, so a fresh install reaches the team settings in one step.",
     ),
 )
 
@@ -56,7 +62,7 @@ NOTES: tuple[tuple[str, str], ...] = (
 def _row(parent: tk.Misc, title: str, text: str) -> None:
     row = tk.Frame(parent, bg=theme.CARD)
     row.pack(fill="x", pady=2)
-    ttk.Label(row, text=title, style="Card.TLabel", width=11, anchor="nw").pack(
+    ttk.Label(row, text=title, style="Card.TLabel", width=14, anchor="nw").pack(
         side="left", anchor="nw"
     )
     ttk.Label(

@@ -139,7 +139,6 @@ def create(
     env: Environment,
     label: str = "",
     include_volatile: bool = False,
-    standard_file: Path | None = None,
     moment: datetime | None = None,
 ) -> Backup:
     """Back up the current registry settings into ``destination_root/<timestamp>/``."""
@@ -166,6 +165,10 @@ def create(
 
     option_groups = options.tree_groups(tree, env.sw_version) if env.sw_version else []
     group_count, value_count = options.summary(option_groups)
+    by_version: dict[str, dict[str, int]] = {}
+    for year in options.tree_versions(tree):
+        sections, values = options.summary(options.tree_groups(tree, year))
+        by_version[str(year)] = {"groups": sections, "values": values}
 
     manifest = {
         "schema": SCHEMA,
@@ -181,6 +184,7 @@ def create(
             "version": env.sw_version,
             "groups": group_count,
             "values": value_count,
+            "by_version": by_version,
         },
     }
 
@@ -190,9 +194,6 @@ def create(
     (directory / MANIFEST_NAME).write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-
-    if standard_file is not None and Path(standard_file).is_file():
-        shutil.copy2(standard_file, directory / STANDARD_NAME)
 
     return Backup.load(directory)
 

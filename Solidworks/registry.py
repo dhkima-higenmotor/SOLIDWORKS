@@ -161,6 +161,30 @@ def delete_value(path: str, name: str, hive=None) -> bool:
     return True
 
 
+def delete_key(path: str, hive=None) -> bool:
+    """Delete a key and everything below it. Returns ``False`` when absent."""
+    wr = _require_winreg()
+    root = _hive(hive)
+    if not key_exists(path, hive):
+        return False
+    for name in read_subkeys(path, hive):
+        delete_key(join_path(path, name), hive)
+    try:
+        wr.DeleteKey(root, path)
+    except FileNotFoundError:
+        return False
+    return True
+
+
+def delete_tree(path: str, hive=None) -> int:
+    """Delete ``path`` if it exists, returning the number of keys removed."""
+    if not key_exists(path, hive):
+        return 0
+    count = 1 + sum(delete_tree(join_path(path, name), hive) for name in read_subkeys(path, hive))
+    delete_key(path, hive)
+    return count
+
+
 # ---------------------------------------------------------------------------
 # Type-preserving dump / restore (backup and restore)
 # ---------------------------------------------------------------------------

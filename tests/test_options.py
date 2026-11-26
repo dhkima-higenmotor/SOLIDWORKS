@@ -16,11 +16,33 @@ def test_section_and_label_mapping() -> None:
     assert options.label_of("Unknown Section") == "Unknown Section"
 
 
+def test_version_of_and_tree_versions() -> None:
+    assert options.version_of(r"Software\SolidWorks\SOLIDWORKS 2025\Drawings") == 2025
+    assert options.version_of(r"Software\SolidWorks\AllowList") is None
+    root = options.version_root(2026)
+    tree = {
+        "path": r"Software\SolidWorks",
+        "values": {},
+        "keys": {
+            "SOLIDWORKS 2025": {
+                "path": r"Software\SolidWorks\SOLIDWORKS 2025",
+                "values": {},
+                "keys": {},
+            },
+            "SOLIDWORKS 2026": {"path": root, "values": {}, "keys": {}},
+            "AllowList": {"path": r"Software\SolidWorks\AllowList", "values": {}, "keys": {}},
+        },
+    }
+    assert options.tree_versions(tree) == [2025, 2026]
+
+
 def test_is_option_path() -> None:
     root = options.version_root(2026)
+    assert options.is_option_path(root + r"\Drawings") is True
     assert options.is_option_path(root + r"\Drawings", 2026) is True
-    assert options.is_option_path(r"Software\SolidWorks\AllowList", 2026) is False
-    assert options.is_option_path(root + r"\Drawings", None) is False
+    assert options.is_option_path(r"Software\SolidWorks\SOLIDWORKS 2025\Drawings") is True
+    assert options.is_option_path(r"Software\SolidWorks\SOLIDWORKS 2025\Drawings", 2026) is False
+    assert options.is_option_path(r"Software\SolidWorks\AllowList") is False
 
 
 def test_tree_groups_counts_sections() -> None:

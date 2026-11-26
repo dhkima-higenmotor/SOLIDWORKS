@@ -9,31 +9,23 @@ from datetime import datetime
 from pathlib import Path
 from tkinter import messagebox, ttk
 
-from Solidworks import __version__, doctor, environment
+from Solidworks import __version__, environment
 from Solidworks import backup as backup_module
-from Solidworks import config as config_module
-from Solidworks import standard as standard_module
 from Solidworks.gui import navigation, theme
 from Solidworks.gui.backup_page import BackupPage
 from Solidworks.gui.dashboard import DashboardPage
 from Solidworks.gui.options_page import OptionsPage
 from Solidworks.gui.restore_page import RestorePage
-from Solidworks.gui.standard_page import StandardPage
-from Solidworks.paths import RepoLayout, RepoNotFoundError
-from Solidworks.settings import Standard, StandardError
+from Solidworks.paths import RepoLayout
 
 
-class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardPage, tk.Tk):
+class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, tk.Tk):
     """SOLIDWORKS standard environment GUI."""
 
     def __init__(self) -> None:
         super().__init__()
-        self.user_config = config_module.load()
-        self.base_path = config_module.resolve_base(self.user_config)
-        self.layout = RepoLayout(root=self.base_path)
-        self.standard_path = standard_module.standard_file_for(self.base_path)
+        self.layout = RepoLayout.discover()
         self.env = environment.detect(self.layout.root)
-        self.standard: Standard = Standard.load(self.standard_path, self.layout)
         self.backups: list[backup_module.Backup] = []
         self.selected_backup: backup_module.Backup | None = None
         self.plan = None
@@ -107,24 +99,23 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
         sidebar.pack(side="left", fill="y")
         sidebar.pack_propagate(False)
         button_font = theme.sidebar_font(self)
+        icon_font = theme.sidebar_icon_font(self)
+        self.sidebar_buttons: dict[int, tuple[tk.Frame, tk.Label, tk.Label]] = {}
 
         self.btn_dash = self._sidebar_button(
-            sidebar, " 📊 Dashboard", button_font, navigation.VIEW_DASHBOARD, top=True
+            sidebar, "📊", "Dashboard", button_font, icon_font, navigation.VIEW_DASHBOARD, top=True
         )
         self.btn_backup = self._sidebar_button(
-            sidebar, " 💾 Backup", button_font, navigation.VIEW_BACKUP
+            sidebar, "💾", "Backup", button_font, icon_font, navigation.VIEW_BACKUP
         )
         self.btn_restore = self._sidebar_button(
-            sidebar, " ♻️ Restore", button_font, navigation.VIEW_RESTORE
+            sidebar, "🔄", "Restore", button_font, icon_font, navigation.VIEW_RESTORE
         )
         self.btn_options = self._sidebar_button(
-            sidebar, " ⚙️ Options", button_font, navigation.VIEW_OPTIONS
-        )
-        self.btn_standard = self._sidebar_button(
-            sidebar, " 📐 Standard", button_font, navigation.VIEW_STANDARD
+            sidebar, "⚙️", "Check Options", button_font, icon_font, navigation.VIEW_OPTIONS
         )
         self.btn_about = self._sidebar_button(
-            sidebar, " ℹ️ About", button_font, navigation.VIEW_ABOUT, bottom=True
+            sidebar, "ℹ️", "About", button_font, icon_font, navigation.VIEW_ABOUT, bottom=True
         )
 
         divider = tk.Frame(self.main_container, bg=theme.BORDER, width=1)
@@ -138,7 +129,6 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
             self.create_backup_view(),
             self.create_restore_view(),
             self.create_options_view(),
-            self.create_standard_view(),
             self.create_about_view(),
         ]
         self.switch_view(navigation.VIEW_DASHBOARD)
@@ -146,33 +136,63 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
     def _sidebar_button(
         self,
         parent: tk.Misc,
-        text: str,
+        icon: str,
+        label: str,
         font,
+        icon_font,
         index: int,
         top: bool = False,
         bottom: bool = False,
-    ) -> tk.Button:
-        button = tk.Button(
-            parent,
-            text=text,
-            fg="#374151",
-            bg="#e5e7eb",
-            activebackground="#d1d5db",
-            activeforeground=theme.TEXT_STRONG,
-            font=font,
-            bd=0,
-            anchor="w",
-            padx=20,
-            cursor="hand2",
-            command=lambda: self.switch_view(index),
+    ) -> tk.Frame:
+        """Sidebar entry with a fixed icon column and label column.
+
+        The icon is right-aligned in its cell so the gap to the label is the
+        same for every row, whatever glyph width the emoji has.
+        """
+        height = font.metrics("linespace") + 12
+        holder = tk.Frame(
+            parent, bg="#e5e7eb", cursor="hand2", height=height, bd=0, highlightthickness=0
         )
+        holder.pack_propagate(False)
         if top:
-            button.pack(fill="x", pady=(24, 4))
+            holder.pack(fill="x", pady=(24, 4))
         elif bottom:
-            button.pack(fill="x", side="bottom", pady=(4, 24))
+            holder.pack(fill="x", side="bottom", pady=(4, 24))
         else:
-            button.pack(fill="x", pady=4)
-        return button
+            holder.pack(fill="x", pady=4)
+
+        icon_label = tk.Label(
+            holder, text=icon, bg="#e5e7eb", fg="#374151", font=icon_font, anchor="e", bd=0
+        )
+        icon_label.place(x=18, y=0, width=22, height=height)
+        text_label = tk.Label(
+            holder, text=label, bg="#e5e7eb", fg="#374151", font=font, anchor="w", bd=0
+        )
+        text_label.place(x=42, y=0, relwidth=1, width=-48, height=height)
+
+        for widget in (holder, icon_label, text_label):
+            widget.bind("<Button-1>", lambda _event, i=index: self.switch_view(i))
+            widget.bind("<Enter>", lambda _event, i=index: self._hover_sidebar(i, True))
+            widget.bind("<Leave>", lambda _event, i=index: self._hover_sidebar(i, False))
+
+        self.sidebar_buttons[index] = (holder, icon_label, text_label)
+        return holder
+
+    def _paint_sidebar(self, index: int, selected: bool) -> None:
+        background = theme.ACCENT if selected else "#e5e7eb"
+        foreground = "#ffffff" if selected else "#374151"
+        holder, icon_label, text_label = self.sidebar_buttons[index]
+        for widget in (holder, icon_label, text_label):
+            widget.configure(bg=background)
+        icon_label.configure(fg=foreground, activebackground=background)
+        text_label.configure(fg=foreground, activebackground=background)
+
+    def _hover_sidebar(self, index: int, entered: bool) -> None:
+        if index == self.current_view_index:
+            return
+        background = "#d1d5db" if entered else "#e5e7eb"
+        for widget in self.sidebar_buttons[index]:
+            widget.configure(bg=background)
 
     def _set_icon(self) -> None:
         for candidate in (
@@ -193,29 +213,8 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
     # ------------------------------------------------------------------
     def switch_view(self, index: int) -> None:
         self.current_view_index = index
-        buttons = {
-            navigation.VIEW_DASHBOARD: self.btn_dash,
-            navigation.VIEW_BACKUP: self.btn_backup,
-            navigation.VIEW_RESTORE: self.btn_restore,
-            navigation.VIEW_OPTIONS: self.btn_options,
-            navigation.VIEW_STANDARD: self.btn_standard,
-            navigation.VIEW_ABOUT: self.btn_about,
-        }
-        for idx, button in buttons.items():
-            if idx == index:
-                button.config(
-                    bg=theme.ACCENT,
-                    fg="#ffffff",
-                    activebackground=theme.ACCENT_DARK,
-                    activeforeground="#ffffff",
-                )
-            else:
-                button.config(
-                    bg="#e5e7eb",
-                    fg="#374151",
-                    activebackground="#d1d5db",
-                    activeforeground=theme.TEXT_STRONG,
-                )
+        for button_index in self.sidebar_buttons:
+            self._paint_sidebar(button_index, button_index == index)
 
         for idx, view in enumerate(self.views):
             if idx == index:
@@ -231,8 +230,6 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
             self.refresh_restore_view()
         elif index == navigation.VIEW_OPTIONS:
             self.refresh_options_view()
-        elif index == navigation.VIEW_STANDARD:
-            self.refresh_standard_view()
 
     def refresh_all(self) -> None:
         self.env = environment.detect(self.layout.root)
@@ -240,7 +237,6 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
         self.refresh_dashboard()
         self.refresh_backup_list()
         self.refresh_restore_view()
-        self.refresh_standard_view()
 
     # ------------------------------------------------------------------
     # log / status
@@ -299,23 +295,6 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
         except OSError as exc:
             messagebox.showerror("Cannot open", f"{path}\n{exc}")
 
-    def compare_standard(self) -> None:
-        """Compare this PC against the standard definition and log the result."""
-        checks = self.perform("Comparing standard", lambda: doctor.collect(self.layout))
-        for check in checks:
-            kind = {
-                doctor.Status.PASS: "success",
-                doctor.Status.WARN: "warning",
-                doctor.Status.FAIL: "error",
-                doctor.Status.SKIP: "info",
-            }[check.status]
-            self.write_log(f"[{check.status.value}] {check.title} — {check.detail}", kind)
-        self.write_log(doctor.summary(checks), "info")
-        messagebox.showinfo(
-            "Standard comparison",
-            f"{doctor.summary(checks)}\n\nSee the System Log at the bottom for details.",
-        )
-
     def _security_note(self) -> bool:
         """Warn and ask before changing settings while SOLIDWORKS is running."""
         if not self.is_solidworks_running():
@@ -331,35 +310,3 @@ class SWConfigApp(DashboardPage, BackupPage, RestorePage, OptionsPage, StandardP
         from Solidworks import solidworks
 
         return solidworks.is_running()
-
-    # ------------------------------------------------------------------
-    # base folder (where standard.toml relative paths resolve)
-    # ------------------------------------------------------------------
-    def default_base_path(self) -> Path:
-        try:
-            return config_module.default_base()
-        except RepoNotFoundError:
-            return self.base_path
-
-    def set_base_path(self, path: Path | str | None) -> None:
-        """Point the standard paths at another project folder (persisted per user)."""
-        try:
-            self.user_config = config_module.set_base_path(path)
-        except (NotADirectoryError, OSError) as exc:
-            messagebox.showerror("Base folder", str(exc))
-            return
-
-        self.base_path = config_module.resolve_base(self.user_config)
-        self.layout = RepoLayout(root=self.base_path)
-        self.standard_path = standard_module.standard_file_for(self.base_path)
-        self.env = environment.detect(self.layout.root)
-        try:
-            self.standard = Standard.load(self.standard_path, self.layout)
-        except StandardError as exc:
-            self.write_log(f"Standard definition error: {exc}", "error")
-
-        self.selected_backup = None
-        self.plan = None
-        self.refresh_all()
-        self.refresh_standard_view()
-        self.write_log(f"Base folder set to {self.base_path}", "info")

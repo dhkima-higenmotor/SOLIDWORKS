@@ -69,6 +69,32 @@ class RestorePage:
             bg=theme.CARD,
             fg=theme.MUTED,
         ).pack(side="left", padx=(10, 0))
+
+        fix_row = tk.Frame(pick_card, bg=theme.CARD)
+        fix_row.pack(fill="x", padx=12, pady=(0, 4))
+        self.var_fix_paths = tk.BooleanVar(value=True)
+        tk.Checkbutton(
+            fix_row,
+            text="Auto-fix missing paths (search this PC for the right folder)",
+            variable=self.var_fix_paths,
+            command=self._on_fix_option_changed,
+            bg=theme.CARD,
+            fg=theme.TEXT,
+            selectcolor=theme.CARD,
+            activebackground=theme.CARD,
+            activeforeground=theme.TEXT,
+            highlightbackground=theme.CARD,
+            highlightcolor=theme.CARD,
+            font=("TkDefaultFont", 9),
+            bd=0,
+            padx=0,
+        ).pack(side="left")
+        tk.Label(
+            fix_row,
+            text="Paths are validated after the restore either way.",
+            bg=theme.CARD,
+            fg=theme.MUTED,
+        ).pack(side="left", padx=(10, 0))
         self.lbl_restore_info = tk.Label(
             pick_card, text="", bg=theme.CARD, fg=theme.MUTED, anchor="w", justify="left"
         )
@@ -212,6 +238,12 @@ class RestorePage:
         if self.selected_backup is not None:
             self._rebuild_plan()
 
+    def _on_fix_option_changed(self) -> None:
+        state = "on" if self.var_fix_paths.get() else "off"
+        self.write_log(f"Auto-fix missing paths: {state}", "info")
+        if self.selected_backup is not None:
+            self._rebuild_plan()
+
     def on_load_backup(self) -> None:
         index = self.cb_backup.current()
         if index < 0 or index >= len(self.backups):
@@ -266,6 +298,7 @@ class RestorePage:
                     rules=self._current_rules(),
                     include_same=True,
                     scope=self._scope_value(),
+                    fix_paths=bool(self.var_fix_paths.get()),
                 ),
             )
         except Exception as exc:  # noqa: BLE001 - shown to the user
@@ -305,6 +338,8 @@ class RestorePage:
         summary = self.plan.summary()
         if self.plan.version_note():
             summary = f"{summary}  |  {self.plan.version_note()}"
+        if self.plan.skipped_versions:
+            summary = f"{summary}  |  {self.plan.skipped_note()}"
         self.lbl_plan_summary.config(text=summary)
 
         lines: list[str] = []
@@ -327,6 +362,13 @@ class RestorePage:
             lines.append("[Missing target] converted, but the path does not exist on this PC")
             for item in self.plan.missing:
                 lines.append(f"    {item.path}   ({item.name})")
+        if self.plan.auto_fixes:
+            lines.append("")
+            lines.append("[Auto-fixed] folder paths replaced with locations found on this PC")
+            for fix in self.plan.auto_fixes[:30]:
+                lines.append(f"    {fix.old}  ->  {fix.new}   ({fix.name})")
+            if len(self.plan.auto_fixes) > 30:
+                lines.append(f"    ... {len(self.plan.auto_fixes) - 30} more")
         if not lines:
             lines.append("Nothing to change. This PC already matches the backup.")
         self._set_preview_text("\n".join(lines))
@@ -337,6 +379,28 @@ class RestorePage:
             return
         self._rebuild_plan()
         self.write_log(f"Restore plan: {self.plan.summary() if self.plan else '-'}", "info")
+
+    def verify_path_settings(self) -> None:
+        """Confirm that the path settings written by the restore really exist."""
+        if self.plan is None:
+            return
+        issues = restore.verify_paths(self.plan)
+        if not issues:
+            self.write_log(
+                "Path check: every path setting points to an existing location.", "success"
+            )
+            messagebox.showinfo("Path check", "All path settings are valid.")
+            return
+
+        self.write_log(f"Path check: {len(issues)} path(s) still missing.", "warning")
+        for issue in issues[:15]:
+            self.write_log(f"   {issue.name}: {issue.path}", "warning")
+        messagebox.showwarning(
+            "Path check",
+            f"{len(issues)} path setting(s) still point to a missing location.\n\n"
+            + "\n".join(f"{issue.name}: {issue.path}" for issue in issues[:8])
+            + "\n\nUse 'Find and Edit target path automatically' or edit the path manually.",
+        )
 
     def on_auto_detect(self) -> None:
         if self.selected_backup is None:
@@ -464,5 +528,5 @@ class RestorePage:
             )
 
         self.refresh_all()
-        self.write_log("Comparing with the standard after the restore.", "info")
-        self.compare_standard()
+        self.write_log("Restore finished; verifying path settings.", "info")
+        self.verify_path_settings()

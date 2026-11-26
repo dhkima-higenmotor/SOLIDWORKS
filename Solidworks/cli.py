@@ -6,9 +6,10 @@ The same features as the GUI, scriptable::
     swconfig gui        launch the GUI
     swconfig doctor     installation / registry checks (read-only)
     swconfig paths      repository asset folders
-    swconfig standard   preview the standard definition (--capture to rewrite it)
+    swconfig options    system-option sections and their coverage
     swconfig backup     back up the current settings
     swconfig restore    restore a backup (--dry-run to only show the plan)
+    swconfig promote-standard   make a backup the team standard
 """
 
 from __future__ import annotations
@@ -17,10 +18,18 @@ import argparse
 import sys
 from pathlib import Path
 
-from Solidworks import __version__, backup, config, doctor, environment, options, restore
-from Solidworks import standard as standard_module
+from Solidworks import (
+    __version__,
+    backup,
+    datafolder,
+    doctor,
+    environment,
+    options,
+    organize,
+    restore,
+    solidworks,
+)
 from Solidworks.paths import RepoLayout, RepoNotFoundError
-from Solidworks.settings import Standard, StandardError
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,13 +38,6 @@ def build_parser() -> argparse.ArgumentParser:
         description="SOLIDWORKS standard environment tool (run without arguments for the GUI)",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    parser.add_argument(
-        "--base",
-        type=Path,
-        default=None,
-        metavar="DIR",
-        help="project folder used to resolve standard paths (default: configured or detected)",
-    )
     sub = parser.add_subparsers(dest="command", metavar="command")
 
     sub.add_parser("gui", help="launch the GUI")
@@ -47,13 +49,6 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         metavar="YEAR",
         help="SOLIDWORKS version to check (default: newest installed)",
-    )
-    p_doctor.add_argument(
-        "--standard",
-        type=Path,
-        default=None,
-        metavar="FILE",
-        help="standard definition file (default: <base>/Solidworks/standard.toml or bundled)",
     )
 
     sub.add_parser("paths", help="show repository asset folders")
@@ -74,17 +69,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="compare the sections with a backup",
     )
-
-    p_standard = sub.add_parser("standard", help="preview or capture the standard definition")
-    p_standard.add_argument(
-        "--standard",
-        type=Path,
-        default=None,
-        metavar="FILE",
-        help="standard definition file (default: <base>/Solidworks/standard.toml or bundled)",
-    )
-    p_standard.add_argument(
-        "--capture", action="store_true", help="capture the current system settings as the standard"
+    p_options.add_argument(
+        "--all",
+        action="store_true",
+        dest="all_versions",
+        help="summarise every SOLIDWORKS version installed on this PC",
     )
 
     p_backup = sub.add_parser("backup", help="back up the current settings")
@@ -97,7 +86,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     p_restore = sub.add_parser("restore", help="restore a backup")
-    p_restore.add_argument("backup", type=Path, metavar="BACKUP_DIR", help="backup folder")
+    p_restore.add_argument(
+        "backup",
+        type=Path,
+        metavar="BACKUP_DIR",
+        help="backup folder (or 'standard' for the team standard)",
+    )
     p_restore.add_argument("--dry-run", action="store_true", help="show the plan without applying")
     p_restore.add_argument("--yes", action="store_true", help="apply without confirmation")
     p_restore.add_argument(
@@ -105,6 +99,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["all", "options"],
         default="all",
         help="apply everything or only the system options tree (default: all)",
+    )
+    p_restore.add_argument(
+        "--no-fix-paths",
+        action="store_false",
+        dest="fix_paths",
+        help="do not search this PC for missing folders while planning",
     )
     p_restore.add_argument(
         "--limit",
@@ -126,6 +126,28 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="BACKUP_DIR",
         help="backup folder (default: newest non-standard backup)",
     )
+
+    p_organize = sub.add_parser(
+        "organize",
+        help="remove SOLIDWORKS versions that are not kept (programs, registry, data)",
+    )
+    p_organize.add_argument(
+        "--keep",
+        default="",
+        metavar="YEARS",
+        help="versions to keep, comma separated (default: keep every version)",
+    )
+    p_organize.add_argument("--dry-run", action="store_true", help="show what would be removed")
+    p_organize.add_argument("--yes", action="store_true", help="perform the removal without asking")
+
+    p_data = sub.add_parser(
+        "organize-data",
+        help="keep one 'C:\\SOLIDWORKS Data' folder and remove the duplicates",
+    )
+    p_data.add_argument(
+        "--dry-run", action="store_true", help="show what would be moved or deleted"
+    )
+    p_data.add_argument("--yes", action="store_true", help="perform the cleanup without asking")
     return parser
 
 
@@ -137,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         return run()
 
     try:
-        layout = RepoLayout(root=args.base) if args.base else config.current_layout()
+        layout = RepoLayout.discover()
     except RepoNotFoundError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -148,14 +170,16 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_doctor(layout, args)
     if args.command == "options":
         return _cmd_options(layout, args)
-    if args.command == "standard":
-        return _cmd_standard(layout, args)
     if args.command == "backup":
         return _cmd_backup(layout, args)
     if args.command == "restore":
         return _cmd_restore(layout, args)
     if args.command == "promote-standard":
         return _cmd_promote_standard(layout, args)
+    if args.command == "organize":
+        return _cmd_organize(layout, args)
+    if args.command == "organize-data":
+        return _cmd_organize_data(layout, args)
     return 0
 
 
@@ -176,9 +200,7 @@ def _cmd_paths(layout: RepoLayout) -> int:
 # doctor
 # ----------------------------------------------------------------------
 def _cmd_doctor(layout: RepoLayout, args: argparse.Namespace) -> int:
-    checks = doctor.collect(
-        layout, args.standard or standard_module.standard_file_for(layout.root), args.sw_version
-    )
+    checks = doctor.collect(layout, args.sw_version)
     print(doctor.render(checks))
     return doctor.exit_code(checks)
 
@@ -187,6 +209,23 @@ def _cmd_doctor(layout: RepoLayout, args: argparse.Namespace) -> int:
 # options
 # ----------------------------------------------------------------------
 def _cmd_options(layout: RepoLayout, args: argparse.Namespace) -> int:
+    if getattr(args, "all_versions", False):
+        versions = options.live_versions()
+        if not versions:
+            print("error: no SOLIDWORKS settings found for this user.", file=sys.stderr)
+            return 2
+        print(f"SOLIDWORKS versions on this PC: {', '.join(str(v) for v in versions)}")
+        for year in versions:
+            groups = options.live_groups(year)
+            covered, _excluded = options.split_groups(groups)
+            sections, values = options.summary(groups)
+            covered_sections, covered_values = options.summary(covered)
+            print(
+                f"  {year}: {sections} sections · {values:,} values "
+                f"(covered {covered_sections} sections · {covered_values:,} values)"
+            )
+        return 0
+
     env = environment.detect(layout.root)
     version = args.sw_version or env.sw_version
     if version is None:
@@ -210,11 +249,11 @@ def _cmd_options(layout: RepoLayout, args: argparse.Namespace) -> int:
     stats = None
     if args.diff is not None:
         try:
-            source = backup.Backup.load(args.diff)
+            source = backup.Backup.load(_resolve_backup_path(layout, args.diff))
         except backup.BackupError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-        plan = restore.plan_restore(source, env, scope=restore.SCOPE_OPTIONS)
+        plan = restore.plan_restore(source, env, scope=restore.SCOPE_OPTIONS, fix_paths=False)
         stats = options.plan_groups(plan, version)
         print(f"  vs backup {source.path.name}: {plan.summary()}")
 
@@ -239,66 +278,6 @@ def _cmd_options(layout: RepoLayout, args: argparse.Namespace) -> int:
 
 
 # ----------------------------------------------------------------------
-# standard
-# ----------------------------------------------------------------------
-def _cmd_standard(layout: RepoLayout, args: argparse.Namespace) -> int:
-    standard_path = args.standard or standard_module.standard_file_for(layout.root)
-    try:
-        standard = Standard.load(standard_path, layout)
-    except StandardError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-
-    if args.capture:
-        env = environment.detect(layout.root)
-        target = args.standard or standard_module.capture_target_for(layout.root)
-        try:
-            captured = standard_module.capture(layout, env.sw_version, standard)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            standard_module.save(captured, target, layout)
-        except Exception as exc:  # noqa: BLE001 - reported to the user
-            print(f"error: {exc}", file=sys.stderr)
-            return 1
-        print(f"Standard captured: {target}")
-        print(
-            f"  SOLIDWORKS {captured.meta.get('solidworks')} @ {captured.meta.get('captured_host')}"
-        )
-        return 0
-
-    print(f"Standard: {standard.name}")
-    if standard.description:
-        print(f"Description: {standard.description}")
-    print(f"Base folder: {layout.root}")
-    print(f"Definition file: {standard_path}")
-    if standard.meta:
-        captured_at = standard.meta.get("captured_at", "-")
-        captured_host = standard.meta.get("captured_host", "-")
-        print(f"Captured: {captured_at} @ {captured_host}")
-
-    if standard.file_locations:
-        print()
-        print("File locations")
-        for location in standard.file_locations:
-            print(f"  - {location.label} [{location.mode}]")
-            print(f"      {registry_relative(location.key, location.value_name)}")
-            for path in location.paths:
-                print(f"      {path}")
-
-    if standard.default_templates:
-        print()
-        print("Default templates")
-        for template in standard.default_templates:
-            print(f"  - {template.label}")
-            print(f"      {registry_relative(template.key, template.value_name)}")
-            print(f"      {template.path}")
-    return 0
-
-
-def registry_relative(key: str, value_name: str) -> str:
-    return f"SOLIDWORKS <year>\\{key}\\{value_name}"
-
-
-# ----------------------------------------------------------------------
 # backup
 # ----------------------------------------------------------------------
 def _cmd_backup(layout: RepoLayout, args: argparse.Namespace) -> int:
@@ -310,7 +289,6 @@ def _cmd_backup(layout: RepoLayout, args: argparse.Namespace) -> int:
             env,
             label=label,
             include_volatile=args.include_volatile,
-            standard_file=standard_module.standard_file_for(layout.root),
         )
     except Exception as exc:  # noqa: BLE001 - reported to the user
         print(f"error: backup failed ({exc})", file=sys.stderr)
@@ -345,7 +323,7 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    plan = restore.plan_restore(source, env, scope=args.scope)
+    plan = restore.plan_restore(source, env, scope=args.scope, fix_paths=args.fix_paths)
     print(f"Backup: {source.path}")
     if backup.is_team_standard(source):
         print("Team standard: yes")
@@ -354,6 +332,8 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
     print(f"Scope: {'system options only' if args.scope == 'options' else 'all settings'}")
     if plan.version_note():
         print(f"Convert: {plan.version_note()}")
+    if plan.skipped_versions:
+        print(f"Skipped: {plan.skipped_note()}")
     print(f"Plan: {plan.summary()}")
     for rule in plan.rules:
         if rule.active:
@@ -366,6 +346,8 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
             print(f"      to:   {op.display_new}")
         if len(plan.changes) > args.limit:
             print(f"  ... {len(plan.changes) - args.limit} more")
+        for fix in plan.auto_fixes[: args.limit]:
+            print(f"  [auto-fix] {fix.old} -> {fix.new} ({fix.name})")
         for item in plan.unresolved:
             print(f"  [needs review] {item.path} ({item.name})")
         return 0
@@ -385,6 +367,14 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
     print(f"Restore finished: {result.written} written, {result.failed} failed")
     for error in result.errors[:5]:
         print(f"  failed: {error}", file=sys.stderr)
+
+    issues = restore.verify_paths(plan)
+    if issues:
+        print(f"Path check: {len(issues)} path(s) still point to a missing location")
+        for issue in issues[:10]:
+            print(f"  {issue.name}: {issue.path}")
+    else:
+        print("Path check: every path setting exists")
     return 0 if result.failed == 0 else 1
 
 
@@ -421,3 +411,105 @@ def _cmd_promote_standard(layout: RepoLayout, args: argparse.Namespace) -> int:
     print(f"  from {source.path.name} · {promoted.value_count:,} values")
     print("  commit backups/standard/ to share it with the team.")
     return 0
+
+
+# ----------------------------------------------------------------------
+# organize
+# ----------------------------------------------------------------------
+def _cmd_organize(layout: RepoLayout, args: argparse.Namespace) -> int:
+    env = environment.detect(layout.root)
+    versions = organize.discover(env)
+    if not versions:
+        print("No SOLIDWORKS version found on this PC.")
+        return 0
+
+    print("SOLIDWORKS versions on this PC:")
+    for version in versions:
+        print(f"  {version.year:<5} {version.state:<9} {version.summary()}")
+        print(f"        program: {version.install_folder or '-'}")
+        for path in version.data_folders:
+            print(f"        data   : {path}")
+
+    keep = {version.year for version in versions}
+    if args.keep:
+        try:
+            keep = {int(part) for part in args.keep.replace(" ", "").split(",") if part}
+        except ValueError:
+            print(
+                f"error: --keep expects years like 2026,2025 (got {args.keep!r})", file=sys.stderr
+            )
+            return 2
+        unknown = keep - {version.year for version in versions}
+        if unknown:
+            print(
+                "warning: not found on this PC: "
+                + ", ".join(str(year) for year in sorted(unknown)),
+                file=sys.stderr,
+            )
+
+    print()
+    plan = organize.build_plan(versions, keep, running=solidworks.is_running())
+    print(organize.render_plan(plan))
+    if plan.blockers:
+        for blocker in plan.blockers:
+            print(f"error: {blocker}", file=sys.stderr)
+        return 1
+    if args.dry_run or plan.empty:
+        return 0
+    if not args.yes:
+        print("\nRe-run with --yes to delete the items above.", file=sys.stderr)
+        return 1
+
+    saved = organize.pre_organize_backup(layout.root, env, plan.years)
+    if saved is not None:
+        print(f"Settings saved before organize: {saved}")
+    report = organize.execute(plan, on_log=lambda line: print(f"  {line}"))
+    print(report.summary())
+    for failure in report.failures:
+        print(f"  failed: {failure}", file=sys.stderr)
+    for trace in report.remaining:
+        print(f"  still present: {trace}")
+    return 0 if report.ok else 1
+
+
+# ----------------------------------------------------------------------
+# organize-data
+# ----------------------------------------------------------------------
+def _cmd_organize_data(layout: RepoLayout, args: argparse.Namespace) -> int:
+    env = environment.detect(layout.root)
+    versions = organize.discover(env)
+    if len(versions) != 1:
+        print(
+            "error: keep exactly one SOLIDWORKS version before organizing the data path "
+            f"(found {len(versions)}).",
+            file=sys.stderr,
+        )
+        return 2
+    version = versions[0].year
+
+    plan = datafolder.plan_data_organize(version, running=solidworks.is_running())
+    print(f"SOLIDWORKS {version}")
+    print(f"Data folder in use: {plan.in_use or '(unknown)'}")
+    print(f"Target folder     : {plan.base}")
+    print()
+    print(datafolder.render_plan(plan))
+    if plan.blockers:
+        for blocker in plan.blockers:
+            print(f"error: {blocker}", file=sys.stderr)
+        return 1
+    if args.dry_run or plan.empty:
+        return 0
+    if not args.yes:
+        print("\nRe-run with --yes to apply the changes above.", file=sys.stderr)
+        return 1
+
+    saved = organize.pre_organize_backup(layout.root, env, [version])
+    if saved is not None:
+        print(f"Settings saved before the change: {saved}")
+    report = datafolder.execute(plan, on_log=lambda line: print(f"  {line}"))
+    print(report.summary())
+    for failure in report.failures:
+        print(f"  failed: {failure}", file=sys.stderr)
+    for item in report.remaining:
+        print(f"  still present: {item}")
+    return 0 if report.ok else 1

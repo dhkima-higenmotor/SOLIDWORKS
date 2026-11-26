@@ -6,13 +6,12 @@ paths when a backup from another PC is restored.
 
 Read-only helpers::
 
-    swconfig paths      show repository asset folders
-    swconfig standard   preview the standard definition (standard.toml)
+    swconfig options    list the system-option sections and their coverage
     swconfig doctor     check installation and registry state
 
 Interactive and write operations (GUI)::
 
-    swconfig            launch the GUI (backup / restore / standard)
+    swconfig            launch the GUI (backup / restore / options)
 """
 
 from __future__ import annotations

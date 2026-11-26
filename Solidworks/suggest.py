@@ -15,9 +15,13 @@ import os
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from Solidworks.environment import Environment
-from Solidworks.restore import Plan
+from Solidworks.remap import looks_absolute
+
+if TYPE_CHECKING:  # avoid a runtime import cycle (restore imports this module)
+    from Solidworks.restore import Plan
 
 #: Directory levels searched below each root
 MAX_DEPTH = 3
@@ -235,3 +239,91 @@ def find_suggestions(
             )
             break
     return suggestions
+
+
+@dataclass(frozen=True, slots=True)
+class Fix:
+    """One path corrected automatically during a restore."""
+
+    old: str
+    new: str
+    reason: str
+
+
+class PathFixer:
+    """Find replacements for directory paths that do not exist on this PC.
+
+    Only folders are resolved: guessing a file path would be unsafe, so file
+    values are left to the regular path remapping. Searches are cached and
+    capped so a restore stays responsive.
+    """
+
+    def __init__(
+        self,
+        target: Environment,
+        roots: list[Path] | None = None,
+        max_depth: int = MAX_DEPTH,
+        budget: int = NODE_BUDGET,
+        max_lookups: int = 40,
+    ) -> None:
+        self.roots = roots if roots is not None else search_roots(target)
+        self.max_depth = max_depth
+        self.budget = budget
+        self.max_lookups = max_lookups
+        self._cache: dict[str, tuple[Path | None, str]] = {}
+        self._lookups = 0
+
+    def find(self, path_text: str) -> tuple[Path | None, str]:
+        key = os.path.normcase(path_text)
+        if key in self._cache:
+            return self._cache[key]
+        if self._lookups >= self.max_lookups:
+            return None, ""
+        self._lookups += 1
+
+        result: tuple[Path | None, str] = (None, "")
+        for candidate in drive_alternatives(path_text):
+            result = (candidate, "same relative path exists on another drive")
+            break
+        if result[0] is None:
+            for length in (2, 1):
+                candidate = find_by_tail(path_text, self.roots, length, self.max_depth, self.budget)
+                if candidate is not None:
+                    label = "\\".join(_tail(path_text, length))
+                    result = (candidate, f"folder ending with '{label}' exists on this PC")
+                    break
+        self._cache[key] = result
+        return result
+
+
+def _is_placeholder(text: str) -> bool:
+    """SOLIDWORKS / Windows placeholders must never be rewritten."""
+    lowered = text.lower()
+    if "%" in text or "$(" in text:
+        return True
+    return "current_user" in lowered
+
+
+def fix_path_list(text: str, fixer: PathFixer) -> tuple[str, list[Fix]]:
+    """Rewrite the components of a ``;`` list that point at missing folders."""
+    if not text or fixer is None:
+        return text, []
+    parts = text.split(";")
+    fixes: list[Fix] = []
+    for index, part in enumerate(parts):
+        candidate_text = part.strip()
+        if not candidate_text or not looks_absolute(candidate_text):
+            continue
+        if _is_placeholder(candidate_text):
+            continue
+        if Path(candidate_text).exists():
+            continue
+        # Only folders: a file name would be a guess we cannot verify.
+        if "." in Path(candidate_text).name:
+            continue
+        found, reason = fixer.find(candidate_text)
+        if found is None:
+            continue
+        parts[index] = str(found)
+        fixes.append(Fix(candidate_text, str(found), reason))
+    return ";".join(parts), fixes

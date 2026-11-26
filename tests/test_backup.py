@@ -59,17 +59,11 @@ def fake_registry(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_create_writes_manifest_and_registry(tmp_path: Path) -> None:
-    standard = tmp_path / "standard.toml"
-    standard.write_text("[profile]\nname = 'x'\n", encoding="utf-8")
-
-    created = backup.create(
-        tmp_path / "backups", make_env(tmp_path), label="test", standard_file=standard
-    )
+    created = backup.create(tmp_path / "backups", make_env(tmp_path), label="test")
 
     assert created.path.is_dir()
     assert (created.path / backup.MANIFEST_NAME).is_file()
     assert (created.path / backup.REGISTRY_NAME).is_file()
-    assert (created.path / backup.STANDARD_NAME).is_file()
     assert created.label == "test"
     assert created.sw_version == 2026
     assert created.value_count == 2  # AutoSave + Content Manager Folders (volatile excluded)

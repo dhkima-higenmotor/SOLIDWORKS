@@ -7,7 +7,6 @@ from tkinter import messagebox, ttk
 
 from Solidworks import backup as backup_module
 from Solidworks.gui import navigation, theme
-from Solidworks.settings import STANDARD_FILE
 
 
 class BackupPage:
@@ -168,7 +167,6 @@ class BackupPage:
                     self.env,
                     label=label,
                     include_volatile=include_volatile,
-                    standard_file=STANDARD_FILE,
                 ),
             )
         except Exception as exc:  # noqa: BLE001 - shown to the user as-is
