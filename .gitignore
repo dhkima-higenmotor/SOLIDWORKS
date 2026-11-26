@@ -136,3 +136,17 @@ build/
 
 # ETC
 *.tmp
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# 설정 백업 (팀 표준인 backups/standard/ 만 예외로 git 관리)
+backups/*
+!backups/standard/
+

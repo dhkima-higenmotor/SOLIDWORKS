@@ -1,0 +1,39 @@
+[project]
+name = "solidworks-config"
+version = "0.1.0"
+description = "SOLIDWORKS standard environment toolkit (backup / restore / standard)"
+readme = "README.md"
+authors = [
+    { name = "dhkima", email = "dhkima@higenrnm.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+swconfig = "Solidworks.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+# Use a flat layout (pyproject.toml + Solidworks/) instead of the default src/ layout.
+[tool.uv.build-backend]
+module-name = "Solidworks"
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

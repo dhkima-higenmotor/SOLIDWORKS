@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "solidworks-config",
+    "version": "0.1.0"
+  },
+  "created": "2026-11-26T16:42:17+09:00",
+  "label": "Baseline 2026-11-26",
+  "environment": {
+    "hostname": "HRCWWORKS19",
+    "user": "dhkima",
+    "user_home": "C:\\Users\\dhkima",
+    "repo_root": "D:\\github\\SOLIDWORKS",
+    "programdata": "C:\\ProgramData\\SolidWorks",
+    "sw_version": 2026,
+    "sw_install": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS",
+    "platform": "Windows-10-10.0.19044-SP0",
+    "python": "3.12.13"
+  },
+  "registry_root": "Software\\SolidWorks",
+  "excluded_keys": [
+    "AddInsStartup",
+    "Diagnostics",
+    "DockingPaneLayouts",
+    "IM",
+    "Licenses",
+    "MainFrm",
+    "Recent File List",
+    "Recent Folder List",
+    "Recent Macro File List",
+    "SW Event Log",
+    "Security",
+    "Startup"
+  ],
+  "include_volatile": false,
+  "stats": {
+    "keys": 2022,
+    "values": 11545
+  },
+  "options": {
+    "version": 2026,
+    "groups": 76,
+    "values": 9652
+  }
+}
