@@ -167,3 +167,36 @@ def test_render_plan_when_nothing_to_remove() -> None:
 
 def test_registry_delete_key_missing() -> None:
     assert registry.delete_key(r"Software\SolidWorks\SOLIDWORKS 1900") is False
+
+
+def test_plan_keep_latest_keeps_newest_installed_and_removes_older() -> None:
+    versions = [
+        organize.Version(year=2024, products=[product(2024)], user_key=True),
+        organize.Version(year=2025, products=[product(2025)], user_key=True),
+        organize.Version(year=2026, products=[product(2026)], user_key=True),
+    ]
+    keep_year, plan = organize.plan_keep_latest(versions=versions, running=False)
+    assert keep_year == 2026
+    assert plan is not None
+    assert plan.years == [2024, 2025]
+
+
+def test_plan_keep_latest_ignores_newer_leftover_when_picking_kept_version() -> None:
+    versions = [
+        organize.Version(year=2025, products=[product(2025)], user_key=True),
+        organize.Version(year=2026, user_key=True),  # leftover (no MSI products)
+    ]
+    keep_year, plan = organize.plan_keep_latest(versions=versions, running=False)
+    assert keep_year == 2025
+    assert plan is not None
+    assert plan.years == [2026]
+
+
+def test_plan_keep_latest_returns_none_for_single_or_uninstalled() -> None:
+    single = [organize.Version(year=2026, products=[product(2026)])]
+    assert organize.plan_keep_latest(versions=single, running=False) == (None, None)
+    leftovers_only = [
+        organize.Version(year=2025, user_key=True),
+        organize.Version(year=2026, user_key=True),
+    ]
+    assert organize.plan_keep_latest(versions=leftovers_only, running=False) == (None, None)

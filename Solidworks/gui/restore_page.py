@@ -6,8 +6,9 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from Solidworks import backup as backup_module
-from Solidworks import restore, suggest
+from Solidworks import organize, restore, solidworks, suggest
 from Solidworks.gui import navigation, theme
+from Solidworks.gui.cleanup_dialog import ask_multiversion_cleanup
 from Solidworks.gui.edit_path_dialog import ask_target_path
 from Solidworks.gui.suggest_dialog import ask_suggestions
 from Solidworks.remap import PathRule, build_rules
@@ -90,6 +91,27 @@ class RestorePage:
         )
         self.lbl_scope_hint.pack(side="left", fill="x", expand=True, padx=(10, 0))
         self._wrap_to_width(self.lbl_scope_hint)
+
+        target_row = tk.Frame(pick_card, bg=theme.CARD)
+        target_row.pack(fill="x", padx=12, pady=(0, 4))
+        tk.Label(
+            target_row, text="Target version:", bg=theme.CARD, fg=theme.TEXT, width=13, anchor="w"
+        ).pack(side="left")
+        self.cb_target_version = ttk.Combobox(target_row, state="readonly", width=28)
+        self.cb_target_version.pack(side="left")
+        self.cb_target_version.bind(
+            "<<ComboboxSelected>>", lambda _event: self._on_target_version_changed()
+        )
+        self.lbl_target_hint = tk.Label(
+            target_row,
+            text="Choose which SOLIDWORKS version on this PC receives the settings.",
+            bg=theme.CARD,
+            fg=theme.MUTED,
+            anchor="w",
+            justify="left",
+        )
+        self.lbl_target_hint.pack(side="left", fill="x", expand=True, padx=(10, 0))
+        self._wrap_to_width(self.lbl_target_hint)
 
         fix_row = tk.Frame(pick_card, bg=theme.CARD)
         fix_row.pack(fill="x", padx=12, pady=(0, 4))
@@ -298,11 +320,45 @@ class RestorePage:
         self.cb_backup["values"] = [self._backup_label(item) for item in self.backups]
         if self.backups and not self.cb_backup.get():
             self.cb_backup.current(0)
+        self._refresh_target_versions()
         self._update_team_badge()
         if self.selected_backup is None:
             self._set_preview_text("Select a backup and press [Load].")
             self.lbl_plan_summary.config(text="Load a backup to begin.")
         self._schedule_restore_fit()
+
+    def _refresh_target_versions(self) -> None:
+        previous = self._selected_target_version()
+        installed = sorted(solidworks.installed_versions(), reverse=True)
+        active = set(solidworks.active_versions())
+        auto_label = f"Auto (SOLIDWORKS {self.env.sw_version or '-'})"
+        choices: list[tuple[int | None, str]] = [(None, auto_label)]
+        for year in installed:
+            suffix = "" if year in active else " (registry only)"
+            choices.append((year, f"SOLIDWORKS {year}{suffix}"))
+        self._target_version_choices = choices
+        self.cb_target_version["values"] = [label for _year, label in choices]
+        index = next((i for i, (year, _label) in enumerate(choices) if year == previous), 0)
+        self.cb_target_version.current(index)
+
+    def _selected_target_version(self) -> int | None:
+        choices = getattr(self, "_target_version_choices", [])
+        if not hasattr(self, "cb_target_version"):
+            return None
+        index = self.cb_target_version.current()
+        if 0 <= index < len(choices):
+            return choices[index][0]
+        return None
+
+    def _target_env(self):
+        return restore.target_environment(self.env, self._selected_target_version())
+
+    def _on_target_version_changed(self) -> None:
+        self.overrides.clear()
+        self.extra_rules.clear()
+        self.write_log(f"Restore target version: {self.cb_target_version.get()}", "info")
+        if self.selected_backup is not None:
+            self._rebuild_plan()
 
     def _backup_label(self, item: backup_module.Backup) -> str:
         stamp = item.created[:19].replace("T", " ")
@@ -365,7 +421,9 @@ class RestorePage:
         """Detected roots plus any custom mapping added by the user."""
         if self.selected_backup is None:
             return []
-        rules = build_rules(self.selected_backup.environment, self.env, self.overrides)
+        rules = build_rules(
+            restore.source_environment(self.selected_backup), self._target_env(), self.overrides
+        )
         for rule in self.extra_rules:
             rules.append(
                 PathRule(
@@ -389,12 +447,13 @@ class RestorePage:
     def _rebuild_plan(self) -> None:
         if self.selected_backup is None:
             return
+        target_env = self._target_env()
         try:
             self.plan = self.perform(
                 "Building restore plan",
                 lambda: restore.plan_restore(
                     self.selected_backup,
-                    self.env,
+                    target_env,
                     rules=self._current_rules(),
                     include_same=True,
                     scope=self._scope_value(),
@@ -413,13 +472,14 @@ class RestorePage:
         if backup is None or self.plan is None:
             return
         source_env = backup.environment
+        target_env = self._target_env()
         heading = "Team standard" if backup_module.is_team_standard(backup) else "Backup"
         self.lbl_restore_info.config(
             text=(
                 f"{heading}: {backup.created[:19].replace('T', ' ')} · {backup.label} · "
                 f"{source_env.hostname} ({source_env.user}) · "
                 f"SOLIDWORKS {backup.sw_version or '-'} -> "
-                f"this PC SOLIDWORKS {self.env.sw_version or '-'} · "
+                f"this PC SOLIDWORKS {target_env.sw_version or '-'} · "
                 f"scope: {self.cb_scope.get()}"
             )
         )
@@ -541,7 +601,7 @@ class RestorePage:
         try:
             suggestions = self.perform(
                 "Searching target paths",
-                lambda: suggest.find_suggestions(self.plan, self.env),
+                lambda: suggest.find_suggestions(self.plan, self._target_env()),
             )
         except Exception as exc:  # noqa: BLE001 - shown to the user
             self.write_log(f"Path search failed: {exc}", "error")
@@ -569,10 +629,131 @@ class RestorePage:
             "success",
         )
 
+    def _maybe_clean_older_versions(self) -> bool:
+        """Offer to remove older SOLIDWORKS versions before restoring.
+
+        Returns ``True`` when the restore should continue, ``False`` when the
+        user cancelled or the cleanup failed.
+        """
+        if self.is_solidworks_running():
+            return True
+        keep_year, org_plan = self.perform(
+            "Checking SOLIDWORKS versions",
+            lambda: organize.plan_keep_latest(env=self.env, running=False),
+        )
+        if keep_year is None or org_plan is None or org_plan.blockers:
+            return True
+        selected_target = self._selected_target_version()
+        if selected_target is not None and selected_target != keep_year:
+            return True
+
+        choice = ask_multiversion_cleanup(self, keep_year, org_plan)
+        if choice == "cancel":
+            self.write_log("Restore cancelled.", "info")
+            return False
+        if choice == "skip":
+            self.write_log("Skipped older SOLIDWORKS version cleanup; continuing restore.", "info")
+            return True
+
+        saved = organize.pre_organize_backup(self.layout.root, self.env, org_plan.years)
+        if saved is not None:
+            self.write_log(f"Settings saved before cleanup: {saved}", "info")
+        report = self._run_organize(org_plan)
+        if report is None or not report.ok:
+            if report is not None:
+                for failure in report.failures:
+                    self.write_log(failure, "error")
+                for trace in report.remaining:
+                    self.write_log(f"still present: {trace}", "warning")
+            self.write_log("Older version cleanup did not complete; restore cancelled.", "error")
+            messagebox.showwarning(
+                "Cleanup incomplete",
+                "Older SOLIDWORKS version cleanup did not complete.\n"
+                "Restore was stopped to avoid applying settings to a half-cleaned system.\n\n"
+                "See the System Log for details.",
+            )
+            self.refresh_all()
+            return False
+
+        self.write_log(f"Older versions removed: {report.summary()}", "success")
+        self.overrides.clear()
+        self.extra_rules.clear()
+        self.refresh_all()
+        if hasattr(self, "cb_target_version"):
+            self.cb_target_version.current(0)
+        self._rebuild_plan()
+        return self.plan is not None
+
+    def _ensure_first_run_initialized(self) -> bool:
+        """If the target SOLIDWORKS version has never been launched yet, launch
+        and close it automatically so its initial HKCU tree exists before restore.
+        """
+        target_env = self._target_env()
+        version = target_env.sw_version
+        if version is None or not solidworks.needs_first_run(version):
+            return True
+
+        self.write_log(
+            f"SOLIDWORKS {version} has not been launched yet; running first-time initialization...",
+            "info",
+        )
+        outcome = self._run_with_progress(
+            f"Initializing SOLIDWORKS {version}",
+            f"Launching SOLIDWORKS {version} once to create initial settings, then closing it...",
+            lambda log: solidworks.initialize_first_run(version, on_log=log),
+        )
+        if not isinstance(outcome, tuple) or not outcome[0]:
+            detail = outcome[1] if isinstance(outcome, tuple) else "unexpected error"
+            self.write_log(f"First-run initialization failed: {detail}", "error")
+            messagebox.showwarning(
+                "SOLIDWORKS initialization failed",
+                f"Could not initialize SOLIDWORKS {version} automatically:\n{detail}\n\n"
+                "Please launch and close SOLIDWORKS once manually, then run Restore again.",
+            )
+            return False
+
+        self.write_log(f"SOLIDWORKS {version} first-run initialization complete.", "success")
+        self.refresh_all()
+        self._rebuild_plan()
+        return self.plan is not None
+
+    def _show_advisories(self, plan: restore.Plan, target_env) -> None:
+        advisories = restore.collect_advisories(plan, target_env)
+        if not advisories:
+            return
+        for item in advisories:
+            self.write_log(f"Recommendation [{item.title}]: {item.detail.splitlines()[0]}", "info")
+        messagebox.showinfo(
+            "Recommended follow-up checks",
+            restore.format_advisories(advisories),
+        )
+
     def on_execute_restore(self) -> None:
         if self.selected_backup is None or self.plan is None:
             messagebox.showinfo("Select a backup", "Load a backup and review the preview first.")
             return
+        gap_issue = restore.version_gap_issue(self.plan.source_version, self.plan.target_version)
+        if gap_issue:
+            self.write_log(f"Restore stopped: {gap_issue.splitlines()[0]}", "warning")
+            messagebox.showwarning("Upgrade SOLIDWORKS recommended", gap_issue)
+            return
+        counts = self.plan.counts()
+        if counts["create"] + counts["update"] == 0:
+            messagebox.showinfo("Nothing to change", "This PC already matches the backup.")
+            return
+        if not self._security_note():
+            return
+        if not self._maybe_clean_older_versions():
+            return
+
+        gap_issue = restore.version_gap_issue(self.plan.source_version, self.plan.target_version)
+        if gap_issue:
+            self.write_log(f"Restore stopped: {gap_issue.splitlines()[0]}", "warning")
+            messagebox.showwarning("Upgrade SOLIDWORKS recommended", gap_issue)
+            return
+        if not self._ensure_first_run_initialized():
+            return
+
         counts = self.plan.counts()
         if counts["create"] + counts["update"] == 0:
             messagebox.showinfo("Nothing to change", "This PC already matches the backup.")
@@ -591,8 +772,9 @@ class RestorePage:
             )
         if not messagebox.askyesno("Run restore", question):
             return
-        if not self._security_note():
-            return
+
+        applied_plan = self.plan
+        applied_target = self._target_env()
 
         try:
             safety = self.perform(
@@ -604,7 +786,7 @@ class RestorePage:
                 ),
             )
             self.write_log(f"Pre-restore backup: {safety.path}", "info")
-            result = self.perform("Restoring", lambda: restore.execute(self.plan))
+            result = self.perform("Restoring", lambda: restore.execute(applied_plan))
         except Exception as exc:  # noqa: BLE001 - shown to the user
             self.write_log(f"Restore failed: {exc}", "error")
             messagebox.showerror("Restore failed", str(exc))
@@ -631,3 +813,4 @@ class RestorePage:
         self.refresh_all()
         self.write_log("Restore finished; verifying path settings.", "info")
         self.verify_path_settings()
+        self._show_advisories(applied_plan, applied_target)

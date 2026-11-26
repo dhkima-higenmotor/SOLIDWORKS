@@ -432,6 +432,33 @@ def plan_organize(
     return build_plan(versions, keep, running)
 
 
+def plan_keep_latest(
+    versions: list[Version] | None = None,
+    env: Environment | None = None,
+    running: bool | None = None,
+) -> tuple[int | None, RemovalPlan | None]:
+    """Plan removal of every SOLIDWORKS version except the newest **installed** one.
+
+    Returns ``(None, None)`` when only one version is present or when no real
+    installed version (``version.installed``) is detected, so a leftover key
+    can never cause a real installation to be removed.
+    """
+    if versions is None:
+        versions = discover(env)
+    if len(versions) <= 1:
+        return None, None
+    installed = [version for version in versions if version.installed]
+    if not installed:
+        return None, None
+    keep_year = max(version.year for version in installed)
+    if running is None:
+        running = solidworks.is_running()
+    plan = build_plan(versions, {keep_year}, running)
+    if plan.empty:
+        return keep_year, None
+    return keep_year, plan
+
+
 # ---------------------------------------------------------------------------
 # Execution
 # ---------------------------------------------------------------------------
@@ -521,6 +548,7 @@ def run_elevated(script: str, log_path: Path) -> tuple[bool, str]:
             ["powershell", "-NoProfile", "-Command", command],
             capture_output=True,
             text=True,
+            errors="replace",
             timeout=3600,
             creationflags=_CREATE_NO_WINDOW,
         )

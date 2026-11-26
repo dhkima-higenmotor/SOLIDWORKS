@@ -4,8 +4,8 @@
     "name": "solidworks-config",
     "version": "0.1.0"
   },
-  "created": "2026-11-26T16:42:17+09:00",
-  "label": "Baseline 2026-11-26",
+  "created": "2026-11-27T07:08:28+09:00",
+  "label": "Baseline 2026-11-27",
   "environment": {
     "hostname": "HRCWWORKS19",
     "user": "dhkima",
@@ -14,6 +14,7 @@
     "programdata": "C:\\ProgramData\\SolidWorks",
     "sw_version": 2026,
     "sw_install": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS",
+    "sw_data": "C:\\SOLIDWORKS Data",
     "platform": "Windows-10-10.0.19044-SP0",
     "python": "3.12.13"
   },
@@ -34,12 +35,18 @@
   ],
   "include_volatile": false,
   "stats": {
-    "keys": 2022,
-    "values": 11545
+    "keys": 1983,
+    "values": 11225
   },
   "options": {
     "version": 2026,
-    "groups": 76,
-    "values": 9652
+    "groups": 75,
+    "values": 9332,
+    "by_version": {
+      "2026": {
+        "groups": 75,
+        "values": 9332
+      }
+    }
   }
 }

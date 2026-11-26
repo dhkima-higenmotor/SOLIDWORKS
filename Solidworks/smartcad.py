@@ -405,13 +405,12 @@ def is_running() -> bool:
         completed = subprocess.run(
             ["tasklist", "/FI", f"IMAGENAME eq {EXE_NAME}", "/NH"],
             capture_output=True,
-            text=True,
             timeout=15,
             creationflags=_CREATE_NO_WINDOW,
         )
     except (OSError, subprocess.SubprocessError):
         return False
-    return EXE_NAME.lower() in (completed.stdout or "").lower()
+    return EXE_NAME.encode("ascii").lower() in (completed.stdout or b"").lower()
 
 
 def directory_stats(path: Path) -> tuple[int, int]:

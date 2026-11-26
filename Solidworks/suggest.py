@@ -12,13 +12,14 @@ for the user to confirm. It never changes anything by itself.
 from __future__ import annotations
 
 import os
-from collections.abc import Iterable
+import re
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from Solidworks.environment import Environment
-from Solidworks.remap import looks_absolute
+from Solidworks.remap import ALT_SEPARATOR, is_placeholder, looks_absolute
 
 if TYPE_CHECKING:  # avoid a runtime import cycle (restore imports this module)
     from Solidworks.restore import Plan
@@ -27,6 +28,41 @@ if TYPE_CHECKING:  # avoid a runtime import cycle (restore imports this module)
 MAX_DEPTH = 3
 #: Maximum number of directories visited per scan (keeps the UI responsive)
 NODE_BUDGET = 4000
+_SW_DATA_PREFIX = "solidworks data"
+_SW_DATA_MARKERS = ("lang", "browser", "swbrowser.sldedb")
+_SW_YEAR_RE = re.compile(r"SOLIDWORKS(?:\s+[A-Za-z]+)*\s+(20\d{2})\b", re.IGNORECASE)
+
+#: Generic single-segment folder names that must never be matched blindly by automatic PathFixer
+_GENERIC_AUTO_NAMES = frozenset(
+    {
+        "templates",
+        "lang",
+        "korean",
+        "english",
+        "data",
+        "documents",
+        "docs",
+        "temp",
+        "tmp",
+        "bin",
+        "files",
+        "default",
+        "common",
+        "shared",
+        "images",
+        "img",
+        "icons",
+        "fonts",
+        "macros",
+        "logs",
+        "backup",
+        "backups",
+        "config",
+        "settings",
+        "profiles",
+        "styles",
+    }
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,6 +96,8 @@ def search_roots(target: Environment) -> list[Path]:
         Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")),
         Path(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)")),
     ]
+    if target.sw_data is not None:
+        candidates.insert(0, target.sw_data)
     if target.sw_install is not None:
         candidates.insert(0, target.sw_install)
         candidates.insert(1, target.sw_install.parent)
@@ -93,12 +131,38 @@ def _ends_with_tail(path: Path, tail: tuple[str, ...]) -> bool:
     return len(parts) >= len(tail) and tuple(parts[-len(tail) :]) == tail
 
 
+def _sw_year_in(text: str) -> int | None:
+    match = _SW_YEAR_RE.search(text)
+    return int(match.group(1)) if match else None
+
+
+def is_compatible_auto_candidate(source_text: str, candidate: Path) -> bool:
+    """Guard automatic ``PathFixer`` replacements against misleading matches.
+
+    * A path belonging to a specific SOLIDWORKS year (e.g. ``SOLIDWORKS 2025``)
+      must only auto-match a folder carrying that **same** year — never another
+      SOLIDWORKS version or an unrelated unversioned subfolder such as
+      ``Toolbox\\lang\\korean`` or ``data\\templates``.
+    * A path outside ``Toolbox`` must not be auto-replaced by a folder inside
+      ``Toolbox``.
+    """
+    cand_text = str(candidate)
+    src_year = _sw_year_in(source_text)
+    cand_year = _sw_year_in(cand_text)
+    if src_year is not None and cand_year != src_year:
+        return False
+    src_parts = {part.lower() for part in Path(source_text).parts}
+    cand_parts = {part.lower() for part in candidate.parts}
+    return not ("toolbox" in cand_parts and "toolbox" not in src_parts)
+
+
 def find_by_tail(
     path_text: str,
     roots: Iterable[Path],
     tail_length: int = 2,
     max_depth: int = MAX_DEPTH,
     budget: int = NODE_BUDGET,
+    predicate: Callable[[Path], bool] | None = None,
 ) -> Path | None:
     """Find a folder whose path ends with the last ``tail_length`` segments."""
     tail = tuple(part.lower() for part in _tail(path_text, tail_length))
@@ -106,7 +170,7 @@ def find_by_tail(
         return None
     remaining = [budget]
     for root in roots:
-        found = _walk(root, tail, max_depth, remaining)
+        found = _walk(root, tail, max_depth, remaining, predicate)
         if found is not None:
             return found
         if remaining[0] <= 0:
@@ -114,14 +178,20 @@ def find_by_tail(
     return None
 
 
-def _walk(root: Path, tail: tuple[str, ...], max_depth: int, remaining: list[int]) -> Path | None:
+def _walk(
+    root: Path,
+    tail: tuple[str, ...],
+    max_depth: int,
+    remaining: list[int],
+    predicate: Callable[[Path], bool] | None = None,
+) -> Path | None:
     stack: list[tuple[Path, int]] = [(root, 0)]
     while stack:
         if remaining[0] <= 0:
             return None
         current, depth = stack.pop()
         remaining[0] -= 1
-        if _ends_with_tail(current, tail):
+        if _ends_with_tail(current, tail) and (predicate is None or predicate(current)):
             return current
         if depth >= max_depth:
             continue
@@ -158,12 +228,56 @@ def drive_alternatives(path_text: str) -> list[Path]:
     return found
 
 
+def _sw_data_candidates(path_text: str, target: Environment | None = None) -> list[Path]:
+    """When ``path_text`` points at a ``SOLIDWORKS Data*`` folder, locate the
+    corresponding Toolbox data folder on this PC (including numbered copies
+    such as ``C:\\SOLIDWORKS Data (2)``).
+    """
+    name = Path(path_text.rstrip("\\/")).name.lower()
+    if not name.startswith(_SW_DATA_PREFIX):
+        return []
+    found: list[Path] = []
+    seen: set[str] = set()
+
+    def add(candidate: Path) -> None:
+        key = os.path.normcase(str(candidate))
+        if key in seen:
+            return
+        try:
+            if candidate.is_dir():
+                seen.add(key)
+                found.append(candidate)
+        except OSError:
+            return
+
+    if target is not None and target.sw_data is not None:
+        add(target.sw_data)
+    for drive in existing_drives():
+        root = Path(f"{drive}\\")
+        try:
+            children = sorted(root.iterdir())
+        except OSError:
+            continue
+        for child in children:
+            try:
+                if (
+                    child.is_dir()
+                    and child.name.lower().startswith(_SW_DATA_PREFIX)
+                    and any((child / marker).exists() for marker in _SW_DATA_MARKERS)
+                ):
+                    add(child)
+            except OSError:
+                continue
+    return found
+
+
 def _alternatives(
     source: str,
     current: str,
     roots: list[Path],
     max_depth: int,
     budget: int,
+    target: Environment | None = None,
 ) -> list[tuple[Path, str, str]]:
     """Candidate targets for one path, best first."""
     results: list[tuple[Path, str, str]] = []
@@ -186,6 +300,10 @@ def _alternatives(
     # 2. Same relative path on another drive.
     for candidate in drive_alternatives(source):
         add(candidate, "the same relative path exists on another drive", "high")
+
+    # 2b. Numbered SOLIDWORKS Data folder on this PC (e.g. SOLIDWORKS Data (2)).
+    for candidate in _sw_data_candidates(source, target):
+        add(candidate, "SOLIDWORKS Data folder exists on this PC", "high")
 
     # 3. Folder ending with the same segments (2 then 1).
     for length in (2, 1):
@@ -220,7 +338,7 @@ def find_suggestions(
         except OSError:
             continue
         for candidate, reason, confidence in _alternatives(
-            rule.source, rule.target, search, max_depth, budget
+            rule.source, rule.target, search, max_depth, budget, target
         ):
             suggestions.append(
                 Suggestion("rule", rule.source, rule.target, str(candidate), reason, confidence)
@@ -232,7 +350,7 @@ def find_suggestions(
             continue
         seen_sources.add(item.path)
         for candidate, reason, confidence in _alternatives(
-            item.path, item.path, search, max_depth, budget
+            item.path, item.path, search, max_depth, budget, target
         ):
             suggestions.append(
                 Suggestion("path", item.path, item.path, str(candidate), reason, confidence)
@@ -266,6 +384,7 @@ class PathFixer:
         budget: int = NODE_BUDGET,
         max_lookups: int = 40,
     ) -> None:
+        self.target = target
         self.roots = roots if roots is not None else search_roots(target)
         self.max_depth = max_depth
         self.budget = budget
@@ -282,12 +401,26 @@ class PathFixer:
         self._lookups += 1
 
         result: tuple[Path | None, str] = (None, "")
-        for candidate in drive_alternatives(path_text):
-            result = (candidate, "same relative path exists on another drive")
+        for candidate in _sw_data_candidates(path_text, self.target):
+            result = (candidate, "SOLIDWORKS Data folder exists on this PC")
             break
         if result[0] is None:
-            for length in (2, 1):
-                candidate = find_by_tail(path_text, self.roots, length, self.max_depth, self.budget)
+            for candidate in drive_alternatives(path_text):
+                result = (candidate, "same relative path exists on another drive")
+                break
+        if result[0] is None:
+            basename = Path(path_text.rstrip("\\/")).name.lower()
+            allow_single = _sw_year_in(path_text) is None and basename not in _GENERIC_AUTO_NAMES
+            lengths = (2, 1) if allow_single else (2,)
+            for length in lengths:
+                candidate = find_by_tail(
+                    path_text,
+                    self.roots,
+                    length,
+                    self.max_depth,
+                    self.budget,
+                    predicate=lambda path: is_compatible_auto_candidate(path_text, path),
+                )
                 if candidate is not None:
                     label = "\\".join(_tail(path_text, length))
                     result = (candidate, f"folder ending with '{label}' exists on this PC")
@@ -296,34 +429,37 @@ class PathFixer:
         return result
 
 
-def _is_placeholder(text: str) -> bool:
-    """SOLIDWORKS / Windows placeholders must never be rewritten."""
-    lowered = text.lower()
-    if "%" in text or "$(" in text:
-        return True
-    return "current_user" in lowered
+def _fix_single_part(part: str, fixer: PathFixer, fixes: list[Fix]) -> str:
+    candidate_text = part.strip()
+    if not candidate_text or not looks_absolute(candidate_text):
+        return part
+    if is_placeholder(candidate_text):
+        return part
+    if Path(candidate_text).exists():
+        return part
+    # Only folders: a file name would be a guess we cannot verify.
+    if "." in Path(candidate_text).name:
+        return part
+    found, reason = fixer.find(candidate_text)
+    if found is None:
+        return part
+    fixes.append(Fix(candidate_text, str(found), reason))
+    return str(found)
 
 
 def fix_path_list(text: str, fixer: PathFixer) -> tuple[str, list[Fix]]:
-    """Rewrite the components of a ``;`` list that point at missing folders."""
+    """Rewrite the components of a ``;`` (or ``*``) list that point at missing folders."""
     if not text or fixer is None:
         return text, []
     parts = text.split(";")
     fixes: list[Fix] = []
     for index, part in enumerate(parts):
-        candidate_text = part.strip()
-        if not candidate_text or not looks_absolute(candidate_text):
-            continue
-        if _is_placeholder(candidate_text):
-            continue
-        if Path(candidate_text).exists():
-            continue
-        # Only folders: a file name would be a guess we cannot verify.
-        if "." in Path(candidate_text).name:
-            continue
-        found, reason = fixer.find(candidate_text)
-        if found is None:
-            continue
-        parts[index] = str(found)
-        fixes.append(Fix(candidate_text, str(found), reason))
+        if ALT_SEPARATOR in part:
+            subparts = part.split(ALT_SEPARATOR)
+            if any(looks_absolute(item) for item in subparts):
+                parts[index] = ALT_SEPARATOR.join(
+                    _fix_single_part(item, fixer, fixes) for item in subparts
+                )
+                continue
+        parts[index] = _fix_single_part(part, fixer, fixes)
     return ";".join(parts), fixes

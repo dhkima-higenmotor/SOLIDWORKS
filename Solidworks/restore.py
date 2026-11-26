@@ -14,13 +14,20 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from Solidworks import options, registry, solidworks, suggest
+from Solidworks import environment, options, registry, solidworks, suggest
 from Solidworks.backup import VOLATILE_KEYS, Backup
 from Solidworks.environment import Environment
-from Solidworks.remap import PathRule, Remapper, build_rules, looks_absolute
+from Solidworks.remap import (
+    PathRule,
+    Remapper,
+    build_rules,
+    is_placeholder,
+    iter_path_parts,
+    looks_absolute,
+)
 
 #: Display labels per operation kind
 KIND_LABELS = {"create": "Add", "update": "Change", "same": "Same"}
@@ -29,6 +36,19 @@ KIND_LABELS = {"create": "Add", "update": "Change", "same": "Same"}
 SCOPE_ALL = "all"
 #: Restore only the Tools > Options registry tree (SOLIDWORKS <year> node)
 SCOPE_OPTIONS = "options"
+#: Maximum major-release difference allowed between backup and target PC
+MAX_VERSION_GAP = 1
+#: Known SOLIDWORKS factory default dummy file paths that do not exist on disk
+_DUMMY_PATHS = frozenset({r"c:\import.xls"})
+
+
+@dataclass(frozen=True, slots=True)
+class Advisory:
+    """Post-restore recommendation shown to the user."""
+
+    kind: str  # "language" | "dummy_path" | "onedrive_documents"
+    title: str
+    detail: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -217,23 +237,289 @@ def retarget_key(path: str, source_version: int | None, target_version: int | No
     return pattern.sub(f"SOLIDWORKS {target_version}", path)
 
 
+_ADDIN_YEAR_RE = re.compile(r"^(?P<prefix>.*?\s)?(?P<year>20\d{2})$")
+
+
+def _addin_version(path: str) -> tuple[int, int] | None:
+    """For add-in keys like ``Software\\SolidWorks\\SOLIDWORKS CAM\\2026`` or
+    ``...\\EDMApp 2026``, return ``(segment_index, year)``; otherwise ``None``.
+    """
+    segments = path.split("\\")
+    if len(segments) < 4:
+        return None
+    if segments[0].lower() != "software" or segments[1].lower() != "solidworks":
+        return None
+    product = segments[2].strip()
+    if not product.upper().startswith("SOLIDWORKS "):
+        return None
+    match = _ADDIN_YEAR_RE.match(segments[3].strip())
+    if not match:
+        return None
+    return 3, int(match["year"])
+
+
 def retarget_with_map(path: str, mapping: dict[int, int | None]) -> str | None:
     """Map a registry path to the target version subtree.
 
     Returns ``None`` when the version is not restored on this PC.
     """
     year = options.version_of(path)
+    if year is not None:
+        if year not in mapping:
+            return None
+        target_year = mapping[year]
+        if target_year is None:
+            return None
+        if target_year == year:
+            return path
+        pattern = re.compile(rf"SOLIDWORKS[ ]+{year}\b", re.IGNORECASE)
+        return pattern.sub(f"SOLIDWORKS {target_year}", path, count=1)
+
+    addin = _addin_version(path)
+    if addin is not None:
+        index, addin_year = addin
+        if addin_year not in mapping:
+            return path
+        target_year = mapping[addin_year]
+        if target_year is None:
+            return None
+        if target_year == addin_year:
+            return path
+        segments = path.split("\\")
+        segments[index] = re.sub(rf"{addin_year}$", str(target_year), segments[index], count=1)
+        return "\\".join(segments)
+
+    return path
+
+
+def _source_sw_data(backup: Backup) -> Path | None:
+    """Infer the source PC's Toolbox Data Location from ``backup.tree`` when
+    an older ``manifest.json`` does not record ``environment.sw_data``.
+    """
+    if backup.environment.sw_data is not None:
+        return backup.environment.sw_data
+    versions = options.tree_versions(backup.tree)
+    preferred = [backup.sw_version] if backup.sw_version else []
+    for year in [*preferred, *sorted(versions, reverse=True)]:
+        if year is None:
+            continue
+        wanted = registry.key_path(year, "General")
+        for path, values in registry.iter_tree(backup.tree):
+            if path.lower() == wanted.lower():
+                entry = values.get("Toolbox Data Location")
+                if entry and entry.get("data"):
+                    text = str(entry["data"]).strip().rstrip("\\/")
+                    if text and looks_absolute(text):
+                        return Path(text)
+    return None
+
+
+def source_environment(backup: Backup) -> Environment:
+    """Return the backup's source environment, filling in ``sw_data`` from the
+    registry tree when an older ``manifest.json`` does not record it.
+    """
+    source = backup.environment
+    if source.sw_data is None:
+        inferred = _source_sw_data(backup)
+        if inferred is not None:
+            source = replace(source, sw_data=inferred)
+    return source
+
+
+def version_gap_issue(source_version: int | None, target_version: int | None) -> str | None:
+    """Return an advisory message when the version gap exceeds :data:`MAX_VERSION_GAP`.
+
+    Used to stop restore when the target PC runs a much older (or much newer)
+    major release than the backup and recommend installing the matching release.
+    """
+    if not source_version or not target_version:
+        return None
+    gap = abs(source_version - target_version)
+    if gap <= MAX_VERSION_GAP:
+        return None
+    return (
+        f"The SOLIDWORKS version difference is too large ({gap} major releases): "
+        f"backup is SOLIDWORKS {source_version}, while this PC is targeting "
+        f"SOLIDWORKS {target_version}.\n\n"
+        f"Restoring across large version gaps can cause incompatible UI/binary settings.\n"
+        f"Please install SOLIDWORKS {source_version} (or a newer version) first, "
+        "then run Restore again."
+    )
+
+
+def _find_onedrive_documents(user_home: Path) -> Path | None:
+    """Return a OneDrive-redirected ``Documents`` folder under ``user_home``, if any."""
+    candidates: list[Path] = [user_home / "OneDrive" / "Documents"]
+    try:
+        for child in sorted(user_home.iterdir()):
+            if child.is_dir() and child.name.lower().startswith("onedrive"):
+                candidates.append(child / "Documents")
+    except OSError:
+        pass
+    seen: set[str] = set()
+    for candidate in candidates:
+        key = os.path.normcase(str(candidate))
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            if candidate.is_dir():
+                return candidate
+        except OSError:
+            continue
+    return None
+
+
+def _is_empty_or_missing_dir(path: Path) -> bool:
+    try:
+        if not path.is_dir():
+            return True
+        return next(path.iterdir(), None) is None
+    except OSError:
+        return False
+
+
+def collect_advisories(plan: Plan, target: Environment) -> list[Advisory]:
+    """Collect actionable post-restore recommendations for the target PC.
+
+    Covers:
+    1. Non-path language values (e.g. ``CurrentLanguage = korean``) when that
+       language folder is not installed under ``target.sw_install\\lang``.
+    2. Known SOLIDWORKS factory dummy paths (e.g. ``c:\\import.xls``) left as
+       unresolved.
+    3. OneDrive-redirected ``Documents`` when ``Dimension Favorite Folders``
+       still points to an empty local ``Documents`` folder.
+    """
+    advisories: list[Advisory] = []
+
+    # 1. Non-path UI language mismatch
+    if target.sw_install is not None:
+        lang_root = target.sw_install / "lang"
+        try:
+            lang_root_exists = lang_root.is_dir()
+        except OSError:
+            lang_root_exists = False
+        if lang_root_exists:
+            mismatched: list[str] = []
+            for op in plan.ops:
+                if op.name.lower() != "currentlanguage" or op.type not in registry.TEXT_TYPES:
+                    continue
+                lang_val = str(op.new or "").strip()
+                if not lang_val or looks_absolute(lang_val):
+                    continue
+                try:
+                    installed = (lang_root / lang_val).is_dir()
+                except OSError:
+                    installed = True
+                if not installed:
+                    mismatched.append(f"{op.key}\\{op.name} = {lang_val}")
+            if mismatched:
+                advisories.append(
+                    Advisory(
+                        kind="language",
+                        title="Non-path UI language setting",
+                        detail=(
+                            "The following language value(s) do not match an installed SOLIDWORKS "
+                            f"language folder under {lang_root}:\n"
+                            + "\n".join(f"  - {item}" for item in mismatched[:5])
+                            + "\nRecommendation: Open SOLIDWORKS and verify the language setting "
+                            "in Tools > Options > General and Design Checker options."
+                        ),
+                    )
+                )
+
+    # 2. Known SOLIDWORKS default dummy paths (e.g. c:\import.xls)
+    dummy_items: list[str] = []
+    seen_dummy: set[str] = set()
+    for item in plan.unresolved:
+        if os.path.normcase(item.path.strip()) in _DUMMY_PATHS:
+            label = f"{item.name}: {item.path}"
+            if label not in seen_dummy:
+                seen_dummy.add(label)
+                dummy_items.append(label)
+    if dummy_items:
+        advisories.append(
+            Advisory(
+                kind="dummy_path",
+                title="SOLIDWORKS default dummy path",
+                detail=(
+                    "Built-in SOLIDWORKS default dummy path(s) were kept as-is:\n"
+                    + "\n".join(f"  - {item}" for item in dummy_items)
+                    + "\nRecommendation: You can safely ignore this unless you actively use "
+                    "SOLIDWORKS Electrical / Routing Excel import (in which case set your "
+                    "actual Excel file path in Tools > Options)."
+                ),
+            )
+        )
+
+    # 3. OneDrive Documents redirection with empty local Documents folder
+    local_docs = target.user_home / "Documents"
+    onedrive_docs = _find_onedrive_documents(target.user_home)
+    if onedrive_docs is not None and _is_empty_or_missing_dir(local_docs):
+        local_norm = os.path.normcase(str(local_docs))
+        affected: list[str] = []
+        for op in plan.ops:
+            if op.type not in registry.TEXT_TYPES:
+                continue
+            for part in iter_path_parts(str(op.new or "")):
+                if os.path.normcase(part.strip().rstrip("\\/")) == local_norm:
+                    affected.append(op.name)
+                    break
+        if affected:
+            unique_names = ", ".join(dict.fromkeys(affected))
+            advisories.append(
+                Advisory(
+                    kind="onedrive_documents",
+                    title="OneDrive Documents folder detected",
+                    detail=(
+                        f"{unique_names} points to {local_docs}, which is empty, while "
+                        f"OneDrive Documents exists at {onedrive_docs}.\n"
+                        "Recommendation: If your Documents folder is managed by OneDrive, "
+                        f"update the path to {onedrive_docs} in "
+                        "SOLIDWORKS > Tools > Options > File Locations."
+                    ),
+                )
+            )
+
+    return advisories
+
+
+def format_advisories(advisories: list[Advisory]) -> str:
+    """Format advisories into a readable multi-section notice."""
+    blocks = [f"{idx}. [{item.title}]\n{item.detail}" for idx, item in enumerate(advisories, 1)]
+    return "\n\n".join(blocks)
+
+
+def target_environment(base: Environment, target_version: int | None = None) -> Environment:
+    """Adjust ``base`` to target a specific SOLIDWORKS version on this PC.
+
+    When ``target_version`` differs from ``base.sw_version``, its install folder
+    and Toolbox data folder are re-detected for that version.
+    """
+    if target_version is None or target_version == base.sw_version:
+        return base
+    install = base.sw_install
+    installation = solidworks.find_installation(target_version)
+    if installation is not None and installation.exists:
+        install = installation.folder
+    sw_data = environment.detect_sw_data(target_version) or base.sw_data
+    return replace(base, sw_version=target_version, sw_install=install, sw_data=sw_data)
+
+
+def _version_pair_for(
+    source_path: str,
+    version_map: dict[int, int | None],
+    fallback_source: int | None,
+    fallback_target: int | None,
+) -> tuple[int | None, int | None]:
+    """Return ``(source_year, target_year)`` applicable to ``source_path``."""
+    year = options.version_of(source_path)
     if year is None:
-        return path
-    if year not in mapping:
-        return None
-    target_year = mapping[year]
-    if target_year is None:
-        return None
-    if target_year == year:
-        return path
-    pattern = re.compile(rf"SOLIDWORKS[ ]+{year}\b", re.IGNORECASE)
-    return pattern.sub(f"SOLIDWORKS {target_year}", path, count=1)
+        addin = _addin_version(source_path)
+        year = addin[1] if addin is not None else None
+    if year is not None and year in version_map:
+        return year, version_map[year]
+    return fallback_source, fallback_target
 
 
 def is_volatile(path: str) -> bool:
@@ -249,6 +535,7 @@ def plan_restore(
     include_same: bool = True,
     scope: str = SCOPE_ALL,
     fix_paths: bool = True,
+    target_version: int | None = None,
 ) -> Plan:
     """Build the plan that applies ``backup`` to the ``target`` PC.
 
@@ -260,16 +547,29 @@ def plan_restore(
     that do not exist here with a folder found on this PC (see
     :class:`Solidworks.suggest.PathFixer`). Each replacement is recorded in
     :attr:`Plan.auto_fixes`.
+
+    ``target_version`` lets the user choose a specific SOLIDWORKS version on
+    multi-version PCs instead of defaulting to ``target.sw_version``.
     """
-    source = backup.environment
-    active_rules = rules if rules is not None else build_rules(source, target, overrides)
-    remapper = Remapper(active_rules, backup.sw_version, target.sw_version)
-    version_map = version_map_for(backup, target)
-    fixer = suggest.PathFixer(target) if fix_paths else None
+    source = source_environment(backup)
+    effective_target = target_environment(target, target_version)
+    active_rules = rules if rules is not None else build_rules(source, effective_target, overrides)
+    version_map = version_map_for(backup, effective_target)
+    remappers: dict[tuple[int | None, int | None], Remapper] = {}
+
+    def remapper_for(source_path: str) -> Remapper:
+        pair = _version_pair_for(
+            source_path, version_map, backup.sw_version, effective_target.sw_version
+        )
+        if pair not in remappers:
+            remappers[pair] = Remapper(active_rules, pair[0], pair[1])
+        return remappers[pair]
+
+    fixer = suggest.PathFixer(effective_target) if fix_paths else None
     plan = Plan(
         rules=active_rules,
         source_version=backup.sw_version,
-        target_version=target.sw_version,
+        target_version=effective_target.sw_version,
         scope=scope,
         version_map=version_map,
     )
@@ -296,6 +596,7 @@ def plan_restore(
         if target_path not in cache:
             cache[target_path] = registry.dump_values(target_path)
         current = cache[target_path]
+        remapper = remapper_for(source_path)
 
         for name, entry in values.items():
             type_name = str(entry.get("type", "REG_SZ"))
@@ -417,9 +718,9 @@ def verify_paths(plan: Plan, include_same: bool = False) -> list[PathIssue]:
         else:
             continue
         for value in values:
-            for part in value.split(";"):
+            for part in iter_path_parts(value):
                 candidate = part.strip()
-                if not candidate or not looks_absolute(candidate):
+                if not candidate or not looks_absolute(candidate) or is_placeholder(candidate):
                     continue
                 if not exists(candidate):
                     issues.append(PathIssue(op.key, op.name, candidate))

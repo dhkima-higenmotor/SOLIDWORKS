@@ -108,3 +108,58 @@ def test_plan_keeps_custom_rules(tmp_path: Path) -> None:
     )
     plan.ops.append(op)
     assert plan.scope == SCOPE_ALL
+
+
+def test_path_fixer_finds_numbered_sw_data_folder(tmp_path: Path) -> None:
+    data_dir = tmp_path / "SOLIDWORKS Data (2)"
+    (data_dir / "lang").mkdir(parents=True)
+    env = Environment(
+        hostname="PC",
+        user="user",
+        user_home=tmp_path,
+        repo_root=tmp_path,
+        programdata=tmp_path / "programdata",
+        sw_version=2026,
+        sw_install=None,
+        platform="Windows",
+        python="3.12",
+        sw_data=data_dir,
+    )
+    fixer = suggest.PathFixer(env, roots=[tmp_path])
+    found, reason = fixer.find(r"Z:\SOLIDWORKS Data")
+    assert found == data_dir
+    assert "SOLIDWORKS Data" in reason
+
+
+def test_path_fixer_rejects_cross_version_and_unrelated_subfolders(tmp_path: Path) -> None:
+    (tmp_path / "ProgramData" / "SolidWorks" / "SOLIDWORKS 2026" / "weldment profiles").mkdir(
+        parents=True
+    )
+    (tmp_path / "SOLIDWORKS" / "Toolbox" / "lang" / "korean").mkdir(parents=True)
+    (tmp_path / "SOLIDWORKS" / "data" / "templates").mkdir(parents=True)
+
+    env = make_env(tmp_path)
+    fixer = suggest.PathFixer(env, roots=[tmp_path], max_depth=5)
+
+    # Must NOT cross-match SOLIDWORKS 2025 -> SOLIDWORKS 2026
+    assert fixer.find(r"C:\ProgramData\SolidWorks\SOLIDWORKS 2025\weldment profiles") == (None, "")
+    # Must NOT match SOLIDWORKS 2025\lang\korean -> Toolbox\lang\korean
+    assert fixer.find(r"C:\ProgramData\SolidWorks\SOLIDWORKS 2025\lang\korean") == (None, "")
+    # Must NOT match SOLIDWORKS 2025\templates -> data\templates
+    assert fixer.find(r"C:\ProgramData\SolidWorks\SOLIDWORKS 2025\templates") == (None, "")
+
+
+def test_path_fixer_still_matches_same_version_or_distinct_repo_folder(tmp_path: Path) -> None:
+    expected_2025 = tmp_path / "moved" / "SOLIDWORKS 2025" / "weldment profiles"
+    expected_2025.mkdir(parents=True)
+    expected_lib = tmp_path / "LIB"
+    expected_lib.mkdir()
+
+    env = make_env(tmp_path)
+    fixer = suggest.PathFixer(env, roots=[tmp_path], max_depth=5)
+
+    found, _reason = fixer.find(r"Z:\ProgramData\SolidWorks\SOLIDWORKS 2025\weldment profiles")
+    assert found == expected_2025
+
+    found_lib, _reason2 = fixer.find(r"Z:\old\HIGEN\LIB")
+    assert found_lib == expected_lib

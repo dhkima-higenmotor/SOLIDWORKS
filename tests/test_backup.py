@@ -176,3 +176,47 @@ def test_created_backups_never_use_the_standard_name(tmp_path: Path) -> None:
     root = tmp_path / "backups"
     created = backup.create(root, make_env(tmp_path))
     assert created.path.name != backup.STANDARD_DIR
+
+
+def test_stats_values_counts_full_tree_not_just_last_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tree_with_extra = {
+        "path": r"Software\SolidWorks",
+        "values": {},
+        "keys": {
+            **TREE["keys"],
+            "AllowList": {
+                "path": r"Software\SolidWorks\AllowList",
+                "values": {
+                    "GPU1": {"type": "REG_SZ", "data": "ok"},
+                    "GPU2": {"type": "REG_SZ", "data": "ok"},
+                },
+                "keys": {},
+            },
+        },
+    }
+    monkeypatch.setattr(backup.registry, "dump_tree", lambda path, hive=None: tree_with_extra)
+    created = backup.create(tmp_path / "backups", make_env(tmp_path))
+    # 2 option values + 2 AllowList values = 4 total (not overwritten by by_version loop)
+    assert created.value_count == 4
+    assert created.option_stats["values"] == 2
+    assert created.option_stats["by_version"]["2026"]["values"] == 2
+    assert not hasattr(backup, "STANDARD_NAME")
+
+
+def test_manifest_preserves_sw_data(tmp_path: Path) -> None:
+    env = Environment(
+        hostname="TESTPC",
+        user="tester",
+        user_home=Path(r"C:\Users\tester"),
+        repo_root=tmp_path,
+        programdata=Path(r"C:\ProgramData\SolidWorks"),
+        sw_version=2026,
+        sw_install=Path(r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS"),
+        platform="Windows",
+        python="3.12",
+        sw_data=Path(r"C:\SOLIDWORKS Data"),
+    )
+    created = backup.create(tmp_path / "backups", env)
+    assert created.environment.sw_data == Path(r"C:\SOLIDWORKS Data")

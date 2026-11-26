@@ -348,3 +348,344 @@ def test_verify_paths_reports_missing_and_skips_same(tmp_path: Path) -> None:
     assert [issue.path for issue in issues] == [str(missing)]
     with_same = restore.verify_paths(plan, include_same=True)
     assert [issue.path for issue in with_same] == [str(missing), str(missing)]
+
+
+def test_verify_paths_checks_star_delimited_lists(tmp_path: Path) -> None:
+    existing = tmp_path / "ANSI.swstd"
+    existing.write_text("ok", encoding="utf-8")
+    missing = tmp_path / "ISO.swstd"
+    plan = restore.Plan(
+        ops=[
+            restore.Op(
+                "key",
+                "PreviousSelectedSWSTDList",
+                "REG_SZ",
+                f"{existing}*{missing}",
+                None,
+                "create",
+            ),
+            restore.Op(
+                "key",
+                "SolidWorks Journal Folders",
+                "REG_SZ",
+                r"C:\Users\CURRENT_USER\AppData\Roaming\SolidWorks\SOLIDWORKS 2026",
+                None,
+                "create",
+            ),
+        ]
+    )
+    issues = restore.verify_paths(plan)
+    assert [issue.path for issue in issues] == [str(missing)]
+
+
+def test_plan_restore_infers_and_remaps_sw_data_for_legacy_manifest(tmp_path: Path) -> None:
+    backup = make_backup(tmp_path)
+    backup.tree["keys"]["SOLIDWORKS 2026"]["keys"]["General"] = {
+        "path": r"Software\SolidWorks\SOLIDWORKS 2026\General",
+        "values": {
+            "Toolbox Data Location": {"type": "REG_SZ", "data": "C:\\SOLIDWORKS Data\\"},
+        },
+        "keys": {},
+    }
+    target = Environment(
+        hostname="NEWPC",
+        user="kim",
+        user_home=Path(r"C:\Users\kim"),
+        repo_root=Path(r"C:\work\SW"),
+        programdata=Path(r"C:\ProgramData\SolidWorks"),
+        sw_version=2026,
+        sw_install=Path(r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS"),
+        platform="Windows",
+        python="3.12",
+        sw_data=Path(r"C:\SOLIDWORKS Data (2)"),
+    )
+    plan = restore.plan_restore(backup, target)
+    values = {op.name: op.new for op in plan.ops}
+    assert values["Toolbox Data Location"] == "C:\\SOLIDWORKS Data (2)\\"
+    assert any(rule.kind == "sw_data" and rule.active for rule in plan.rules)
+
+
+def test_plan_restore_retargets_addin_version_keys(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(restore.solidworks, "installed_versions", lambda: [2025])
+    backup = make_backup(tmp_path, year=2026)
+    backup.tree["keys"]["SOLIDWORKS CAM"] = {
+        "path": r"Software\SolidWorks\SOLIDWORKS CAM",
+        "values": {},
+        "keys": {
+            "2026": {
+                "path": r"Software\SolidWorks\SOLIDWORKS CAM\2026",
+                "values": {
+                    "CWDataPath": {
+                        "type": "REG_SZ",
+                        "data": r"C:\ProgramData\SOLIDWORKS\SOLIDWORKS CAM 2026\\",
+                    }
+                },
+                "keys": {},
+            },
+            "EDMApp 2026": {
+                "path": r"Software\SolidWorks\SOLIDWORKS CAM\EDMApp 2026",
+                "values": {"Flag": {"type": "REG_DWORD", "data": 1}},
+                "keys": {},
+            },
+        },
+    }
+    plan = restore.plan_restore(backup, make_env(year=2025))
+    by_key = {(op.key, op.name): op.new for op in plan.ops}
+    assert (r"Software\SolidWorks\SOLIDWORKS CAM\2025", "CWDataPath") in by_key
+    assert (
+        by_key[(r"Software\SolidWorks\SOLIDWORKS CAM\2025", "CWDataPath")]
+        == r"C:\ProgramData\SolidWorks\SOLIDWORKS CAM 2025\\"
+    )
+    assert (r"Software\SolidWorks\SOLIDWORKS CAM\EDMApp 2025", "Flag") in by_key
+
+
+def test_plan_restore_uses_per_version_remapper_for_multiversion_backup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(restore.solidworks, "installed_versions", lambda: [2024, 2026])
+    backup = make_backup(tmp_path, year=2025)
+    backup.tree["keys"] = {
+        "SOLIDWORKS 2024": {
+            "path": r"Software\SolidWorks\SOLIDWORKS 2024",
+            "values": {
+                "Templates": {
+                    "type": "REG_SZ",
+                    "data": r"C:\ProgramData\SolidWorks\SOLIDWORKS 2024\templates",
+                }
+            },
+            "keys": {},
+        },
+        "SOLIDWORKS 2025": {
+            "path": r"Software\SolidWorks\SOLIDWORKS 2025",
+            "values": {
+                "Templates": {
+                    "type": "REG_SZ",
+                    "data": r"C:\ProgramData\SolidWorks\SOLIDWORKS 2025\templates",
+                }
+            },
+            "keys": {},
+        },
+    }
+    plan = restore.plan_restore(backup, make_env(year=2026))
+    assert plan.version_map == {2025: 2026, 2024: 2024}
+    by_key = {(op.key, op.name): op.new for op in plan.ops}
+    assert (
+        by_key[(r"Software\SolidWorks\SOLIDWORKS 2024", "Templates")]
+        == r"C:\ProgramData\SolidWorks\SOLIDWORKS 2024\templates"
+    )
+    assert (
+        by_key[(r"Software\SolidWorks\SOLIDWORKS 2026", "Templates")]
+        == r"C:\ProgramData\SolidWorks\SOLIDWORKS 2026\templates"
+    )
+
+
+def test_installed_versions_falls_back_to_hklm(monkeypatch: pytest.MonkeyPatch) -> None:
+    from Solidworks import solidworks
+
+    def fake_list_versions(hive=None):
+        if hive is None:
+            return []
+        return [2026]
+
+    monkeypatch.setattr(solidworks.registry, "list_versions", fake_list_versions)
+    assert solidworks.installed_versions() == [2026]
+
+
+def test_is_running_handles_non_utf8_tasklist_output(monkeypatch: pytest.MonkeyPatch) -> None:
+    from types import SimpleNamespace
+
+    from Solidworks import solidworks
+
+    # Simulate Korean CP949 "정보: ..." output when SLDWORKS.exe is not running
+    monkeypatch.setattr(solidworks.sys, "platform", "win32")
+    monkeypatch.setattr(
+        solidworks.subprocess,
+        "run",
+        lambda *args, **kwargs: SimpleNamespace(stdout=b"\xc1\xa4\xba\xb8: no tasks\r\n"),
+    )
+    assert solidworks.is_running() is False
+
+    monkeypatch.setattr(
+        solidworks.subprocess,
+        "run",
+        lambda *args, **kwargs: SimpleNamespace(stdout=b"SLDWORKS.exe  1234 Console\r\n"),
+    )
+    assert solidworks.is_running() is True
+
+
+def test_active_versions_ignores_leftover_hkcu_keys(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from Solidworks import solidworks
+
+    real_2025 = tmp_path / "SW2025"
+    real_2025.mkdir()
+    (real_2025 / solidworks.EXE_NAME).write_bytes(b"")
+
+    monkeypatch.setattr(solidworks, "installed_versions", lambda: [2025, 2026])
+    monkeypatch.setattr(
+        solidworks,
+        "_machine_install_folder",
+        lambda year: real_2025 if year == 2025 else None,
+    )
+    assert solidworks.active_versions() == [2025]
+    found = solidworks.find_installation()
+    assert found is not None
+    assert found.version == 2025
+    assert found.folder == real_2025
+
+
+def test_plan_restore_accepts_explicit_target_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from Solidworks import solidworks
+
+    sw2024_dir = tmp_path / "SOLIDWORKS Corp" / "SOLIDWORKS 2024"
+    sw2024_dir.mkdir(parents=True)
+    (sw2024_dir / solidworks.EXE_NAME).write_bytes(b"")
+
+    monkeypatch.setattr(restore.solidworks, "installed_versions", lambda: [2024, 2026])
+    monkeypatch.setattr(
+        restore.solidworks,
+        "find_installation",
+        lambda year=None: solidworks.Installation(2024, sw2024_dir) if year == 2024 else None,
+    )
+    monkeypatch.setattr(restore.environment, "detect_sw_data", lambda year: None)
+
+    backup = make_backup(tmp_path, year=2026)
+    backup.tree["keys"]["SOLIDWORKS 2026"]["values"]["InstallTool"] = {
+        "type": "REG_SZ",
+        "data": r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\lang\korean",
+    }
+
+    plan = restore.plan_restore(backup, make_env(year=2026), target_version=2024)
+    assert plan.target_version == 2024
+    assert plan.version_map == {2026: 2024}
+    assert all("SOLIDWORKS 2024" in op.key for op in plan.ops)
+    values = {op.name: op.new for op in plan.ops}
+    assert values["InstallTool"] == str(sw2024_dir / "lang" / "korean")
+
+
+def test_version_gap_issue_blocks_large_gaps() -> None:
+    assert restore.version_gap_issue(2026, 2026) is None
+    assert restore.version_gap_issue(2026, 2025) is None
+    assert restore.version_gap_issue(2025, 2026) is None
+    issue = restore.version_gap_issue(2026, 2024)
+    assert issue is not None
+    assert "2026" in issue and "2024" in issue
+
+
+def test_needs_first_run_and_initialize_first_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from Solidworks import solidworks
+
+    sw_dir = tmp_path / "SOLIDWORKS"
+    sw_dir.mkdir()
+    exe = sw_dir / solidworks.EXE_NAME
+    exe.write_bytes(b"")
+
+    state = {"initialized": False, "running": False, "stopped": False}
+
+    monkeypatch.setattr(
+        solidworks, "find_installation", lambda year=None: solidworks.Installation(2026, sw_dir)
+    )
+    monkeypatch.setattr(
+        solidworks.registry, "key_exists", lambda path, hive=None: state["initialized"]
+    )
+    monkeypatch.setattr(
+        solidworks.registry,
+        "read_subkeys",
+        lambda path, hive=None: ["General"] if state["initialized"] else [],
+    )
+    monkeypatch.setattr(solidworks, "is_running", lambda: state["running"])
+
+    assert solidworks.needs_first_run(2026) is True
+
+    class FakeProc:
+        pid = 4242
+
+        def __init__(self, args, **kwargs) -> None:
+            state["running"] = True
+            state["initialized"] = True
+
+        def poll(self):
+            return None if state["running"] else 0
+
+        def wait(self, timeout=None):
+            state["running"] = False
+            return 0
+
+    def fake_stop(proc, close_timeout=15.0) -> None:
+        state["stopped"] = True
+        state["running"] = False
+
+    monkeypatch.setattr(solidworks.subprocess, "Popen", FakeProc)
+    monkeypatch.setattr(solidworks, "_stop_process", fake_stop)
+
+    ok, msg = solidworks.initialize_first_run(
+        2026, timeout=5.0, poll_interval=0.01, settle_seconds=0
+    )
+    assert ok is True
+    assert state["stopped"] is True
+    assert "2026" in msg
+    assert solidworks.needs_first_run(2026) is False
+
+
+def test_collect_advisories_detects_language_dummy_and_onedrive(tmp_path: Path) -> None:
+    sw_install = tmp_path / "SOLIDWORKS"
+    (sw_install / "lang" / "english").mkdir(parents=True)
+
+    user_home = tmp_path / "Users" / "bob"
+    (user_home / "Documents").mkdir(parents=True)  # empty local Documents
+    onedrive_docs = user_home / "OneDrive" / "Documents"
+    onedrive_docs.mkdir(parents=True)
+
+    target = Environment(
+        hostname="NEWPC",
+        user="bob",
+        user_home=user_home,
+        repo_root=tmp_path / "repo",
+        programdata=tmp_path / "ProgramData" / "SolidWorks",
+        sw_version=2026,
+        sw_install=sw_install,
+        platform="Windows",
+        python="3.12",
+    )
+    plan = restore.Plan(
+        ops=[
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS 2026\DesignCheck\CommonSettings",
+                "CurrentLanguage",
+                "REG_SZ",
+                "korean",
+                None,
+                "create",
+            ),
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS 2026\ExtReferences",
+                "Dimension Favorite Folders",
+                "REG_SZ",
+                str(user_home / "Documents"),
+                None,
+                "create",
+            ),
+        ],
+        unresolved=[
+            restore.Unresolved(
+                r"Software\SolidWorks\SOLIDWORKS 2026\Routing",
+                "Import Electrical Excel names",
+                r"c:\import.xls",
+            )
+        ],
+    )
+
+    advisories = restore.collect_advisories(plan, target)
+    kinds = [item.kind for item in advisories]
+    assert kinds == ["language", "dummy_path", "onedrive_documents"]
+    rendered = restore.format_advisories(advisories)
+    assert "korean" in rendered
+    assert r"c:\import.xls" in rendered
+    assert str(onedrive_docs) in rendered

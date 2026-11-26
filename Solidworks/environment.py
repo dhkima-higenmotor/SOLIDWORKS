@@ -13,7 +13,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from Solidworks import solidworks
+from Solidworks import registry, solidworks
+
+_DATA_BASE = Path(r"C:\SOLIDWORKS Data")
+_DATA_PREFIX = "solidworks data"
+_DATA_MARKERS = ("lang", "browser", "swbrowser.sldedb")
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +33,7 @@ class Environment:
     sw_install: Path | None
     platform: str
     python: str
+    sw_data: Path | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -39,6 +44,7 @@ class Environment:
             "programdata": str(self.programdata),
             "sw_version": self.sw_version,
             "sw_install": str(self.sw_install) if self.sw_install else None,
+            "sw_data": str(self.sw_data) if self.sw_data else None,
             "platform": self.platform,
             "python": self.python,
         }
@@ -46,6 +52,7 @@ class Environment:
     @classmethod
     def from_dict(cls, data: dict) -> Environment:
         install = data.get("sw_install")
+        sw_data = data.get("sw_data")
         version = data.get("sw_version")
         return cls(
             hostname=str(data.get("hostname") or ""),
@@ -57,6 +64,7 @@ class Environment:
             sw_install=Path(str(install)) if install else None,
             platform=str(data.get("platform") or ""),
             python=str(data.get("python") or ""),
+            sw_data=Path(str(sw_data)) if sw_data else None,
         )
 
 
@@ -65,10 +73,41 @@ def default_programdata() -> Path:
     return Path(base) / "SolidWorks"
 
 
+def _looks_like_data_dir(path: Path) -> bool:
+    try:
+        return path.is_dir() and any((path / marker).exists() for marker in _DATA_MARKERS)
+    except OSError:
+        return False
+
+
+def detect_sw_data(version: int | None) -> Path | None:
+    """Detect the Toolbox / Hole Wizard data folder (e.g. ``C:\\SOLIDWORKS Data``)."""
+    if version is not None:
+        key = registry.key_path(version, "General")
+        try:
+            for hive in (registry.HKEY_CURRENT_USER, registry.HKEY_LOCAL_MACHINE):
+                value = registry.read_value(key, "Toolbox Data Location", hive=hive)
+                if value:
+                    candidate = Path(value.rstrip("\\/"))
+                    if candidate.is_dir():
+                        return candidate
+        except registry.RegistryUnavailableError:
+            pass
+    if _looks_like_data_dir(_DATA_BASE):
+        return _DATA_BASE
+    try:
+        for child in sorted(_DATA_BASE.parent.iterdir()):
+            if child.name.lower().startswith(_DATA_PREFIX) and _looks_like_data_dir(child):
+                return child
+    except OSError:
+        pass
+    return None
+
+
 def detect(repo_root: Path | str | None = None, version: int | None = None) -> Environment:
     """Detect the environment of the current PC."""
     root = Path(repo_root or Path.cwd()).resolve()
-    versions = solidworks.installed_versions()
+    versions = solidworks.active_versions()
     if version is None and versions:
         version = max(versions)
 
@@ -89,4 +128,5 @@ def detect(repo_root: Path | str | None = None, version: int | None = None) -> E
         sw_install=install,
         platform=platform_module.platform(),
         python=sys.version.split()[0],
+        sw_data=detect_sw_data(version),
     )

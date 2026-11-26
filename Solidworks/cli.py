@@ -106,10 +106,24 @@ def build_parser() -> argparse.ArgumentParser:
         help="apply everything or only the system options tree (default: all)",
     )
     p_restore.add_argument(
+        "--target-version",
+        dest="target_version",
+        type=int,
+        default=None,
+        metavar="YEAR",
+        help="SOLIDWORKS version on this PC to restore into (default: newest active)",
+    )
+    p_restore.add_argument(
         "--no-fix-paths",
         action="store_false",
         dest="fix_paths",
         help="do not search this PC for missing folders while planning",
+    )
+    p_restore.add_argument(
+        "--clean-old-versions",
+        action="store_true",
+        dest="clean_old_versions",
+        help="remove older SOLIDWORKS versions (keep newest installed) before restoring",
     )
     p_restore.add_argument(
         "--limit",
@@ -381,12 +395,13 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    plan = restore.plan_restore(source, env, scope=args.scope, fix_paths=args.fix_paths)
+    target_env = restore.target_environment(env, args.target_version)
+    plan = restore.plan_restore(source, target_env, scope=args.scope, fix_paths=args.fix_paths)
     print(f"Backup: {source.path}")
     if backup.is_team_standard(source):
         print("Team standard: yes")
     print(f"Source: {source.environment.hostname} (SOLIDWORKS {source.sw_version})")
-    print(f"Target: {env.hostname} (SOLIDWORKS {env.sw_version})")
+    print(f"Target: {target_env.hostname} (SOLIDWORKS {target_env.sw_version})")
     print(f"Scope: {'system options only' if args.scope == 'options' else 'all settings'}")
     if plan.version_note():
         print(f"Convert: {plan.version_note()}")
@@ -397,7 +412,25 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
         if rule.active:
             print(f"  path: {rule.source} -> {rule.target}")
 
+    gap_issue = restore.version_gap_issue(plan.source_version, plan.target_version)
+    keep_year, org_plan = organize.plan_keep_latest(env=env, running=solidworks.is_running())
+    if args.target_version is not None and args.target_version != keep_year:
+        keep_year, org_plan = None, None
+
     if args.dry_run:
+        if gap_issue:
+            print(f"WARNING: {gap_issue}")
+        if keep_year is not None and org_plan is not None:
+            removed = ", ".join(str(year) for year in org_plan.years)
+            print(
+                f"Note: multiple SOLIDWORKS versions found (keep {keep_year}, older: {removed}). "
+                "Use --clean-old-versions to remove older versions before restoring."
+            )
+        if solidworks.needs_first_run(target_env.sw_version):
+            print(
+                f"Note: SOLIDWORKS {target_env.sw_version} has not been launched yet; "
+                "restore will launch and close it automatically first."
+            )
         for op in plan.changes[: args.limit]:
             print(f"  [{op.label}] {op.key}\\{op.name}")
             print(f"      from: {op.display_old}")
@@ -408,11 +441,85 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
             print(f"  [auto-fix] {fix.old} -> {fix.new} ({fix.name})")
         for item in plan.unresolved:
             print(f"  [needs review] {item.path} ({item.name})")
+        advisories = restore.collect_advisories(plan, target_env)
+        if advisories:
+            print("\nRecommendations:")
+            print(restore.format_advisories(advisories))
         return 0
+
+    if gap_issue:
+        print(f"error: {gap_issue}", file=sys.stderr)
+        return 1
 
     if not plan.changes:
         print("Nothing to change.")
         return 0
+
+    run_cleanup = False
+    if keep_year is not None and org_plan is not None:
+        if org_plan.blockers:
+            for blocker in org_plan.blockers:
+                print(f"warning: cannot clean older versions ({blocker})", file=sys.stderr)
+        elif args.clean_old_versions:
+            run_cleanup = True
+        elif not args.yes:
+            removed = ", ".join(f"SOLIDWORKS {year}" for year in org_plan.years)
+            print(
+                f"\nMultiple SOLIDWORKS versions detected (keep SOLIDWORKS {keep_year}, "
+                f"remove {removed}: {org_plan.summary()})."
+            )
+            choice = (
+                input("Clean older versions before restoring? [c=clean / s=skip / N=cancel] ")
+                .strip()
+                .lower()
+            )
+            if choice in ("c", "clean"):
+                run_cleanup = True
+            elif choice not in ("s", "skip"):
+                print("Cancelled.")
+                return 1
+
+    if run_cleanup and org_plan is not None:
+        saved = organize.pre_organize_backup(layout.root, env, org_plan.years)
+        if saved is not None:
+            print(f"Settings saved before cleanup: {saved}")
+        report = organize.execute(org_plan, on_log=lambda line: print(f"  {line}"))
+        print(report.summary())
+        if not report.ok:
+            for failure in report.failures:
+                print(f"  failed: {failure}", file=sys.stderr)
+            print("error: older version cleanup failed; restore cancelled.", file=sys.stderr)
+            return 1
+        env = environment.detect(layout.root)
+        target_env = restore.target_environment(env, args.target_version)
+        plan = restore.plan_restore(source, target_env, scope=args.scope, fix_paths=args.fix_paths)
+        print(f"Recalculated plan: {plan.summary()}")
+        gap_issue = restore.version_gap_issue(plan.source_version, plan.target_version)
+        if gap_issue:
+            print(f"error: {gap_issue}", file=sys.stderr)
+            return 1
+        if not plan.changes:
+            print("Nothing to change.")
+            return 0
+
+    if target_env.sw_version is not None and solidworks.needs_first_run(target_env.sw_version):
+        print(
+            f"SOLIDWORKS {target_env.sw_version} has not been launched yet; "
+            "initializing automatically..."
+        )
+        ok, message = solidworks.initialize_first_run(
+            target_env.sw_version, on_log=lambda line: print(f"  {line}")
+        )
+        if not ok:
+            print(f"error: {message}", file=sys.stderr)
+            return 1
+        env = environment.detect(layout.root)
+        target_env = restore.target_environment(env, args.target_version)
+        plan = restore.plan_restore(source, target_env, scope=args.scope, fix_paths=args.fix_paths)
+        if not plan.changes:
+            print("Nothing to change.")
+            return 0
+
     if not args.yes:
         answer = input("Apply these changes? [y/N] ").strip().lower()
         if answer not in ("y", "yes"):
@@ -433,6 +540,10 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
             print(f"  {issue.name}: {issue.path}")
     else:
         print("Path check: every path setting exists")
+    advisories = restore.collect_advisories(plan, target_env)
+    if advisories:
+        print("\nRecommendations:")
+        print(restore.format_advisories(advisories))
     return 0 if result.failed == 0 else 1
 
 

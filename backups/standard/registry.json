@@ -17243,7 +17243,7 @@
       },
       "last file time": {
        "type": "REG_BINARY",
-       "data": "9uAHawAAAAA="
+       "data": "PFIIawAAAAA="
       },
       "ActivateTabletThemeOnTouch": {
        "type": "REG_DWORD",
@@ -17251,7 +17251,7 @@
       },
       "Last Splash Id": {
        "type": "REG_DWORD",
-       "data": 5
+       "data": 6
       },
       "RMB learning mode": {
        "type": "REG_DWORD",
@@ -19775,7 +19775,7 @@
       },
       "MktLaunchCount": {
        "type": "REG_DWORD",
-       "data": 11
+       "data": 12
       },
       "MktLastDownloadTime": {
        "type": "REG_SZ",
@@ -19804,7 +19804,7 @@
        "values": {
         ".\\fworks\\fworks.dll_AutoLoaded": {
          "type": "REG_SZ",
-         "data": "0.104"
+         "data": "0.103"
         },
         "SOLIDWORKS Composer": {
          "type": "REG_SZ",
@@ -19820,11 +19820,11 @@
         },
         "SOLIDWORKS Design Checker": {
          "type": "REG_SZ",
-         "data": "0.072"
+         "data": "0.196"
         },
         "sldFuncFeat_AutoLoaded": {
          "type": "REG_SZ",
-         "data": "0.27"
+         "data": "0.245"
         },
         "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\Toolbox\\swbrowser.dll": {
          "type": "REG_SZ",
@@ -19848,11 +19848,11 @@
         },
         ".\\toolbox\\swbrowser.dll": {
          "type": "REG_SZ",
-         "data": "0.052"
+         "data": "0.062"
         },
         ".\\toolbox\\swtoolbox.dll": {
          "type": "REG_SZ",
-         "data": "0.759"
+         "data": "0.762"
         },
         ".\\sldUtils\\SwLoaderSw.dll": {
          "type": "REG_SZ",
@@ -19872,7 +19872,7 @@
         },
         ".\\sldUtils\\SwLoaderSw.dll_AutoLoaded": {
          "type": "REG_SZ",
-         "data": "0.952"
+         "data": "0.842"
         }
        },
        "keys": {}
@@ -34837,11 +34837,6 @@
      },
      "keys": {}
     },
-    "Pinned File List": {
-     "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\Pinned File List",
-     "values": {},
-     "keys": {}
-    },
     "Planes": {
      "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\Planes",
      "values": {
@@ -38890,398 +38885,7 @@
          "data": 4294967295
         }
        },
-       "keys": {
-        "59534": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59534",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59534
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "EaoAAA=="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59534
-          }
-         },
-         "keys": {}
-        },
-        "59535": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59535",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{34944D43-D019-4D16-B12B-363C05BB7457}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59535
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "2sgAAA=="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59535
-          }
-         },
-         "keys": {}
-        },
-        "59536": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59536",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{F80FA0F1-B13D-11D4-944A-000629992CFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59536
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "F6oAABaqAAAYqgAAGaoAABqqAAAbqgAAHKoAAAAAAAAdqgAAHqoAACSqAAAhqgAAIqoAAAAAAAAjqgAAEKoAAA=="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 2
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59536
-          }
-         },
-         "keys": {}
-        },
-        "59537": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59537",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{ED78333F-D5DB-11D4-BD5A-00C04F019809}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59537
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "JaoAACaqAAAnqgAAKKoAACmqAAA="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59537
-          }
-         },
-         "keys": {}
-        },
-        "59538": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59538",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{7CF8CA03-1DCE-11D1-A89B-0020AF351FA9}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59538
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "KqoAACuqAAA="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 2
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59538
-          }
-         },
-         "keys": {}
-        },
-        "59539": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59539",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{DF1AD3B3-B3BB-4436-898B-86A1D99C282B}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59539
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "LqoAAA+qAAAtqgAALKoAAA=="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 2
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59539
-          }
-         },
-         "keys": {}
-        },
-        "59540": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59540",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{FA413F01-8AFF-4C14-9784-3E6A8CA9A4ED}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59540
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "NKoAADOqAAAyqgAAMaoAADCqAAAvqgAA"
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59540
-          }
-         },
-         "keys": {}
-        },
-        "59541": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59541",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CD0C64E9-8BDA-11D6-B09D-00065B87F34E}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59541
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "NaoAAAAAAAA2qgAAAAAAADeqAAA4qgAAOaoAADqqAAA7qgAAAAAAADyqAAA9qgAAPqoAAAAAAAA/qgAAQKoAAEGqAAD/////vVX//7xV////////u1X//wAAAABFqgAA/////7lV////////"
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59541
-          }
-         },
-         "keys": {}
-        },
-        "59542": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59542",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{48D633EB-5D06-4D9C-B02D-E0EC2063408C}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59542
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "VqoAAISqAACFqgAAhqoAAEuqAAA="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59542
-          }
-         },
-         "keys": {}
-        },
-        "59544": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59544",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59544
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "oKYAAKGmAACipgAAo6YAAKSmAAA="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59544
-          }
-         },
-         "keys": {}
-        },
-        "59545": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59545",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59545
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "XqoAAAAAAABdqgAAXKoAAKamAAAAAAAAW6oAAFqqAABZqgAAWs0AAAAAAABYqgAAV6oAAFWqAAAAAAAAVKoAAFOqAAAAAAAAUqoAAFGqAABQqgAAT6oAAAAAAABOqgAA"
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59545
-          }
-         },
-         "keys": {}
-        },
-        "59546": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59546",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59546
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "g6oAAIKqAAAAAAAAgaoAAICqAAB/qgAAfqoAAAAAAAB9qgAAfKoAAHuqAAB6qgAA"
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59546
-          }
-         },
-         "keys": {}
-        },
-        "59547": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59547",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59547
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "eKoAAHeqAAB2qgAAAAAAAHWqAAB0qgAAAAAAAHOqAAByqgAAcaoAAHCqAABvqgAA"
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59547
-          }
-         },
-         "keys": {}
-        },
-        "59548": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59548",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59548
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "bqoAAG2qAABsqgAAa6oAAAAAAABqqgAAaaoAAGiqAABnqgAAZqoAAAAAAABlqgAAZKoAAGOqAABiqgAAp6YAAAAAAADvqQAAYaoAAPCpAAA82gAAYKoAAKWmAAD/////oFX//w=="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59548
-          }
-         },
-         "keys": {}
-        },
-        "59549": {
-         "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\Custom API Toolbars\\59549",
-         "values": {
-          "ModuleName": {
-           "type": "REG_SZ",
-           "data": "{CEAC97A6-01F7-11D3-9398-00C04F79BFFE}"
-          },
-          "ToolbarID": {
-           "type": "REG_DWORD",
-           "data": 59549
-          },
-          "CommandList": {
-           "type": "REG_BINARY",
-           "data": "96kAAPapAAAAAAAA9akAAPSpAAAAAAAA86kAAPKpAAA="
-          },
-          "INTERNAL": {
-           "type": "REG_DWORD",
-           "data": 1
-          },
-          "UserID": {
-           "type": "REG_DWORD",
-           "data": 59549
-          }
-         },
-         "keys": {}
-        }
-       }
+       "keys": {}
       },
       "CustomMenu": {
        "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\CustomMenu",
@@ -39326,7 +38930,7 @@
         },
         "uiDVEDefaultDialog_c": {
          "type": "REG_SZ",
-         "data": "0,1,-1,-1,-1,-1,0,0,265,60"
+         "data": "0,1,-1,-1,-1,-1,0,0,229,76"
         },
         "uiWelcomeScreenDlg_c": {
          "type": "REG_SZ",
@@ -40447,6 +40051,10 @@
         "uiDveApiPage2_c": {
          "type": "REG_SZ",
          "data": "0,1,-1,-1,-1,-1,0,0,229,217"
+        },
+        "CFileLocation": {
+         "type": "REG_SZ",
+         "data": "0,1,-1,-1,-1,-1,838,340,1564,759"
         }
        },
        "keys": {}
@@ -41471,486 +41079,6 @@
        },
        "keys": {}
       },
-      "General-Bar100": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar100",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59451
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 123
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 144
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 352
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 437
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar101": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar101",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59452
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 146
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 167
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 498
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 437
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar102": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar102",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59453
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 100
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 121
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 490
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 377
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar103": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar103",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 356
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 220
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59446
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar104": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar104",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 356
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 281
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59447
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar105": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar105",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 586
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 281
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59449
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar106": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar106",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 356
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 341
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59448
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar107": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar107",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 356
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 401
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59450
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar108": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar108",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 494
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 401
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59453
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar109": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar109",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 356
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 461
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59451
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
       "General-Bar11": {
        "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar11",
        "values": {
@@ -42009,48 +41137,6 @@
         "MRUFloatYPos": {
          "type": "REG_DWORD",
          "data": 4294967294
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar110": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar110",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 502
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 461
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59452
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
         }
        },
        "keys": {}
@@ -43348,7 +42434,7 @@
         },
         "MRUDockTopPos": {
          "type": "REG_DWORD",
-         "data": 4294967295
+         "data": 0
         },
         "MRUDockRightPos": {
          "type": "REG_DWORD",
@@ -43356,7 +42442,7 @@
         },
         "MRUDockBottomPos": {
          "type": "REG_DWORD",
-         "data": 33
+         "data": 34
         },
         "MRUFloatStyle": {
          "type": "REG_DWORD",
@@ -46638,11 +45724,11 @@
         },
         "XPos": {
          "type": "REG_DWORD",
-         "data": 47
+         "data": 48
         },
         "YPos": {
          "type": "REG_DWORD",
-         "data": 362
+         "data": 386
         },
         "Bars": {
          "type": "REG_DWORD",
@@ -46680,11 +45766,11 @@
         },
         "XPos": {
          "type": "REG_DWORD",
-         "data": 1063
+         "data": 1064
         },
         "YPos": {
          "type": "REG_DWORD",
-         "data": 761
+         "data": 785
         },
         "Bars": {
          "type": "REG_DWORD",
@@ -46722,11 +45808,11 @@
         },
         "XPos": {
          "type": "REG_DWORD",
-         "data": 47
+         "data": 48
         },
         "YPos": {
          "type": "REG_DWORD",
-         "data": 362
+         "data": 386
         },
         "Bars": {
          "type": "REG_DWORD",
@@ -46764,11 +45850,11 @@
         },
         "XPos": {
          "type": "REG_DWORD",
-         "data": 48
+         "data": 49
         },
         "YPos": {
          "type": "REG_DWORD",
-         "data": 386
+         "data": 410
         },
         "Bars": {
          "type": "REG_DWORD",
@@ -46785,74 +45871,6 @@
         "Bar#2": {
          "type": "REG_DWORD",
          "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar88": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar88",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 445
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 220
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59438
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar89": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar89",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 354
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 288
         }
        },
        "keys": {}
@@ -46915,538 +45933,6 @@
         "MRUFloatYPos": {
          "type": "REG_DWORD",
          "data": 545
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar90": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar90",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 446
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 220
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59434
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar91": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar91",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 355
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 220
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59436
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar92": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar92",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 514
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 220
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59437
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar93": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar93",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59423
-        },
-        "Horz": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "Floating": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 355
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 220
-        },
-        "Bars": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "Bar#0": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "Bar#1": {
-         "type": "REG_DWORD",
-         "data": 59443
-        },
-        "Bar#2": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar94": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar94",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 9991
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 3
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 4294967282
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 2147483648
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 0
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar95": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar95",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59446
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 238
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 259
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 352
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 196
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar96": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar96",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59447
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 207
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 228
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 352
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 257
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar97": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar97",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59448
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 361
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 382
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 352
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 317
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar98": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar98",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59449
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 115
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 136
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 582
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 257
-        }
-       },
-       "keys": {}
-      },
-      "General-Bar99": {
-       "path": "Software\\SolidWorks\\SOLIDWORKS 2026\\User Interface\\General-Bar99",
-       "values": {
-        "BarID": {
-         "type": "REG_DWORD",
-         "data": 59450
-        },
-        "Visible": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "XPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "YPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUWidth": {
-         "type": "REG_DWORD",
-         "data": 115
-        },
-        "Docking": {
-         "type": "REG_DWORD",
-         "data": 1
-        },
-        "MRUDockID": {
-         "type": "REG_DWORD",
-         "data": 0
-        },
-        "MRUDockLeftPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockTopPos": {
-         "type": "REG_DWORD",
-         "data": 4294967294
-        },
-        "MRUDockRightPos": {
-         "type": "REG_DWORD",
-         "data": 136
-        },
-        "MRUDockBottomPos": {
-         "type": "REG_DWORD",
-         "data": 31
-        },
-        "MRUFloatStyle": {
-         "type": "REG_DWORD",
-         "data": 8192
-        },
-        "MRUFloatXPos": {
-         "type": "REG_DWORD",
-         "data": 352
-        },
-        "MRUFloatYPos": {
-         "type": "REG_DWORD",
-         "data": 377
         }
        },
        "keys": {}
@@ -47618,7 +46104,7 @@
         },
         "SaveDlgLimits": {
          "type": "REG_SZ",
-         "data": "4294967295,4294967295"
+         "data": "50,10"
         },
         "WindowPos": {
          "type": "REG_SZ",

@@ -5,7 +5,6 @@ One backup is a directory below the repository::
     backups/20261126-161500/
         manifest.json    metadata + environment snapshot of the source PC
         registry.json    HKCU\\Software\\SolidWorks (types preserved)
-        standard.toml    copy of the standard definition at backup time (if any)
 
 ``registry.json`` keeps absolute paths inside text values verbatim; when
 restoring, :mod:`Solidworks.remap` rewrites them for the target PC.
@@ -30,7 +29,6 @@ STANDARD_DIR = "standard"
 
 MANIFEST_NAME = "manifest.json"
 REGISTRY_NAME = "registry.json"
-STANDARD_NAME = "standard.toml"
 
 SCHEMA = 1
 
@@ -158,17 +156,17 @@ def create(
         tree = prune(tree, VOLATILE_KEYS)
 
     keys = 0
-    values = 0
+    total_values = 0
     for _path, entries in registry.iter_tree(tree):
         keys += 1
-        values += len(entries)
+        total_values += len(entries)
 
     option_groups = options.tree_groups(tree, env.sw_version) if env.sw_version else []
     group_count, value_count = options.summary(option_groups)
     by_version: dict[str, dict[str, int]] = {}
     for year in options.tree_versions(tree):
-        sections, values = options.summary(options.tree_groups(tree, year))
-        by_version[str(year)] = {"groups": sections, "values": values}
+        sections, year_values = options.summary(options.tree_groups(tree, year))
+        by_version[str(year)] = {"groups": sections, "values": year_values}
 
     manifest = {
         "schema": SCHEMA,
@@ -179,7 +177,7 @@ def create(
         "registry_root": registry.SW_ROOT,
         "excluded_keys": excluded,
         "include_volatile": include_volatile,
-        "stats": {"keys": keys, "values": values},
+        "stats": {"keys": keys, "values": total_values},
         "options": {
             "version": env.sw_version,
             "groups": group_count,
