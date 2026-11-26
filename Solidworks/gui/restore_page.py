@@ -7,7 +7,7 @@ from tkinter import messagebox, ttk
 
 from Solidworks import backup as backup_module
 from Solidworks import restore, suggest
-from Solidworks.gui import theme
+from Solidworks.gui import navigation, theme
 from Solidworks.gui.edit_path_dialog import ask_target_path
 from Solidworks.gui.suggest_dialog import ask_suggestions
 from Solidworks.remap import PathRule, build_rules
@@ -23,10 +23,27 @@ class RestorePage:
 
     def create_restore_view(self) -> ttk.Frame:
         view = ttk.Frame(self.content_frame)
-        ttk.Label(view, text="Restore", style="Title.TLabel").pack(anchor="w", padx=16, pady=10)
+
+        # Scrollable page: the cards below do not fit a small window, so the
+        # whole view scrolls vertically instead of being cut off at the bottom.
+        canvas = tk.Canvas(view, bg=theme.BG, highlightthickness=0, bd=0)
+        scrollbar = ttk.Scrollbar(view, orient="vertical", command=canvas.yview)
+        body = tk.Frame(canvas, bg=theme.BG)
+        window = canvas.create_window((0, 0), window=body, anchor="nw")
+        canvas.configure(yscrollcommand=scrollbar.set)
+        canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+        self.restore_canvas = canvas
+        self.restore_body = body
+        self.restore_window = window
+        body.bind("<Configure>", lambda _event: self._fit_restore_height())
+        canvas.bind("<Configure>", self._on_restore_resize)
+        self.bind_all("<MouseWheel>", self._on_restore_wheel, add="+")
+
+        ttk.Label(body, text="Restore", style="Title.TLabel").pack(anchor="w", padx=16, pady=10)
 
         # --- select a backup --------------------------------------------
-        pick_card = ttk.Frame(view, style="Card.TFrame")
+        pick_card = ttk.Frame(body, style="Card.TFrame")
         pick_card.pack(fill="x", padx=16, pady=4)
         ttk.Label(pick_card, text="Select Backup", style="CardTitle.TLabel").pack(
             anchor="w", padx=12, pady=(8, 2)
@@ -63,12 +80,16 @@ class RestorePage:
         self.cb_scope.current(0)
         self.cb_scope.pack(side="left")
         self.cb_scope.bind("<<ComboboxSelected>>", lambda _event: self._on_scope_changed())
-        tk.Label(
+        self.lbl_scope_hint = tk.Label(
             scope_row,
             text="System options only restores the Tools > Options tree.",
             bg=theme.CARD,
             fg=theme.MUTED,
-        ).pack(side="left", padx=(10, 0))
+            anchor="w",
+            justify="left",
+        )
+        self.lbl_scope_hint.pack(side="left", fill="x", expand=True, padx=(10, 0))
+        self._wrap_to_width(self.lbl_scope_hint)
 
         fix_row = tk.Frame(pick_card, bg=theme.CARD)
         fix_row.pack(fill="x", padx=12, pady=(0, 4))
@@ -89,31 +110,38 @@ class RestorePage:
             bd=0,
             padx=0,
         ).pack(side="left")
-        tk.Label(
+        self.lbl_fix_hint = tk.Label(
             fix_row,
             text="Paths are validated after the restore either way.",
             bg=theme.CARD,
             fg=theme.MUTED,
-        ).pack(side="left", padx=(10, 0))
+            anchor="w",
+            justify="left",
+        )
+        self.lbl_fix_hint.pack(side="left", fill="x", expand=True, padx=(10, 0))
+        self._wrap_to_width(self.lbl_fix_hint)
         self.lbl_restore_info = tk.Label(
             pick_card, text="", bg=theme.CARD, fg=theme.MUTED, anchor="w", justify="left"
         )
         self.lbl_restore_info.pack(fill="x", padx=12, pady=(0, 8))
+        self._wrap_to_width(self.lbl_restore_info)
 
         # --- path adjustment --------------------------------------------
-        rule_card = ttk.Frame(view, style="Card.TFrame")
+        rule_card = ttk.Frame(body, style="Card.TFrame")
         rule_card.pack(fill="both", expand=True, padx=16, pady=4)
         ttk.Label(rule_card, text="Path Adjustment", style="CardTitle.TLabel").pack(
             anchor="w", padx=12, pady=(8, 2)
         )
-        ttk.Label(
+        self.lbl_rule_hint = ttk.Label(
             rule_card,
             text=(
                 "Paths from the backed-up PC are converted to this PC automatically. "
                 "Double-click a row to change the target path."
             ),
             style="CardSub.TLabel",
-        ).pack(anchor="w", padx=12, pady=(0, 4))
+        )
+        self.lbl_rule_hint.pack(anchor="w", fill="x", padx=12, pady=(0, 4))
+        self._wrap_to_width(self.lbl_rule_hint)
         rule_body = tk.Frame(rule_card, bg=theme.CARD)
         rule_body.pack(fill="both", expand=True, padx=12, pady=(2, 4))
         self.tree_rules = ttk.Treeview(
@@ -147,7 +175,7 @@ class RestorePage:
         ).pack(side="left", padx=(8, 0))
 
         # --- preview ----------------------------------------------------
-        preview_card = ttk.Frame(view, style="Card.TFrame")
+        preview_card = ttk.Frame(body, style="Card.TFrame")
         preview_card.pack(fill="both", expand=True, padx=16, pady=(4, 12))
         ttk.Label(preview_card, text="Preview", style="CardTitle.TLabel").pack(
             anchor="w", padx=12, pady=(8, 2)
@@ -161,6 +189,7 @@ class RestorePage:
             font=("TkDefaultFont", 10, "bold"),
         )
         self.lbl_plan_summary.pack(fill="x", padx=12)
+        self._wrap_to_width(self.lbl_plan_summary)
 
         preview_body = tk.Frame(preview_card, bg=theme.CARD)
         preview_body.pack(fill="both", expand=True, padx=12, pady=(4, 4))
@@ -196,6 +225,75 @@ class RestorePage:
         return view
 
     # ------------------------------------------------------------------
+    # restore scrolling
+    # ------------------------------------------------------------------
+    def _sync_restore_scrollregion(self) -> None:
+        canvas = getattr(self, "restore_canvas", None)
+        if canvas is None:
+            return
+        bounds = canvas.bbox("all")
+        if bounds is not None:
+            canvas.configure(scrollregion=bounds)
+
+    def _wrap_to_width(self, label: tk.Misc) -> None:
+        """Wrap a label to the width it is given instead of clipping its text."""
+
+        def on_configure(event) -> None:
+            label.configure(wraplength=max(120, event.width))
+            self._schedule_restore_fit()
+
+        label.bind("<Configure>", on_configure, add="+")
+
+    def _on_restore_resize(self, event) -> None:
+        self.restore_canvas.itemconfigure(self.restore_window, width=event.width)
+        self._fit_restore_height()
+        self._schedule_restore_fit()
+
+    def _fit_restore_height(self) -> None:
+        """Size the scroll body to its natural height, or to the view height.
+
+        The window height grows with the content so no card is cut off, and it
+        never shrinks below the canvas height so the expanding cards still fill
+        a large window.
+        """
+        canvas = getattr(self, "restore_canvas", None)
+        if canvas is None or getattr(self, "_restore_fitting", False):
+            return
+        self._restore_fitting = True
+        try:
+            if not canvas.winfo_exists():
+                return
+            # Flush pending text/wrap layout so the height is the real one.
+            self.restore_body.update_idletasks()
+            height = max(self.restore_body.winfo_reqheight(), canvas.winfo_height())
+            if height != getattr(self, "_restore_view_height", None):
+                self._restore_view_height = height
+                canvas.itemconfigure(self.restore_window, height=height)
+            self._sync_restore_scrollregion()
+        except tk.TclError:  # the window is being destroyed
+            return
+        finally:
+            self._restore_fitting = False
+
+    def _schedule_restore_fit(self) -> None:
+        """Re-measure the page after its content (text, rows) changed."""
+        self.after_idle(self._fit_restore_height)
+
+    def _on_restore_wheel(self, event) -> None:
+        """Scroll the page with the wheel (only while the restore view is shown)."""
+        if self.current_view_index != navigation.VIEW_RESTORE:
+            return
+        canvas = getattr(self, "restore_canvas", None)
+        if canvas is None:
+            return
+        if isinstance(event.widget, (tk.Text, ttk.Treeview)):
+            return  # the preview and the path list scroll their own content
+        first, last = canvas.yview()
+        if first <= 0.0 and last >= 1.0:
+            return  # everything fits
+        canvas.yview_scroll(-1 if event.delta > 0 else 1, "units")
+
+    # ------------------------------------------------------------------
     def refresh_restore_view(self) -> None:
         self.cb_backup["values"] = [self._backup_label(item) for item in self.backups]
         if self.backups and not self.cb_backup.get():
@@ -204,6 +302,7 @@ class RestorePage:
         if self.selected_backup is None:
             self._set_preview_text("Select a backup and press [Load].")
             self.lbl_plan_summary.config(text="Load a backup to begin.")
+        self._schedule_restore_fit()
 
     def _backup_label(self, item: backup_module.Backup) -> str:
         stamp = item.created[:19].replace("T", " ")
@@ -229,6 +328,7 @@ class RestorePage:
         self.txt_preview.delete("1.0", "end")
         self.txt_preview.insert("1.0", text)
         self.txt_preview.config(state="disabled")
+        self._schedule_restore_fit()
 
     def _scope_value(self) -> str:
         return restore.SCOPE_OPTIONS if self.cb_scope.current() == 1 else restore.SCOPE_ALL
@@ -372,6 +472,7 @@ class RestorePage:
         if not lines:
             lines.append("Nothing to change. This PC already matches the backup.")
         self._set_preview_text("\n".join(lines))
+        self._schedule_restore_fit()
 
     def on_preview(self) -> None:
         if self.selected_backup is None:
