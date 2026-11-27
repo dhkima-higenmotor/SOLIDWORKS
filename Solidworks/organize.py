@@ -13,10 +13,13 @@ left.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import shutil
+import stat
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -58,11 +61,32 @@ class Product:
     name: str
     year: int
     install_location: Path | None = None
+    wow64: bool = False
 
     @property
     def is_main(self) -> bool:
         """The product whose name starts with exactly ``SOLIDWORKS <year>``."""
         return bool(re.match(rf"^SOLIDWORKS\s+{self.year}\b", self.name, re.IGNORECASE))
+
+    @property
+    def uninstall_key(self) -> str:
+        """Full HKLM uninstall registry key path for this product."""
+        root = (
+            r"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
+            if self.wow64
+            else r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"
+        )
+        return rf"{root}\{self.code}"
+
+
+@dataclass(frozen=True, slots=True)
+class RemainingTrace:
+    """One leftover registry key, MSI registration, or folder that survived cleanup."""
+
+    year: int
+    kind: str  # "product" | "registry" | "folder"
+    path: str
+    detail: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -268,6 +292,7 @@ def _uninstall_products() -> list[Product]:
                     name=display,
                     year=year,
                     install_location=Path(location) if location.strip() else None,
+                    wow64=(view == winreg.KEY_WOW64_32KEY),
                 )
     return sorted(products.values(), key=lambda product: (product.year, product.name))
 
@@ -341,6 +366,19 @@ def discover(env: Environment | None = None) -> list[Version]:
 # ---------------------------------------------------------------------------
 # Planning
 # ---------------------------------------------------------------------------
+def _is_user_start_menu(path: Path) -> bool:
+    """True when ``path`` sits under the current user's Start Menu folder."""
+    appdata = os.environ.get("APPDATA")
+    if not appdata:
+        return False
+    user_start = Path(appdata) / "Microsoft/Windows/Start Menu/Programs"
+    try:
+        path.resolve().relative_to(user_start.resolve())
+    except (OSError, ValueError):
+        return False
+    return True
+
+
 def _is_shared(path: Path, keep_folders: list[Path]) -> bool:
     """True when a kept version installs into ``path`` or shares its parent."""
     for folder in keep_folders:
@@ -378,7 +416,11 @@ def build_plan(
             plan.registry_keys.append(RegistryKey("HKLM", registry.key_path(version.year)))
         plan.folders.extend(version.programdata)
         plan.user_folders.extend(version.appdata)
-        plan.start_menu.extend(version.start_menu)
+        for shortcut in version.start_menu:
+            if _is_user_start_menu(shortcut):
+                plan.user_folders.append(shortcut)
+            else:
+                plan.start_menu.append(shortcut)
 
         folder = version.install_folder
         if folder is not None:
@@ -466,43 +508,196 @@ def ps_quote(text: str) -> str:
     return "'" + str(text).replace("'", "''") + "'"
 
 
+_PS_HELPERS = r"""
+function Step($text) { Add-Content -LiteralPath $log -Value $text -Encoding UTF8 }
+function Msi-Hint($code) {
+    switch ($code) {
+        1602 { 'cancelled by user' }
+        1603 { 'fatal uninstall error (locked file, broken custom action, or missing files)' }
+        1612 { 'cached MSI missing (use Microsoft Program Install and Uninstall Troubleshooter)' }
+        1618 { 'another installation is already in progress' }
+        1619 { 'MSI package could not be opened' }
+        1620 { 'MSI package is invalid' }
+        1625 { 'installation prohibited by system policy' }
+        default { 'see Windows Installer error code' }
+    }
+}
+function Grant-RegAdmin($subKeyPath) {
+    try {
+        $admin = New-Object System.Security.Principal.SecurityIdentifier('S-1-5-32-544')
+        $rights = [System.Security.AccessControl.RegistryRights]
+        $rule = New-Object System.Security.AccessControl.RegistryAccessRule(
+            $admin,
+            $rights::FullControl,
+            [System.Security.AccessControl.InheritanceFlags]::ContainerInherit,
+            [System.Security.AccessControl.PropagationFlags]::None,
+            [System.Security.AccessControl.AccessControlType]::Allow
+        )
+        $openRights = $rights::ChangePermissions -bor $rights::ReadPermissions
+        $stack = New-Object System.Collections.Generic.Stack[string]
+        $stack.Push($subKeyPath)
+        while ($stack.Count -gt 0) {
+            $rel = $stack.Pop()
+            try {
+                $k = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey(
+                    $rel,
+                    [Microsoft.Win32.RegistryKeyPermissionCheck]::ReadWriteSubTree,
+                    $openRights
+                )
+                if ($null -ne $k) {
+                    $acl = $k.GetAccessControl()
+                    $acl.SetAccessRule($rule)
+                    $k.SetAccessControl($acl)
+                    $k.Close()
+                }
+            } catch {}
+            try {
+                $rk = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($rel)
+                if ($null -ne $rk) {
+                    foreach ($child in $rk.GetSubKeyNames()) { $stack.Push($rel + '\' + $child) }
+                    $rk.Close()
+                }
+            } catch {}
+        }
+    } catch {}
+}
+function Remove-RegTree($psPath, $regPath, $label) {
+    if (-not (Test-Path -LiteralPath $psPath)) { return $true }
+    $err = ''
+    try {
+        Remove-Item -LiteralPath $psPath -Recurse -Force -ErrorAction Stop
+    } catch {
+        $err = $_.Exception.Message
+    }
+    if (Test-Path -LiteralPath $psPath) {
+        & reg.exe delete $regPath /f 2>$null | Out-Null
+    }
+    if (Test-Path -LiteralPath $psPath) {
+        $sub = $regPath -replace '^HKLM\\', ''
+        Grant-RegAdmin $sub
+        & reg.exe delete $regPath /f 2>$null | Out-Null
+    }
+    if (-not (Test-Path -LiteralPath $psPath)) {
+        if ($label) { Step ('OK: key ' + $label) }
+        return $true
+    }
+    if ($label) {
+        $detail = if ($err) { ' (' + $err + ')' } else { ' (still present after delete)' }
+        Step ('ERR: key ' + $label + $detail)
+    }
+    return $false
+}
+function Remove-DirTree($path) {
+    if (-not (Test-Path -LiteralPath $path)) { return }
+    $clean = $path.TrimEnd('\')
+    $err = ''
+    $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+    $reparse = [System.IO.FileAttributes]::ReparsePoint
+    if ($null -ne $item -and (($item.Attributes -band $reparse) -ne 0)) {
+        & cmd.exe /c ('rmdir "' + $clean + '"') 2>$null | Out-Null
+        if (-not (Test-Path -LiteralPath $path)) {
+            Step ('OK: folder ' + $path)
+            return
+        }
+    }
+    try {
+        Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop
+    } catch {
+        $err = $_.Exception.Message
+    }
+    if (Test-Path -LiteralPath $path) {
+        & takeown.exe /F $clean /R /D Y 2>$null | Out-Null
+        & icacls.exe $clean /grant '*S-1-5-32-544:(OI)(CI)F' /T /C /Q /L 2>$null | Out-Null
+        & attrib.exe -R -S -H ($clean + '\*') /S /D 2>$null | Out-Null
+        & cmd.exe /c ('rmdir /s /q "\\?\' + $clean + '"') 2>$null | Out-Null
+    }
+    if (Test-Path -LiteralPath $path) {
+        $empty = Join-Path $env:TEMP ('swconfig-empty-' + [guid]::NewGuid().ToString('N'))
+        try {
+            New-Item -ItemType Directory -Path $empty -Force | Out-Null
+            $rcArgs = @($empty, $clean, '/MIR', '/XJ', '/R:1', '/W:1',
+                        '/NFL', '/NDL', '/NJH', '/NJS', '/NC', '/NS', '/NP')
+            & robocopy.exe @rcArgs 2>$null | Out-Null
+        } finally {
+            if (Test-Path -LiteralPath $empty) {
+                Remove-Item -LiteralPath $empty -Force -ErrorAction SilentlyContinue
+            }
+        }
+        & cmd.exe /c ('rmdir /s /q "\\?\' + $clean + '"') 2>$null | Out-Null
+    }
+    if (-not (Test-Path -LiteralPath $path)) {
+        Step ('OK: folder ' + $path)
+    } else {
+        $detail = if ($err) { ' (' + $err + ')' } else { ' (file may be locked or access denied)' }
+        Step ('ERR: folder ' + $path + $detail)
+    }
+}
+function Remove-MsiProduct($code, $name, $msiArgs) {
+    Step ('INFO: uninstalling ' + $code + ' ' + $name)
+    $p = Start-Process -FilePath msiexec.exe -ArgumentList $msiArgs -Wait -PassThru
+    $ec = $p.ExitCode
+    if ($ec -eq 1618) {
+        Start-Sleep -Seconds 5
+        $p = Start-Process -FilePath msiexec.exe -ArgumentList $msiArgs -Wait -PassThru
+        $ec = $p.ExitCode
+    }
+    if ($ec -eq 0) {
+        Step ('OK: uninstall ' + $code + ' ' + $name)
+        return
+    }
+    if ($ec -eq 3010) {
+        Step ('OK: uninstall ' + $code + ' ' + $name + ' (reboot required)')
+        return
+    }
+    if ($ec -eq 1605) {
+        $k64 = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\' + $code
+        $r64 = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\' + $code
+        $k32 = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\' + $code
+        $r32 = 'HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\' + $code
+        $ok64 = Remove-RegTree $k64 $r64 ''
+        $ok32 = Remove-RegTree $k32 $r32 ''
+        if ($ok64 -and $ok32) {
+            Step ('OK: removed orphaned uninstall entry ' + $code + ' ' + $name + ' (exit 1605)')
+        } else {
+            Step ('ERR: orphaned uninstall entry ' + $code + ' ' + $name + ' failed (exit 1605)')
+        }
+        return
+    }
+    $hint = Msi-Hint $ec
+    Step ('ERR: uninstall ' + $code + ' ' + $name + ' failed (exit ' + $ec + ' - ' + $hint + ')')
+}
+""".strip()
+
+
 def script_for(plan: RemovalPlan, log_path: Path) -> str:
     """Elevated PowerShell script: MSI uninstalls, then machine-wide cleanup."""
     lines = [
-        "$ErrorActionPreference = 'SilentlyContinue'",
+        "$ErrorActionPreference = 'Continue'",
         f"$log = {ps_quote(str(log_path))}",
         "Set-Content -LiteralPath $log -Value 'start' -Encoding UTF8",
-        "function Step($text) { Add-Content -LiteralPath $log -Value $text -Encoding UTF8 }",
+        _PS_HELPERS,
     ]
     for product in plan.products:
-        lines += [
-            f"Step {ps_quote(f'uninstall {product.code} {product.name}')}",
-            "$p = Start-Process -FilePath msiexec.exe -ArgumentList "
-            f"@('/x', {ps_quote(product.code)}, '/qn', '/norestart') -Wait -PassThru",
-            "Step ('exit ' + $p.ExitCode)",
-        ]
+        code_q = ps_quote(product.code)
+        name_q = ps_quote(product.name)
+        lines.append(f"Remove-MsiProduct {code_q} {name_q} @('/x', {code_q}, '/qn', '/norestart')")
     for key in plan.registry_keys:
         if not key.admin:
             continue
-        target = ps_quote(key.ps_path())
-        lines += [
-            f"Step {ps_quote(f'key {key.label()}')}",
-            f"if (Test-Path -LiteralPath {target}) {{ "
-            f"Remove-Item -LiteralPath {target} -Recurse -Force }}",
-        ]
+        lines.append(
+            f"Remove-RegTree {ps_quote(key.ps_path())} {ps_quote(key.label())} "
+            f"{ps_quote(key.label())} | Out-Null"
+        )
     for path in [*plan.install_folders, *plan.folders, *plan.start_menu]:
-        target = ps_quote(str(path))
-        lines += [
-            f"Step {ps_quote(f'folder {path}')}",
-            f"if (Test-Path -LiteralPath {target}) {{ "
-            f"Remove-Item -LiteralPath {target} -Recurse -Force }}",
-        ]
+        lines.append(f"Remove-DirTree {ps_quote(str(path))}")
     if plan.install_folders and not _kept_under(plan, SOLIDWORKS_CORP):
+        corp_q = ps_quote(str(SOLIDWORKS_CORP))
         lines += [
-            f"Step {ps_quote(f'empty {SOLIDWORKS_CORP}')}",
-            f"if (Test-Path -LiteralPath {ps_quote(str(SOLIDWORKS_CORP))}) {{ "
-            f"if (-not (Get-ChildItem -LiteralPath {ps_quote(str(SOLIDWORKS_CORP))} -Force)) {{ "
-            f"Remove-Item -LiteralPath {ps_quote(str(SOLIDWORKS_CORP))} -Force }} }}",
+            f"if (Test-Path -LiteralPath {corp_q}) {{ "
+            f"if (-not (Get-ChildItem -LiteralPath {corp_q} -Force)) {{ "
+            f"Remove-Item -LiteralPath {corp_q} -Force -ErrorAction SilentlyContinue; "
+            f"if (-not (Test-Path -LiteralPath {corp_q})) {{ "
+            f"Step {ps_quote(f'OK: empty {SOLIDWORKS_CORP}')} }} }} }}",
         ]
     lines.append("Step 'done'")
     return "\n".join(lines) + "\n"
@@ -524,14 +719,17 @@ class Report:
     steps: list[str] = field(default_factory=list)
     failures: list[str] = field(default_factory=list)
     remaining: list[str] = field(default_factory=list)
+    remaining_traces: list[RemainingTrace] = field(default_factory=list)
 
     def summary(self) -> str:
-        if not self.ok:
+        if not self.ok and not self.steps and not self.remaining:
             return "Organize stopped: " + "; ".join(self.failures or ["unknown error"])
-        text = f"{len(self.steps)} item(s) removed"
+        parts = [f"{len(self.steps)} item(s) removed"]
+        if self.failures:
+            parts.append(f"{len(self.failures)} failed")
         if self.remaining:
-            text += f" · {len(self.remaining)} trace(s) left"
-        return text
+            parts.append(f"{len(self.remaining)} trace(s) left")
+        return " · ".join(parts)
 
 
 def run_elevated(script: str, log_path: Path) -> tuple[bool, str]:
@@ -558,15 +756,146 @@ def run_elevated(script: str, log_path: Path) -> tuple[bool, str]:
     return completed.returncode == 0, output
 
 
-def _remove_tree(path: Path, report: Report) -> None:
-    if not path.exists():
+def _remove_readonly_onexc(func, path: str, exc: BaseException) -> None:
+    if isinstance(exc, PermissionError):
+        with contextlib.suppress(OSError):
+            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        func(path)
         return
+    raise exc
+
+
+def _extended_path(path: Path) -> str:
+    text = str(path.resolve())
+    if sys.platform == "win32" and not text.startswith("\\\\?\\"):
+        if text.startswith("\\\\"):
+            return "\\\\?\\UNC\\" + text[2:]
+        return "\\\\?\\" + text
+    return text
+
+
+def _remove_tree(path: Path, report: Report) -> bool:
+    """Remove a user-level folder (or junction/symlink) with read-only & long-path fallback."""
     try:
-        shutil.rmtree(path)
-    except OSError as exc:
-        report.failures.append(f"{path}: {exc}")
-    else:
+        is_reparse = path.is_symlink() or path.is_junction()
+    except OSError:
+        is_reparse = False
+    if is_reparse:
+        try:
+            if path.is_dir():
+                os.rmdir(path)
+            else:
+                path.unlink()
+        except OSError as exc:
+            report.failures.append(f"{path}: {exc}")
+            return False
         report.steps.append(str(path))
+        return True
+    if not path.exists():
+        return False
+    try:
+        shutil.rmtree(path, onexc=_remove_readonly_onexc)
+    except OSError:
+        try:
+            shutil.rmtree(_extended_path(path), onexc=_remove_readonly_onexc)
+        except OSError as exc:
+            report.failures.append(f"{path}: {exc}")
+            return False
+    report.steps.append(str(path))
+    return True
+
+
+def _parse_elevated_output(output: str, report: Report, log) -> None:
+    """Classify structured lines written by :func:`script_for`."""
+    for raw_line in output.splitlines():
+        line = raw_line.strip()
+        if not line or line in ("start", "done"):
+            continue
+        if line.startswith("OK: "):
+            detail = line[4:]
+            report.steps.append(detail)
+            log(detail)
+        elif line.startswith("ERR: "):
+            detail = line[5:]
+            report.failures.append(detail)
+            log(f"ERROR: {detail}")
+        elif line.startswith("INFO: "):
+            log(line[6:])
+        else:
+            report.steps.append(line)
+            log(line)
+
+
+def _collect_remaining(
+    plan: RemovalPlan,
+    versions: list[Version],
+    report: Report,
+) -> None:
+    """Record remaining summary strings and exact copyable file/registry paths."""
+    seen_traces: set[tuple[str, str]] = set()
+    keep_folder_list = list(plan.keep_folders)
+
+    def add_trace(year: int, kind: str, path_text: str, detail: str = "") -> None:
+        key = (kind, path_text.lower())
+        if key in seen_traces:
+            return
+        seen_traces.add(key)
+        report.remaining_traces.append(
+            RemainingTrace(year=year, kind=kind, path=path_text, detail=detail)
+        )
+
+    plan_install_by_path = {str(folder).lower(): folder for folder in plan.install_folders}
+    version_by_install = {
+        str(version.install_folder).lower(): version.year
+        for version in plan.versions
+        if version.install_folder is not None
+    }
+
+    for version in versions:
+        if version.year in plan.keep:
+            continue
+        traces: list[str] = []
+        if version.products:
+            traces.append(f"{len(version.products)} product(s)")
+            for product in version.products:
+                add_trace(version.year, "product", product.uninstall_key, product.name)
+                loc = product.install_location
+                if loc is not None and loc.exists() and not _is_shared(loc, keep_folder_list):
+                    add_trace(version.year, "folder", str(loc), "install folder")
+        if version.user_key:
+            traces.append("HKCU key")
+            add_trace(version.year, "registry", f"HKCU\\{registry.key_path(version.year)}")
+        if version.machine_key:
+            traces.append("HKLM key")
+            add_trace(version.year, "registry", f"HKLM\\{registry.key_path(version.year)}")
+        if (
+            version.install_folder is not None
+            and str(version.install_folder).lower() in plan_install_by_path
+            and version.install_folder.exists()
+        ):
+            traces.append(str(version.install_folder))
+            add_trace(version.year, "folder", str(version.install_folder), "install folder")
+        for path in version.data_folders:
+            traces.append(str(path))
+            add_trace(version.year, "folder", str(path))
+        for path in version.start_menu:
+            traces.append(str(path))
+            add_trace(version.year, "folder", str(path), "Start Menu")
+        if traces:
+            report.remaining.append(f"SOLIDWORKS {version.year}: " + ", ".join(traces))
+
+    # Also catch non-shared install folders that still exist on disk after their
+    # registry keys were deleted.
+    for folder in plan.install_folders:
+        if not folder.exists():
+            continue
+        key = ("folder", str(folder).lower())
+        if key in seen_traces:
+            continue
+        year = version_by_install.get(str(folder).lower()) or _year_in(folder.name) or 0
+        add_trace(year, "folder", str(folder), "install folder")
+        label = f"SOLIDWORKS {year}" if year else "SOLIDWORKS"
+        report.remaining.append(f"{label}: {folder}")
 
 
 def execute(plan: RemovalPlan, on_log=None) -> Report:
@@ -590,11 +919,7 @@ def execute(plan: RemovalPlan, on_log=None) -> Report:
     if plan.needs_admin:
         log("Running the elevated cleanup (approve the Windows prompt)…")
         ok, output = run_elevated(script_for(plan, log_path), log_path)
-        for line in output.splitlines():
-            line = line.strip()
-            if line and line not in ("start", "done"):
-                report.steps.append(line)
-                log(line)
+        _parse_elevated_output(output, report, log)
         if not ok:
             # Do not continue with user-level deletions: the program removal
             # did not happen, so the install would be left half organised.
@@ -611,38 +936,110 @@ def execute(plan: RemovalPlan, on_log=None) -> Report:
             removed = registry.delete_tree(key.path, registry.HKEY_CURRENT_USER)
         except OSError as exc:
             report.failures.append(f"{key.label()}: {exc}")
+            log(f"ERROR: {key.label()}: {exc}")
         else:
             if removed:
                 report.steps.append(key.label())
                 log(f"removed {key.label()}")
 
     for folder in plan.user_folders:
-        _remove_tree(folder, report)
-        log(f"removed {folder}")
+        if _remove_tree(folder, report):
+            log(f"removed {folder}")
+        elif folder.exists():
+            log(f"ERROR: could not remove {folder}")
 
     # Report anything the removal did not clean up.
-    for version in discover():
-        if version.year in plan.keep:
-            continue
-        traces: list[str] = []
-        if version.products:
-            traces.append(f"{len(version.products)} product(s)")
-        if version.user_key:
-            traces.append("HKCU key")
-        if version.machine_key:
-            traces.append("HKLM key")
-        traces.extend(str(path) for path in version.data_folders)
-        traces.extend(str(path) for path in version.start_menu)
-        if traces:
-            report.remaining.append(f"SOLIDWORKS {version.year}: " + ", ".join(traces))
+    _collect_remaining(plan, discover(), report)
 
-    report.ok = not report.failures
+    report.ok = not report.failures and not report.remaining
     return report
 
 
 # ---------------------------------------------------------------------------
 # Rendering / helpers
 # ---------------------------------------------------------------------------
+def remaining_paths(report: Report) -> list[str]:
+    """Return all remaining registry and folder paths (one per entry, deduplicated)."""
+    paths: list[str] = []
+    seen: set[str] = set()
+    for trace in report.remaining_traces:
+        key = trace.path.lower()
+        if key not in seen:
+            seen.add(key)
+            paths.append(trace.path)
+    return paths
+
+
+def _manual_commands(report: Report) -> list[str]:
+    """Build copy-pasteable Admin PowerShell commands for remaining traces."""
+    cmds: list[str] = []
+    reg_traces = [t for t in report.remaining_traces if t.kind in ("product", "registry")]
+    dir_traces = [t for t in report.remaining_traces if t.kind == "folder"]
+    for trace in dir_traces:
+        p = ps_quote(trace.path)
+        cmds += [
+            f"$p = {p}",
+            'takeown /F $p /R /D Y; icacls $p /grant "*S-1-5-32-544:(OI)(CI)F" /T /C /Q /L',
+            r'attrib -R -S -H "$p\*" /S /D; cmd /c "rmdir /s /q ""\\?\$p"""',
+        ]
+    for trace in reg_traces:
+        cmds.append(f'reg delete "{trace.path}" /f')
+    return cmds
+
+
+def render_remaining(report: Report) -> str:
+    """Format remaining file/folder & registry paths so users can select and copy them."""
+    lines: list[str] = []
+    if report.remaining_traces:
+        by_year: dict[int, list[RemainingTrace]] = {}
+        for trace in report.remaining_traces:
+            by_year.setdefault(trace.year, []).append(trace)
+        for year in sorted(by_year):
+            header = f"SOLIDWORKS {year}" if year else "SOLIDWORKS"
+            lines.append(f"[{header}]")
+            items = by_year[year]
+            reg_items = [item for item in items if item.kind in ("product", "registry")]
+            dir_items = [item for item in items if item.kind == "folder"]
+            if reg_items:
+                lines.append("Registry paths (paste into Registry Editor address bar):")
+                for item in reg_items:
+                    if item.detail:
+                        lines.append(f"  # {item.detail}")
+                    lines.append(f"  {item.path}")
+            if dir_items:
+                lines.append("File / Folder paths (paste into File Explorer address bar):")
+                for item in dir_items:
+                    if item.detail:
+                        lines.append(f"  # {item.detail}")
+                    lines.append(f"  {item.path}")
+            lines.append("")
+    elif report.remaining:
+        lines.append("Remaining traces:")
+        for trace_text in report.remaining:
+            lines.append(f"  {trace_text}")
+        lines.append("")
+
+    if report.failures:
+        lines.append("Failure details:")
+        for failure in report.failures:
+            lines.append(f"  {failure}")
+        lines.append("")
+
+    cmds = _manual_commands(report)
+    if cmds:
+        lines.append("Manual cleanup commands (run in Administrator PowerShell):")
+        for cmd in cmds:
+            lines.append(f"  {cmd}")
+        if any(t.kind == "product" for t in report.remaining_traces):
+            lines.append("")
+            lines.append(
+                "Tip: For broken MSI uninstall entries, Microsoft's "
+                "'Program Install and Uninstall Troubleshooter' can also clean them safely."
+            )
+
+    return "\n".join(lines).strip()
+
+
 def render_plan(plan: RemovalPlan, limit: int = 80) -> str:
     """Human readable summary of a removal plan."""
     if plan.empty:

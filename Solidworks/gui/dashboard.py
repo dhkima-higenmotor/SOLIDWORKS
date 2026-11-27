@@ -11,6 +11,7 @@ from Solidworks import backup as backup_module
 from Solidworks import datafolder, organize
 from Solidworks.gui import navigation, theme
 from Solidworks.gui.about import create_about_view
+from Solidworks.gui.cleanup_dialog import show_remaining_traces
 
 KEEP_ON = "☑"
 KEEP_OFF = "☐"
@@ -321,7 +322,11 @@ class DashboardPage:
             self.write_log(f"removed: {item}", "info")
         for failure in report.failures:
             self.write_log(failure, "error")
-        if report.remaining:
+        if report.remaining_traces:
+            for trace in report.remaining_traces:
+                suffix = f" ({trace.detail})" if trace.detail else ""
+                self.write_log(f"still present [{trace.kind}]: {trace.path}{suffix}", "warning")
+        elif report.remaining:
             for trace in report.remaining:
                 self.write_log(f"still present: {trace}", "warning")
         self.write_log(report.summary(), "success" if report.ok else "error")
@@ -333,6 +338,8 @@ class DashboardPage:
                 "Organize SOLIDWORKS",
                 f"{report.summary()}.\n\nSee the System Log for details.",
             )
+        elif report.remaining_traces or report.remaining:
+            show_remaining_traces(self, "Organize SOLIDWORKS — Remaining Traces", report)
         else:
             messagebox.showwarning(
                 "Organize SOLIDWORKS",

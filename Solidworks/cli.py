@@ -597,10 +597,11 @@ def _cmd_organize(layout: RepoLayout, args: argparse.Namespace) -> int:
         print(f"Settings saved before organize: {saved}")
     report = organize.execute(plan, on_log=lambda line: print(f"  {line}"))
     print(report.summary())
-    for failure in report.failures:
-        print(f"  failed: {failure}", file=sys.stderr)
-    for trace in report.remaining:
-        print(f"  still present: {trace}")
+    if report.remaining_traces or report.remaining or report.failures:
+        details = organize.render_remaining(report)
+        if details:
+            print()
+            print(details)
     return 0 if report.ok else 1
 
 

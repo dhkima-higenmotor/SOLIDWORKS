@@ -8,7 +8,7 @@ from tkinter import messagebox, ttk
 from Solidworks import backup as backup_module
 from Solidworks import organize, restore, solidworks, suggest
 from Solidworks.gui import navigation, theme
-from Solidworks.gui.cleanup_dialog import ask_multiversion_cleanup
+from Solidworks.gui.cleanup_dialog import ask_multiversion_cleanup, show_remaining_traces
 from Solidworks.gui.edit_path_dialog import ask_target_path
 from Solidworks.gui.suggest_dialog import ask_suggestions
 from Solidworks.remap import PathRule, build_rules
@@ -663,16 +663,36 @@ class RestorePage:
             if report is not None:
                 for failure in report.failures:
                     self.write_log(failure, "error")
-                for trace in report.remaining:
-                    self.write_log(f"still present: {trace}", "warning")
+                if report.remaining_traces:
+                    for trace in report.remaining_traces:
+                        suffix = f" ({trace.detail})" if trace.detail else ""
+                        self.write_log(
+                            f"still present [{trace.kind}]: {trace.path}{suffix}", "warning"
+                        )
+                else:
+                    for trace in report.remaining:
+                        self.write_log(f"still present: {trace}", "warning")
             self.write_log("Older version cleanup did not complete; restore cancelled.", "error")
-            messagebox.showwarning(
-                "Cleanup incomplete",
-                "Older SOLIDWORKS version cleanup did not complete.\n"
-                "Restore was stopped to avoid applying settings to a half-cleaned system.\n\n"
-                "See the System Log for details.",
-            )
             self.refresh_all()
+            if report is not None and (report.remaining_traces or report.remaining):
+                show_remaining_traces(
+                    self,
+                    "Cleanup incomplete — Remaining Traces",
+                    report,
+                    subtitle=(
+                        "Older SOLIDWORKS version cleanup did not complete.\n"
+                        "Restore was stopped to avoid applying settings to a half-cleaned system.\n"
+                        "Drag with the mouse to select and copy any remaining path below (Ctrl+C), "
+                        "or click 'Copy all'."
+                    ),
+                )
+            else:
+                messagebox.showwarning(
+                    "Cleanup incomplete",
+                    "Older SOLIDWORKS version cleanup did not complete.\n"
+                    "Restore was stopped to avoid applying settings to a half-cleaned system.\n\n"
+                    "See the System Log for details.",
+                )
             return False
 
         self.write_log(f"Older versions removed: {report.summary()}", "success")
