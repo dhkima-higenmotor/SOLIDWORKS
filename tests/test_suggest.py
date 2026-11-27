@@ -163,3 +163,23 @@ def test_path_fixer_still_matches_same_version_or_distinct_repo_folder(tmp_path:
 
     found_lib, _reason2 = fixer.find(r"Z:\old\HIGEN\LIB")
     assert found_lib == expected_lib
+
+
+def test_path_fixer_resolves_cam_setup_sheet_under_programdata(tmp_path: Path) -> None:
+    env = make_env(tmp_path)
+    cam_images = env.programdata / "SOLIDWORKS CAM 2026" / "Lang" / "Korean" / "Setup_Sheet_Images"
+    cam_templates = (
+        env.programdata / "SOLIDWORKS CAM 2026" / "Lang" / "Korean" / "setup_sheet_templates"
+    )
+    cam_images.mkdir(parents=True)
+    cam_templates.mkdir(parents=True)
+
+    fixer = suggest.PathFixer(env)
+    found_img, _ = fixer.find(
+        r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS CAM\lang\Korean\Setup_Sheet_Images\\"
+    )
+    found_tpl, _ = fixer.find(
+        r"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS CAM\lang\Korean\Setup_Sheet_Templates\\"
+    )
+    assert found_img == cam_images
+    assert found_tpl == cam_templates

@@ -93,6 +93,18 @@ _FALLBACK_UI_FONT = "Noto Sans KR"
 _STALE_FILE_SUFFIXES = frozenset({".tmp", ".bak"})
 #: Windows LCID for language adaptation when target only has ENG language pack.
 _LANG_IDS = {"KOR": 1042, "ENG": 1033}
+#: Subfolders inside SmartCAD's ProgramData folder that confirm first-run initialization.
+_PROGRAMDATA_MARKERS = ("Print Styles", "Printers")
+#: Empty runtime subfolders created on demand by SmartCAD (safe to ensure after first-run).
+_RUNTIME_PROGRAMDATA_SUBDIRS = ("AutoSaveDrawing", "PDFImportImagePath")
+#: Registry path values under Profiles\<profile>\Config -> expected subfolder name(s).
+_SUBFOLDER_CONFIG_VALUES: dict[str, tuple[str, ...]] = {
+    "PRINTSTYLEPATH": ("Print Styles",),
+    "PRINTERCONFIGDIR": ("Printers",),
+    "TEXLIBPATH": ("Textures",),
+    "SAVEFILEPATH": ("AutoSaveDrawing",),
+    "PDFIMAGEPATH_SL": ("PDFImportImagePath",),
+}
 FONTS_DIR = "Fonts_TrueType"
 
 EXE_NAME = "SmartCAD.exe"
@@ -352,15 +364,82 @@ def _read_install_registry(key_path: str, hive) -> tuple[dict[str, str], str]:
     return values, install
 
 
+def _has_programdata_markers(folder: Path | None) -> bool:
+    """True when ``folder`` contains SmartCAD first-run ProgramData markers."""
+    if folder is None:
+        return False
+    for marker in _PROGRAMDATA_MARKERS:
+        try:
+            if (folder / marker).is_dir():
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _read_existing_config_paths(registry_key: str) -> dict[str, Path]:
+    """Read existing on-disk path settings from HKCU ``<registry_key>\\Profiles\\*\\Config``."""
+    if not registry_key:
+        return {}
+    profiles_key = registry.join_path(registry_key, "Profiles")
+    try:
+        profile_subkeys = registry.read_subkeys(profiles_key)
+    except (registry.RegistryUnavailableError, OSError):
+        return {}
+    if not profile_subkeys:
+        return {}
+
+    ordered: list[str] = []
+    by_folded = {name.casefold(): name for name in profile_subkeys}
+    try:
+        prof_values = registry.read_values(profiles_key)
+    except (registry.RegistryUnavailableError, OSError):
+        prof_values = {}
+    for value_name in ("", *(k for k in prof_values if k != "")):
+        raw = str(prof_values.get(value_name) or "").strip()
+        matched = by_folded.get(raw.casefold())
+        if matched and matched not in ordered:
+            ordered.append(matched)
+    if "default" in by_folded and by_folded["default"] not in ordered:
+        ordered.append(by_folded["default"])
+    for name in profile_subkeys:
+        if name not in ordered:
+            ordered.append(name)
+
+    wanted = {*(k.casefold() for k in _SUBFOLDER_CONFIG_VALUES), "logfilepath"}
+    found: dict[str, Path] = {}
+    for profile in ordered:
+        config_key = registry.join_path(registry.join_path(profiles_key, profile), "Config")
+        try:
+            values = registry.read_values(config_key)
+        except (registry.RegistryUnavailableError, OSError):
+            continue
+        for name, raw in values.items():
+            folded = name.casefold()
+            if folded not in wanted or folded in found:
+                continue
+            text = str(raw or "").strip()
+            if not text or not _DRIVE_PATH_RE.match(text):
+                continue
+            candidate = Path(text.rstrip("\\/"))
+            try:
+                if candidate.is_dir():
+                    found[folded] = candidate
+            except OSError:
+                continue
+        if len(found) == len(wanted):
+            break
+    return found
+
+
 def needs_first_run(product: Product) -> bool:
     """True when SmartCAD is installed but has not initialized this user's data yet."""
     if not product.installed:
         return False
     if not product.data_exists:
         return True
-    if (
-        product.programdata_dir is not None
-        and not (product.programdata_dir / "Print Styles").is_dir()
+    if product.programdata_dir is not None and not _has_programdata_markers(
+        product.programdata_dir
     ):
         return True
     try:
@@ -413,8 +492,88 @@ def _local_product_dir(version: int | None, edition: str) -> Path:
     return candidate
 
 
-def _programdata_product_dir(version: int | None, edition: str) -> Path:
-    return _programdata_product_root() / compact_product_name(version, edition)
+def _matches_product_folder(folder_name: str, compact: str, version: int | None, name: str) -> bool:
+    folded = folder_name.casefold()
+    if folded == compact.casefold():
+        return True
+    if name and folded == name.casefold():
+        return True
+    return bool(version is not None and folded.startswith("smartcad") and str(version) in folded)
+
+
+def _programdata_product_dir(
+    version: int | None,
+    edition: str,
+    *,
+    name: str = "",
+    data_dir: Path | None = None,
+    local_dir: Path | None = None,
+    install_dir: Path | None = None,
+    registry_key: str = "",
+) -> Path:
+    user_root = _programdata_product_root()
+    compact = compact_product_name(version, edition)
+    default = user_root / compact
+    if _has_programdata_markers(default):
+        return default
+
+    # 1. Inspect the target PC's existing HKCU config paths (handles version layout differences).
+    if registry_key:
+        existing = _read_existing_config_paths(registry_key)
+        for cfg_name, expected_names in _SUBFOLDER_CONFIG_VALUES.items():
+            cfg_path = existing.get(cfg_name.casefold())
+            if cfg_path is None:
+                continue
+            if any(
+                cfg_path.name.casefold() == exp.casefold() for exp in expected_names
+            ) and _has_programdata_markers(cfg_path.parent):
+                return cfg_path.parent
+        log_path = existing.get("logfilepath")
+        if log_path is not None and _has_programdata_markers(log_path):
+            return log_path
+
+    # 2. Scan plausible on-disk SmartCAD ProgramData / Roaming / Local / Install locations.
+    candidates: list[Path] = []
+    seen: set[str] = set()
+
+    def add_candidate(path: Path | None) -> None:
+        if path is None:
+            return
+        norm = _normalise_path(path)
+        if norm not in seen:
+            seen.add(norm)
+            candidates.append(path)
+
+    if name:
+        add_candidate(user_root / name)
+    if user_root.is_dir():
+        try:
+            for entry in sorted(user_root.iterdir(), key=lambda item: item.name.casefold()):
+                if entry.is_dir() and _matches_product_folder(entry.name, compact, version, name):
+                    add_candidate(entry)
+        except OSError:
+            pass
+
+    softloid_root = user_root.parent
+    if softloid_root.name.casefold() == "softloid" and softloid_root.is_dir():
+        add_candidate(softloid_root / compact)
+        if name:
+            add_candidate(softloid_root / name)
+        try:
+            for entry in sorted(softloid_root.iterdir(), key=lambda item: item.name.casefold()):
+                if entry.is_dir() and _matches_product_folder(entry.name, compact, version, name):
+                    add_candidate(entry)
+        except OSError:
+            pass
+
+    add_candidate(data_dir)
+    add_candidate(local_dir)
+    add_candidate(install_dir)
+
+    for candidate in candidates:
+        if _has_programdata_markers(candidate):
+            return candidate
+    return default
 
 
 def _find_install_folder(name: str) -> Path | None:
@@ -451,15 +610,25 @@ def detect_products() -> list[Product]:
         install_dir = (
             installation.folder if installation is not None else _find_install_folder(name)
         )
+        registry_key = registry.join_path(REGISTRY_ROOT, name)
+        local_dir = _local_product_dir(version, edition)
         products.append(
             Product(
                 name=name,
                 version=version,
                 edition=edition,
                 data_dir=data_dir,
-                registry_key=registry.join_path(REGISTRY_ROOT, name),
-                local_dir=_local_product_dir(version, edition),
-                programdata_dir=_programdata_product_dir(version, edition),
+                registry_key=registry_key,
+                local_dir=local_dir,
+                programdata_dir=_programdata_product_dir(
+                    version,
+                    edition,
+                    name=name,
+                    data_dir=data_dir,
+                    local_dir=local_dir,
+                    install_dir=install_dir,
+                    registry_key=registry_key,
+                ),
                 install_dir=install_dir,
             )
         )
@@ -680,9 +849,15 @@ def build_remap_rules(
     source_user = source.get("user")
     target_user = target.get("user")
     if source_programdata and target_programdata and source_user and target_user:
+        target_pd_user = Path(str(target_programdata)) / "SOFTLOID" / str(target_user)
+        if target_product.programdata_dir is not None and _normalise_path(
+            target_product.programdata_dir.parent
+        ) == _normalise_path(Path(str(target_programdata)) / "SOFTLOID"):
+            # Target SmartCAD uses ProgramData\SOFTLOID\<product> without a per-user folder.
+            target_pd_user = target_product.programdata_dir
         add(
             Path(str(source_programdata)) / "SOFTLOID" / str(source_user),
-            Path(str(target_programdata)) / "SOFTLOID" / str(target_user),
+            target_pd_user,
         )
 
     source_home = source.get("user_home")
@@ -1538,7 +1713,19 @@ def plan_cleanup(
     if target_product.local_dir is not None:
         scan_container(target_product.local_dir.parent, match_compact=True)
     if target_product.programdata_dir is not None:
-        scan_container(target_product.programdata_dir.parent, match_compact=True)
+        pd_parent = target_product.programdata_dir.parent
+        pd_in_softloid = (
+            pd_parent.name.casefold() == "softloid"
+            or pd_parent.parent.name.casefold() == "softloid"
+        )
+        same_as_known = _normalise_path(pd_parent) == _normalise_path(
+            target_product.data_dir.parent
+        ) or (
+            target_product.local_dir is not None
+            and _normalise_path(pd_parent) == _normalise_path(target_product.local_dir.parent)
+        )
+        if pd_in_softloid and not same_as_known:
+            scan_container(pd_parent, match_compact=True)
 
     # 2. Stale profile files (old source_profile .CUI/.xml) and .tmp/.bak inside target data_dir.
     keep_files = planned_targets or set()
@@ -1682,6 +1869,78 @@ def _collect_plan_warnings(
     return warnings
 
 
+def _subfolder_remap_rules(
+    source_env: dict,
+    source_products: list[dict],
+    target_product: Product,
+    *,
+    scan_registry: bool = True,
+) -> list[PathRule]:
+    """Map ProgramData subfolders to real target locations when layouts differ across versions."""
+    source_pd_dirs: list[Path] = []
+    seen_src: set[str] = set()
+    for raw in [
+        source_env.get("programdata_dir"),
+        *(item.get("programdata_dir") for item in source_products),
+    ]:
+        if not raw:
+            continue
+        candidate = Path(str(raw))
+        if not candidate.is_absolute():
+            continue
+        norm = _normalise_path(candidate)
+        if norm not in seen_src:
+            seen_src.add(norm)
+            source_pd_dirs.append(candidate)
+    if not source_pd_dirs:
+        return []
+
+    existing_cfg = _read_existing_config_paths(target_product.registry_key) if scan_registry else {}
+    fallback_roots = [
+        folder
+        for folder in (
+            target_product.programdata_dir,
+            target_product.data_dir,
+            target_product.local_dir,
+            target_product.install_dir,
+        )
+        if folder is not None
+    ]
+
+    rules: list[PathRule] = []
+    for cfg_name, subfolder_names in _SUBFOLDER_CONFIG_VALUES.items():
+        primary_sub = subfolder_names[0]
+        # If target_product.programdata_dir already contains this subfolder, the main rule suffices.
+        if target_product.programdata_dir is not None:
+            try:
+                if (target_product.programdata_dir / primary_sub).is_dir():
+                    continue
+            except OSError:
+                pass
+
+        resolved: Path | None = existing_cfg.get(cfg_name.casefold())
+        if resolved is None:
+            for root in fallback_roots:
+                for sub_name in subfolder_names:
+                    probe = root / sub_name
+                    try:
+                        if probe.is_dir():
+                            resolved = probe
+                            break
+                    except OSError:
+                        continue
+                if resolved is not None:
+                    break
+        if resolved is None:
+            continue
+
+        for src_pd in source_pd_dirs:
+            src_sub = src_pd / primary_sub
+            if _normalise_path(src_sub) != _normalise_path(resolved):
+                rules.append(PathRule(src_sub, resolved))
+    return rules
+
+
 def plan_restore(
     backup: Backup,
     product: Product | None = None,
@@ -1720,6 +1979,17 @@ def plan_restore(
     source_env = _source_paths(backup.manifest)
     source_products = _source_products(backup.manifest)
     rules = build_remap_rules(source_env, target_env, source_products, target_product)
+    subfolder_rules = _subfolder_remap_rules(
+        source_env,
+        source_products,
+        target_product,
+        scan_registry=require_installed,
+    )
+    if subfolder_rules:
+        merged_sub: dict[str, PathRule] = {}
+        for rule in (*subfolder_rules, *rules):
+            merged_sub.setdefault(_normalise_path(rule.source), rule)
+        rules = sorted(merged_sub.values(), key=lambda item: len(str(item.source)), reverse=True)
 
     raw_tree = _read_registry_tree(backup.path) or {
         "path": str(backup.manifest.get("registry_key") or target_product.registry_key),
@@ -1930,6 +2200,10 @@ def execute(
             directory.mkdir(parents=True, exist_ok=True)
         except OSError as exc:
             report.failures.append(f"{directory}: {exc}")
+    if plan.product.programdata_dir is not None and _has_programdata_markers(
+        plan.product.programdata_dir
+    ):
+        _ensure_runtime_programdata_subdirs(plan, remapper, report)
     try:
         plan.data_dir.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
@@ -1989,6 +2263,36 @@ def execute(
                     report.remapped_values += 1
         log(f"wrote {report.values:,} registry value(s)")
     return report
+
+
+def _ensure_runtime_programdata_subdirs(
+    plan: RestorePlan, remapper: Remapper, report: RestoreReport
+) -> None:
+    """Create empty on-demand runtime folders (e.g. AutoSaveDrawing) referenced by the plan."""
+    pd_dir = plan.product.programdata_dir
+    if pd_dir is None:
+        return
+    targets = {_normalise_path(pd_dir / sub): pd_dir / sub for sub in _RUNTIME_PROGRAMDATA_SUBDIRS}
+    needed: set[str] = set()
+    for _path, entries in registry.iter_tree(plan.registry_tree):
+        for name, entry in entries.items():
+            kind = str(entry.get("type") or "REG_SZ").upper()
+            if kind not in registry.TEXT_TYPES:
+                continue
+            remapped = str(remap_registry_data(entry, remapper, value_name=name) or "")
+            for raw_part in remapped.split(";"):
+                candidate = raw_part.strip()
+                if not candidate or not _DRIVE_PATH_RE.match(candidate):
+                    continue
+                norm = _normalise_path(candidate)
+                if norm in targets:
+                    needed.add(norm)
+    for norm in sorted(needed):
+        folder = targets[norm]
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            report.failures.append(f"{folder}: {exc}")
 
 
 def verify_paths(plan: RestorePlan) -> list[PathIssue]:

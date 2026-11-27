@@ -689,3 +689,99 @@ def test_collect_advisories_detects_language_dummy_and_onedrive(tmp_path: Path) 
     assert "korean" in rendered
     assert r"c:\import.xls" in rendered
     assert str(onedrive_docs) in rendered
+
+
+def test_verify_paths_and_plan_missing_filter_benign_solidworks_defaults(tmp_path: Path) -> None:
+    pd_2026 = tmp_path / "ProgramData" / "SolidWorks" / "SOLIDWORKS 2026"
+    pd_2026.mkdir(parents=True)
+    missing_real = tmp_path / "actually_missing_templates"
+
+    cam_img = (
+        "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS CAM\\lang\\Korean\\Setup_Sheet_Images\\"
+    )
+    cam_tpl = (
+        "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS CAM\\lang\\Korean\\Setup_Sheet_Templates\\"
+    )
+
+    plan = restore.Plan(
+        ops=[
+            # Lazy-created user dictionary whose parent exists -> benign
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS 2026\Spelling Settings",
+                "User Dictionary1",
+                "REG_SZ",
+                str(pd_2026 / "swdictionary.dic"),
+                None,
+                "create",
+            ),
+            # User dictionary whose parent does NOT exist -> still reported
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS 2026\Spelling Settings",
+                "User Dictionary1",
+                "REG_SZ",
+                str(tmp_path / "nonexistent_parent" / "swdictionary.dic"),
+                None,
+                "create",
+            ),
+            # SOLIDWORKS CAM default Program Files Setup Sheet paths -> benign
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS CAM\2026",
+                "SSImgPath",
+                "REG_SZ",
+                cam_img,
+                None,
+                "create",
+            ),
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS CAM\2026",
+                "SSTemplatePath",
+                "REG_SZ",
+                cam_tpl,
+                None,
+                "create",
+            ),
+            # Built-in dummy Excel path -> benign in verify_paths
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS 2026\Routing",
+                "Import Electrical Excel names",
+                "REG_SZ",
+                r"c:\import.xls",
+                None,
+                "create",
+            ),
+            # Genuine missing folder -> must still be reported
+            restore.Op(
+                r"Software\SolidWorks\SOLIDWORKS 2026\ExtReferences",
+                "Document Template Folders",
+                "REG_SZ",
+                str(missing_real),
+                None,
+                "create",
+            ),
+        ]
+    )
+
+    issues = restore.verify_paths(plan)
+    assert [(item.name, item.path) for item in issues] == [
+        ("User Dictionary1", str(tmp_path / "nonexistent_parent" / "swdictionary.dic")),
+        ("Document Template Folders", str(missing_real)),
+    ]
+
+    # plan_restore also suppresses benign CAM Setup Sheet paths from plan.missing
+    backup = make_backup(tmp_path, year=2026)
+    backup.tree["keys"]["SOLIDWORKS CAM"] = {
+        "path": r"Software\SolidWorks\SOLIDWORKS CAM",
+        "values": {},
+        "keys": {
+            "2026": {
+                "path": r"Software\SolidWorks\SOLIDWORKS CAM\2026",
+                "values": {
+                    "SSImgPath": {"type": "REG_SZ", "data": cam_img},
+                    "SSTemplatePath": {"type": "REG_SZ", "data": cam_tpl},
+                },
+                "keys": {},
+            }
+        },
+    }
+    restored_plan = restore.plan_restore(backup, make_env(year=2026))
+    assert not any(item.name in ("SSImgPath", "SSTemplatePath") for item in restored_plan.missing)

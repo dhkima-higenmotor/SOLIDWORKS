@@ -40,6 +40,48 @@ SCOPE_OPTIONS = "options"
 MAX_VERSION_GAP = 1
 #: Known SOLIDWORKS factory default dummy file paths that do not exist on disk
 _DUMMY_PATHS = frozenset({r"c:\import.xls"})
+#: Known SOLIDWORKS CAM factory-default Setup Sheet paths under Program Files that do not exist
+_BENIGN_CAM_SETUP_SHEET_VALUES = frozenset({"ssimgpath", "sstemplatepath"})
+_BENIGN_CAM_SETUP_SHEET_RE = re.compile(
+    r"solidworks\s+cam[\\/]lang[\\/][^\\/]+[\\/]setup_sheet_(?:images|templates)[\\/]*$",
+    re.IGNORECASE,
+)
+
+
+def _is_benign_missing_path(key: str, name: str, path: str) -> bool:
+    """True for known SOLIDWORKS default/lazy-created paths that are harmless when absent.
+
+    Covers:
+    * Built-in dummy paths (e.g. ``c:\\import.xls``).
+    * Optional spell-check user dictionary (``swdictionary.dic``) whose parent folder exists.
+    * SOLIDWORKS CAM default ``Setup_Sheet_Images`` / ``Setup_Sheet_Templates`` paths under
+      ``Program Files\\...\\SOLIDWORKS CAM\\lang\\<lang>\\`` (absent even on fresh installs).
+    """
+    stripped = path.strip()
+    if not stripped:
+        return False
+    norm = os.path.normcase(stripped)
+    if norm in _DUMMY_PATHS:
+        return True
+
+    key_lower = key.casefold()
+    name_lower = name.casefold()
+    tail = Path(stripped.rstrip("\\/")).name.casefold()
+
+    if tail == "swdictionary.dic" and (
+        name_lower.startswith("user dictionary") or key_lower.endswith(r"\spelling settings")
+    ):
+        try:
+            if Path(stripped).parent.is_dir():
+                return True
+        except OSError:
+            pass
+
+    return bool(
+        name_lower in _BENIGN_CAM_SETUP_SHEET_VALUES
+        and "solidworks cam" in key_lower
+        and _BENIGN_CAM_SETUP_SHEET_RE.search(stripped)
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -627,7 +669,8 @@ def plan_restore(
                 for path in unresolved:
                     plan.unresolved.append(Unresolved(target_path, name, path))
                 for path in missing:
-                    plan.missing.append(Unresolved(target_path, name, path))
+                    if not _is_benign_missing_path(target_path, name, path):
+                        plan.missing.append(Unresolved(target_path, name, path))
             plan.ops.append(
                 Op(
                     key=target_path,
@@ -722,7 +765,9 @@ def verify_paths(plan: Plan, include_same: bool = False) -> list[PathIssue]:
                 candidate = part.strip()
                 if not candidate or not looks_absolute(candidate) or is_placeholder(candidate):
                     continue
-                if not exists(candidate):
+                if not exists(candidate) and not _is_benign_missing_path(
+                    op.key, op.name, candidate
+                ):
                     issues.append(PathIssue(op.key, op.name, candidate))
     return issues
 

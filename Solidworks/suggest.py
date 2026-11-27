@@ -96,6 +96,9 @@ def search_roots(target: Environment) -> list[Path]:
         Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")),
         Path(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)")),
     ]
+    if target.sw_version is not None:
+        candidates.insert(4, target.programdata / f"SOLIDWORKS {target.sw_version}")
+        candidates.insert(5, target.programdata / f"SOLIDWORKS CAM {target.sw_version}")
     if target.sw_data is not None:
         candidates.insert(0, target.sw_data)
     if target.sw_install is not None:

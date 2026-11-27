@@ -1386,3 +1386,213 @@ def test_cleanup_removes_stale_profile_language_values_and_rejects_reserved_name
     assert report.ok
     assert report.cleaned_values == 1
     assert deleted_values == [(profiles_key, "ENG")]
+
+
+def test_programdata_product_dir_autodetects_flat_roaming_and_registry_layouts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    softloid = tmp_path / "ProgramData" / "SOFTLOID"
+    user_root = softloid / "ugjea"
+    monkeypatch.setattr(smartcad, "_programdata_product_root", lambda: user_root)
+
+    # 1. Flat layout under ProgramData\SOFTLOID\SmartCAD2025x64 (no per-user folder)
+    flat_dir = softloid / "SmartCAD2025x64"
+    (flat_dir / "Print Styles").mkdir(parents=True)
+    detected = smartcad._programdata_product_dir(
+        2025, "Professional x64", name="SmartCAD 2025 Professional x64"
+    )
+    assert detected == flat_dir
+
+    # 2. Existing HKCU registry PRINTSTYLEPATH overrides disk scan when valid
+    custom_root = tmp_path / "CustomPD" / "SC25"
+    (custom_root / "Print Styles").mkdir(parents=True)
+    reg_key = r"Software\SOFTLOID\SmartCAD 2025 Professional x64"
+    monkeypatch.setattr(
+        registry,
+        "read_subkeys",
+        lambda path, hive=None: ["Default"] if path.endswith(r"\Profiles") else [],
+    )
+    monkeypatch.setattr(
+        registry,
+        "read_values",
+        lambda path, hive=None: (
+            {"PRINTSTYLEPATH": str(custom_root / "Print Styles") + "\\"}
+            if path.endswith(r"\Config")
+            else {"": "Default"}
+        ),
+    )
+    detected_reg = smartcad._programdata_product_dir(
+        2025,
+        "Professional x64",
+        name="SmartCAD 2025 Professional x64",
+        registry_key=reg_key,
+    )
+    assert detected_reg == custom_root
+
+    # 3. Roaming data_dir fallback when Print Styles lives inside %APPDATA%
+    roaming_dir = tmp_path / "Roaming" / "SOFTLOID" / "SmartCAD 2024 Professional x64"
+    (roaming_dir / "Print Styles").mkdir(parents=True)
+    detected_roaming = smartcad._programdata_product_dir(
+        2024,
+        "Professional x64",
+        name="SmartCAD 2024 Professional x64",
+        data_dir=roaming_dir,
+    )
+    assert detected_roaming == roaming_dir
+
+
+def test_plan_restore_remaps_subfolders_and_creates_runtime_subdirs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source_pd = r"C:\ProgramData\SOFTLOID\dhkima\SmartCAD2026x64"
+    source_product = make_product(tmp_path, "SmartCAD 2026 Professional x64")
+    source_product = smartcad.Product(
+        name=source_product.name,
+        version=source_product.version,
+        edition=source_product.edition,
+        data_dir=source_product.data_dir,
+        registry_key=source_product.registry_key,
+        programdata_dir=Path(source_pd),
+        install_dir=Path(r"C:\Program Files\SOFTLOID\SmartCAD 2026 Professional x64"),
+    )
+    tree = {
+        "path": source_product.registry_key,
+        "values": {},
+        "keys": {
+            "Profiles": {
+                "path": source_product.registry_key + r"\Profiles",
+                "values": {"": {"type": "REG_SZ", "data": "Default"}},
+                "keys": {
+                    "Default": {
+                        "path": source_product.registry_key + r"\Profiles\Default",
+                        "values": {},
+                        "keys": {
+                            "Config": {
+                                "path": source_product.registry_key + r"\Profiles\Default\Config",
+                                "values": {
+                                    "PRINTSTYLEPATH": {
+                                        "type": "REG_SZ",
+                                        "data": source_pd + "\\Print Styles\\",
+                                    },
+                                    "PRINTERCONFIGDIR": {
+                                        "type": "REG_SZ",
+                                        "data": source_pd + "\\Printers\\",
+                                    },
+                                    "TEXLIBPATH": {
+                                        "type": "REG_SZ",
+                                        "data": source_pd + "\\Textures\\",
+                                    },
+                                    "SAVEFILEPATH": {
+                                        "type": "REG_SZ",
+                                        "data": source_pd + "\\AutoSaveDrawing\\",
+                                    },
+                                    "PDFIMAGEPATH_SL": {
+                                        "type": "REG_SZ",
+                                        "data": source_pd + "\\PDFImportImagePath\\",
+                                    },
+                                    "DRAWINGPATH": {
+                                        "type": "REG_SZ",
+                                        "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\",
+                                    },
+                                    "SRCHPATH": {
+                                        "type": "REG_SZ",
+                                        "data": ";".join(
+                                            [
+                                                source_pd + "\\Print Styles\\",
+                                                source_pd + "\\Printers\\",
+                                                source_pd + "\\Textures\\",
+                                                source_pd + "\\AutoSaveDrawing\\",
+                                                source_pd + "\\PDFImportImagePath\\",
+                                            ]
+                                        ),
+                                    },
+                                },
+                                "keys": {},
+                            }
+                        },
+                    }
+                },
+            }
+        },
+    }
+    monkeypatch.setattr(
+        smartcad,
+        "system_environment",
+        lambda repo_root=None: smartcad.Environment(
+            hostname="SRC",
+            user="dhkima",
+            user_home=Path(r"C:\Users\dhkima"),
+            appdata=Path(r"C:\Users\dhkima\AppData\Roaming"),
+            localappdata=Path(r"C:\Users\dhkima\AppData\Local"),
+            programdata=Path(r"C:\ProgramData"),
+            repo_root=tmp_path,
+        ),
+    )
+    created = smartcad.create(
+        tmp_path / "SmartCAD" / "backups",
+        product=source_product,
+        registry_tree=tree,
+        repo_root=tmp_path,
+    )
+
+    # Target PC: SmartCAD 2025 with flat ProgramData\SOFTLOID\SmartCAD2025x64 (no <user>)
+    # and Textures living inside install_dir\Textures.
+    target_pd_root = tmp_path / "TargetProgramData"
+    target_pd = target_pd_root / "SOFTLOID" / "SmartCAD2025x64"
+    (target_pd / "Print Styles").mkdir(parents=True)
+    (target_pd / "Printers").mkdir(parents=True)
+    target_install = tmp_path / "Install2025"
+    (target_install / "Textures").mkdir(parents=True)
+    (target_install / "SmartCAD.exe").write_bytes(b"")
+    target_roaming = tmp_path / "Users" / "ugjea" / "AppData" / "Roaming" / "SOFTLOID"
+    target_data = target_roaming / "SmartCAD 2025 Professional x64"
+    target_data.mkdir(parents=True)
+
+    target_product = smartcad.Product(
+        name="SmartCAD 2025 Professional x64",
+        version=2025,
+        edition="Professional x64",
+        data_dir=target_data,
+        registry_key=r"Software\SOFTLOID\SmartCAD 2025 Professional x64",
+        local_dir=tmp_path
+        / "Users"
+        / "ugjea"
+        / "AppData"
+        / "Local"
+        / "SOFTLOID"
+        / "SmartCAD2025x64",
+        programdata_dir=target_pd,
+        install_dir=target_install,
+    )
+    monkeypatch.setattr(
+        smartcad,
+        "system_environment",
+        lambda repo_root=None: smartcad.Environment(
+            hostname="DST",
+            user="ugjea",
+            user_home=tmp_path / "Users" / "ugjea",
+            appdata=tmp_path / "Users" / "ugjea" / "AppData" / "Roaming",
+            localappdata=tmp_path / "Users" / "ugjea" / "AppData" / "Local",
+            programdata=target_pd_root,
+            repo_root=tmp_path,
+        ),
+    )
+
+    plan = smartcad.plan_restore(
+        created, target_product, repo_root=tmp_path, require_installed=False, install_fonts=False
+    )
+    remapper = smartcad.Remapper(plan.rules)
+    assert remapper.remap(source_pd + "\\Textures\\") == str(target_install / "Textures") + "\\"
+    assert remapper.remap("C:\\ProgramData\\SOFTLOID\\dhkima\\") == str(target_pd) + "\\"
+
+    report = smartcad.execute(
+        plan,
+        registry_enabled=False,
+        check_running=False,
+        require_installed=False,
+        install_fonts=False,
+    )
+    assert report.ok
+    assert (target_pd / "AutoSaveDrawing").is_dir()
+    assert (target_pd / "PDFImportImagePath").is_dir()
+    assert smartcad.verify_paths(plan) == []
