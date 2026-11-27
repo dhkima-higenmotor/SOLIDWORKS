@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -138,27 +139,15 @@ def test_team_standard_missing_returns_none(tmp_path: Path) -> None:
     assert backup.team_standard(tmp_path) is None
 
 
-def test_promote_standard_copies_and_replaces(tmp_path: Path) -> None:
-    root = tmp_path / "backups"
-    first = backup.create(root, make_env(tmp_path), label="first")
-    promoted = backup.promote_standard(first, tmp_path)
-    assert promoted.path.name == backup.STANDARD_DIR
-    assert promoted.label == "first"
-    assert promoted.value_count == first.value_count
-
-    second = backup.create(root, make_env(tmp_path), label="second")
-    backup.promote_standard(second, tmp_path)
-    assert backup.team_standard(tmp_path).label == "second"
-
-
 def test_list_backups_puts_team_standard_first(tmp_path: Path) -> None:
     root = tmp_path / "backups"
     first = backup.create(root, make_env(tmp_path), label="first")
     second = backup.create(root, make_env(tmp_path), label="second")
-    backup.promote_standard(first, tmp_path)
+    shutil.copytree(first.path, root / backup.STANDARD_DIR)
 
     listed = backup.list_backups(root)
     assert backup.is_team_standard(listed[0])
+    assert backup.team_standard(tmp_path).label == "first"
     others = {item.path.name for item in listed if not backup.is_team_standard(item)}
     assert others == {first.path.name, second.path.name}
 
@@ -166,10 +155,12 @@ def test_list_backups_puts_team_standard_first(tmp_path: Path) -> None:
 def test_delete_refuses_team_standard(tmp_path: Path) -> None:
     root = tmp_path / "backups"
     created = backup.create(root, make_env(tmp_path))
-    promoted = backup.promote_standard(created, tmp_path)
+    shutil.copytree(created.path, root / backup.STANDARD_DIR)
+    standard = backup.team_standard(tmp_path)
+    assert standard is not None
     with pytest.raises(backup.BackupError):
-        backup.delete(promoted)
-    assert promoted.path.exists()
+        backup.delete(standard)
+    assert standard.path.exists()
 
 
 def test_created_backups_never_use_the_standard_name(tmp_path: Path) -> None:

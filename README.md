@@ -29,7 +29,7 @@
 | 목적 | 방법 |
 | --- | --- |
 | 표준 환경 통일 | 팀 표준 백업(레지스트리 설정 전체)을 복원 — 옵션·파일 위치·툴바·템플릿이 한 번에 적용됩니다 |
-| 새 PC 셋업 | 저장소 클론 → `swconfig.bat` → `Restore` → `Add Fonts` (3장) |
+| 새 PC 셋업 | 저장소 클론 → `swconfig.bat` → **Quick Setup** 클릭 한 번으로 일괄 적용 (3장) |
 | 설정 버전 관리 | 모든 설정을 JSON 으로 백업해 git 으로 이력 관리, 필요하면 즉시 되돌림 |
 | 자산 공유 | 템플릿·폰트·설계 라이브러리·재질·로고를 저장소에서 직접 사용 |
 
@@ -67,16 +67,18 @@
 > SOLIDWORKS 를 새로 설치한 PC 를 팀 표준에 맞추는 순서입니다.
 > 대부분 관리자 권한이 필요 없고, SOLIDWORKS 설치·제거 작업만 UAC 를 요구합니다.
 
-**전체 흐름** — 클론 → `swconfig.bat` → Dashboard 확인 → (되돌림용 백업) → **Restore 팀 표준** → **Add Fonts** → (SmartCAD 복원) → 확인
+**전체 흐름 (권장 — 원클릭)** — 클론 → `swconfig.bat` → **⚡ Quick Setup** 화면 이동 → **Run Quick Setup** → 우측 결과 요약 확인
+
+> 개별 단계로 나눠 진행하거나 경로를 수동으로 확인·수정하려면 아래 [3.5](#35-설치-상태-확인--dashboard) ~ [3.9](#39-smartcad-설정) 절차를 따릅니다.
 
 ### 3.1 준비
 
 | 항목 | 확인 |
 | --- | --- |
 | Windows | 10 / 11 (64-bit) |
-| SOLIDWORKS | 설치 완료 (설정 트리가 만들어진 상태) |
-| SmartCAD | 사용하는 경우 설치 완료 — 없으면 SmartCAD 복원만 건너뜁니다 |
-| Git | 저장소 클론용 |
+| SOLIDWORKS | 설치 완료 (최초 실행 전이라도 Restore 시 자동 실행·종료로 초기화) |
+| SmartCAD | 사용하는 경우 설치 후 **최소 1회 실행·종료** 완료 — 없으면 SmartCAD 복원만 건너뜁니다 |
+| Git / Git LFS | 저장소 클론 및 `.dwg`/`.sld*` 등 LFS 파일 다운로드용 (`git lfs install`) |
 | uv | Python 3.12 환경 자동 준비 (없으면 `swconfig.bat` 가 설치 안내) |
 
 `swconfig.bat` 는 `.venv` 가 있으면 그것을 쓰고, 없으면 `uv` 로 실행합니다.
@@ -98,14 +100,31 @@ git clone https://github.com/mech-higenmotor/SOLIDWORKS.git
 
 첫 실행은 uv 가 가상환경을 준비하므로 조금 걸릴 수 있습니다.
 
-### 3.4 설치 상태 확인 — Dashboard
+### 3.4 원클릭 일괄 셋업 — Quick Setup (권장)
+
+좌측 사이드바 `About` 버튼 위의 **⚡ Quick Setup** 을 클릭해 화면을 연 뒤, 우측 상단의 **Run Quick Setup** 버튼을 누르면 중간 확인 팝업 없이 아래 4단계를 자동으로 일괄 수행합니다. (사이드바의 `Quick Setup` 버튼은 오동작을 막기 위해 화면 전환만 수행합니다.)
+
+![Quick Setup 화면](img/swconfig_quick_setup.png)
+
+| 순서 | 작업 | 기준·자동화 내용 |
+| --- | --- | --- |
+| 1 | **Backup** | 복원 시작 전 현재 PC 의 **SOLIDWORKS 및 SmartCAD 기존 설정을 자동 백업**(`Before Quick Setup`) |
+| 2 | **SOLIDWORKS** | `backups/standard` 팀 표준 복원 — 최초 미실행 자동 초기화, 경로 자동 재매핑·수정, 복원 후 경로 검증 |
+| 3 | **Add Fonts** | `Fonts_TrueType\` 의 모든 폰트를 현재 Windows 사용자 폰트 폴더에 복사·등록 (관리자 권한 불필요) |
+| 4 | **SmartCAD** | `SmartCAD/backups/standard` 팀 표준 복원 — 미설치 시 자동 건너뜀(`Skipped`), 구버전 잔재물 정리, 활성 프로파일을 현재 사용자 ID 로 치환, 복원 후 경로 검증 |
+
+- **실시간 진행 현황**: 우측 `Setup Progress` 카드의 진행률 바·단계별 배지(`Running` / `Done` / `Warning` / `Skipped` / `Failed`)와 하단 `Live Progress` 영역에서 진행 상황을 실시간으로 확인할 수 있습니다.
+- **완료 결과 요약**: 모든 단계가 끝나면 우측 하단이 `Result Summary` 로 전환되어 전체 결과, 사전 백업 경로, 단계별 적용 건수·경고/오류 및 다음 조치 사항을 한눈에 정리해 줍니다.
+- **단계 격리**: 실행 중인 앱(`SLDWORKS.exe` / `SmartCAD.exe`)이 있거나 한 단계가 실패해도 나머지 단계를 끝까지 수행하고 결과 요약에 조치 방법을 안내합니다. (다시 실행하려면 상단의 **Run Quick Setup** 버튼을 누르세요.)
+
+### 3.5 설치 상태 확인 — Dashboard
 
 ![SW Config 대시보드](img/swconfig_dashboard.png)
 
 - `SOLIDWORKS`, `Install path`, `ProgramData`, `User` 값을 확인합니다.
 - 값이 비어 있으면 SOLIDWORKS 설치 여부를 확인한 뒤 화면을 다시 엽니다.
 
-### 3.5 되돌림용 백업 (권장)
+### 3.6 되돌림용 백업 (권장)
 
 `Backup` → `Back up name` 에 이름(예: `initial setup`) 입력 → **Create backup now**.
 
@@ -113,19 +132,22 @@ git clone https://github.com/mech-higenmotor/SOLIDWORKS.git
 
 현재 PC 설정이 `backups\<시각>\` 에 저장됩니다. 복원이 잘못되어도 이 백업으로 되돌릴 수 있습니다.
 
-### 3.6 팀 표준 복원
+### 3.7 팀 표준 복원
 
-`Restore` → 목록 맨 위 **★ TEAM STANDARD** 선택 → **Load** → `Scope` 는 `All settings` → 경로 표 확인 → **Run restore**.
+`Restore` → 목록 맨 위 **★ TEAM STANDARD** 선택 → **Load** → `Scope`(`All settings`)와 `Target version`(`Auto`) 확인 → 경로 표 확인 → **Run restore**.
 
 ![복원 화면](img/swconfig_restore.png)
 
 - `Path Adjustment` 는 백업 PC 의 경로를 이 PC 경로로 바꾼 결과입니다. `Same` 이면 그대로, `Needs review`/`Missing target` 이면 조치가 필요합니다.
 - 경로가 맞지 않으면 행을 더블클릭해 직접 고치거나 **Find and Edit target path automatically** 로 이 PC 를 검색해 후보를 받습니다.
-- 복원 직전 현재 설정을 `Pre-restore backup` 으로 자동 백업하고, 복원 후 경로를 다시 검사해 결과를 `System Log` 에 남깁니다.
+- **메이저 버전 차이가 2버전 이상**(예: 2026 표준 → 2024 이하 PC)이면 호환성 문제를 막기 위해 최신 버전 설치를 권유하는 팝업을 띄우고 복원을 중단합니다.
+- **여러 버전이 누적·잔여 설치된 PC**에서는 최신 설치 버전만 남기고 과거 버전을 정리할지 묻는 3지 선택 팝업(`정리 후 복원` / `정리 없이 복원` / `취소`)이 표시됩니다. 정리를 선택하면 자동 백업·제거·환경 재탐지 후 복원을 이어서 진행합니다.
+- **설치 후 아직 한 번도 실행하지 않은 SOLIDWORKS**는 복원 직전 자동으로 실행해 초기 사용자 설정(`HKCU`)을 생성한 뒤 종료하고 복원을 진행합니다.
+- 복원 직전 현재 설정을 `Pre-restore backup` 으로 자동 백업하고, 복원 후 경로 검증(`Path check`)과 필요 시 권장 확인 사항 팝업(비경로 UI 언어, 기본 더미 경로 `c:\import.xls`, OneDrive `Documents` 안내)을 표시합니다.
 - SOLIDWORKS 가 실행 중이면 경고 후 계속 여부를 묻습니다. 종료하고 복원하는 것을 권장합니다(종료 시 설정이 덮어써질 수 있음).
 - 복원 후 SOLIDWORKS 를 다시 시작하면 옵션·파일 위치·툴바가 반영됩니다.
 
-### 3.7 폰트 설치
+### 3.8 폰트 설치
 
 `More` → `Add Fonts` → **Add fonts**.
 
@@ -134,23 +156,29 @@ git clone https://github.com/mech-higenmotor/SOLIDWORKS.git
 - `Fonts_TrueType\` 의 폰트를 현재 Windows 사용자 폰트 폴더에 복사·등록합니다. 관리자 권한이 필요 없습니다.
 - SOLIDWORKS 가 이미 실행 중이었다면 재시작해야 폰트 목록에 반영됩니다.
 
-### 3.8 SmartCAD 설정
+### 3.9 SmartCAD 설정
 
 `More` → `SmartCAD` → 목록의 **★ TEAM STANDARD** 선택 → **Restore selected**.
 
 ![SmartCAD 화면](img/swconfig_smartcad.png)
 
 - SmartCAD 가 설치되어 있지 않으면 복원을 시작하지 않고 알림 후 중단합니다.
+- 새 PC 에서 SmartCAD 를 한 번도 실행하지 않은 경우, 먼저 1회 실행 후 종료하여 `ProgramData`(플롯 스타일·가상 프린터)가 생성된 상태에서 복원하는 것을 권장합니다.
 - SmartCAD 가 실행 중이면 파일 잠금 때문에 복원을 중단합니다. 종료 후 다시 실행하세요.
-- 복원 후 SmartCAD 를 다시 시작하면 프로파일·옵션·템플릿이 적용됩니다.
+- `Recent File List`, `Setup`, 대화상자 좌표(`Settings\Dialogs`), 프린터 드라이버 바이너리(`PrinterSettings*`), `CuiBackup`, `_LASTUSEDPATH`, 루트 `installed` 등 PC 종속 항목은 복원 시 자동으로 제외됩니다.
+- 활성 프로파일 이름(예: `dhkma`)과 해당 `.CUI`/`.xml`·`CUIPATH`·레지스트리 `Profiles\<프로파일>` 키는 **복원 대상 PC 의 Windows 사용자 ID** 로 자동 치환됩니다.
+- 복원 시 **과거 미설치 버전의 잔재물**(Roaming/Local/ProgramData 의 삭제된 구버전 폴더, `HKCU\Software\SOFTLOID\SmartCAD*` 잔여 키)과 이전 프로파일 잔여 파일·키(`.CUI`/`.xml`/`.tmp`/`.bak`)를 자동으로 청소합니다. (현재 실제로 설치된 다른 버전은 삭제하지 않습니다.)
+- 복원 시 `Fonts_TrueType\` 의 TrueType 폰트를 **자동으로 설치(`Add Fonts`)** 하며, 영문 Windows 등 `'맑은 고딕'`이 없는 환경에서는 UI/플롯 스탬프 글꼴을 설치된 `'Noto Sans KR'`로 자동 대체하고, 영문판 SmartCAD(`Lang\ENG`만 존재)에서는 `UILANG`/`Profiles\ENG`/`HELPPREFIX` 를 자동 조정합니다.
+- 복원 후 경로 존재 여부를 자동 점검해 누락된 경로가 있으면 `System Log` 에 경고합니다.
+- 복원 후 SmartCAD 를 다시 시작하면 프로파일·옵션·템플릿·폰트가 적용됩니다.
 
-### 3.9 결과 확인
+### 3.10 결과 확인
 
 1. `Check Options` → **Verify against backup** 으로 섹션별 차이를 확인합니다.
 2. SOLIDWORKS 를 실행해 `도구 > 옵션`, 파일 위치, 기본 템플릿, 툴바, 설계 라이브러리를 확인합니다.
 3. 자동 복원으로 채워지지 않은 항목이 있으면 [6장](#6-solidworks-수동-설정)을 참고해 점검합니다.
 
-### 3.10 (선택) 버전·데이터 정리
+### 3.11 (선택) 버전·데이터 정리
 
 - 이전 SOLIDWORKS 버전이 쌓여 있으면 Dashboard → **Organize SOLIDWORKS**.
 - `C:\SOLIDWORKS Data (1)`, `(2)` … 중복 폴더가 있으면 **Organize SOLIDWORKS Data path**.
@@ -176,11 +204,12 @@ tkinter/ttk 기반 GUI 이며, `GIT4SW` 프로젝트와 같은 스타일(clam �
 | 화면 | 하는 일 |
 | --- | --- |
 | 📊 Dashboard | 설치된 SOLIDWORKS 버전·경로·저장소·최근 백업 요약, 버전 정리(Organize) |
-| 💾 Backup | 현재 설정 전체를 `backups\<시각>\` 에 저장, 팀 표준 지정 |
+| 💾 Backup | 현재 설정 전체를 `backups\<시각>\` 에 저장 |
 | ♻️ Restore | 백업 선택 → 경로 자동 조정 확인 → 미리보기 → 실행 |
 | ⚙️ Check Options | **읽기 전용** 점검: 옵션 섹션 커버리지, 버전별 현황, 백업 대비 섹션 비교 |
 | 🔤 More → Add Fonts | `Fonts_TrueType\` 폰트를 사용자 폰트로 설치 |
 | 📐 More → SmartCAD | SmartCAD 프로필·레지스트리 백업/복원, 팀 표준 |
+| ⚡ Quick Setup | 기존 설정 자동 백업 후 SOLIDWORKS·SmartCAD 팀 표준 복원 + Add Fonts 를 프롬프트 없이 일괄 수행·결과 요약 |
 | ℹ️ About | 기능 요약과 버전 |
 
 `Check Options` 는 읽기 전용입니다. 실제 백업·복원은 `Backup` / `Restore` 화면에서 수행합니다.
@@ -197,7 +226,7 @@ tkinter/ttk 기반 GUI 이며, `GIT4SW` 프로젝트와 같은 스타일(clam �
 
 ```
 backups/20261126-161026/
-    manifest.json    만든 시각, 이름, 원본 PC 환경(설치 경로/ProgramData/사용자/버전), 통계
+    manifest.json    만든 시각, 이름, 원본 PC 환경(설치 경로/SOLIDWORKS Data/ProgramData/사용자/버전), 통계
     registry.json    HKCU\Software\SolidWorks 전체 (타입 보존)
 ```
 
@@ -205,7 +234,7 @@ backups/20261126-161026/
   `REG_SZ`/`REG_EXPAND_SZ`/`REG_DWORD`/`REG_QWORD`/`REG_MULTI_SZ`/`REG_BINARY` 를 그대로 보존합니다.
 - 기본적으로 **PC 종속 항목은 제외**합니다: 최근 파일·폴더 목록, 라이선스, 보안, 진단, 시작 프로그램,
   창 배치(`MainFrm`), 도킹 레이아웃. 필요하면 백업 화면의 체크박스(`Exclude PC-specific entries`)를 해제합니다.
-- `manifest.json` 의 `options` 에 시스템 옵션 커버리지(섹션 수/값 수)가 기록됩니다.
+- `manifest.json` 의 `stats` 에 전체 키·값 수가, `options`(및 `options.by_version`)에 버전별 시스템 옵션 커버리지(섹션 수/값 수)가 기록됩니다.
 - `backups/` 는 git 에서 제외되고 **`backups/standard/` 만 포함**됩니다.
   다른 PC 로 옮길 때는 폴더째 압축해 복사해도 됩니다.
 
@@ -217,24 +246,37 @@ backups/20261126-161026/
 | --- | --- |
 | 저장소 | `D:\github\SOLIDWORKS` → `C:\work\SOLIDWORKS` |
 | SOLIDWORKS 설치 | `C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS` → 이 PC 의 설치 폴더 |
+| SOLIDWORKS 설치 루트 | `C:\Program Files\SOLIDWORKS Corp` → 이 PC 의 상위 폴더 (`SOLIDWORKS CAM` 등 형제 제품 경로 포함) |
 | ProgramData | `C:\ProgramData\SolidWorks` → 이 PC 의 ProgramData |
+| SOLIDWORKS Data | `C:\SOLIDWORKS Data\` → 이 PC 의 `Toolbox Data Location` (`sw_data` 없는 구버전 백업에서도 자동 추론, 후행 `\` 보존) |
 | 사용자 폴더 | `C:\Users\dhkima` → `C:\Users\<새 사용자>` |
-| 버전 차이 | `...\SOLIDWORKS 2026\...` → `...\SOLIDWORKS 2025\...` (레지스트리 키/경로 모두) |
+| 버전 차이 | `SOLIDWORKS 2026`, `SOLIDWORKS CAM 2026`, `SOLIDWORKS Inspection 2026`, `swxauto2026`, `MenuVersion` 등 (레지스트리 키·애드인 키·경로 모두) |
+| UI 언어 폴더 | `...\lang\korean\...` → 대상 PC 에 `korean` 이 없으면 설치된 `english`(또는 단일 언어 폴더)로 자동 폴백 |
 
-- 경로 목록(`;` 구분)은 구성 요소별로 변환합니다.
+- `;` 및 `*` 구분 경로 목록(`PreviousSelectedSWSTDList` 등)은 구성 요소별로 변환합니다.
+- `CURRENT_USER`·`%ProgramData%`·`$(...)` 같은 플레이스홀더는 실존 여부 경고(`Needs review` / `Path check`)에서 제외합니다.
 - 풀리지 않은 경로는 **Needs review**, 변환했지만 이 PC 에 없는 경로는 **Missing target** 으로 표시합니다.
 - 복원 실행 전 현재 설정을 자동 백업하고, 실행 후 적용된 값을 다시 검사해 남은 누락 경로를 경고합니다.
 
 **경로 자동 검사·수정 (기본 동작)**
 
-복원 계획을 만들 때 값 안의 경로를 검사하고, 이 PC 에 없는 폴더는 같은 이름의 폴더를 검색해 자동으로 고칩니다.
+복원 계획을 만들 때 값 안의 경로를 검사하고, 이 PC 에 없는 폴더는 `SOLIDWORKS Data (n)` 또는 같은 이름의 폴더를 검색해 자동으로 고칩니다.
 `Load` 만 누르면 되고, 수정 내역은 `Auto-fixed N` 과 미리보기 `[Auto-fixed]` 에 남습니다.
-파일 경로(`*.prtdot`, `*.txt` 등)와 `%ProgramData%` 같은 플레이스홀더는 추측하지 않습니다.
+파일 경로(`*.prtdot`, `*.txt` 등)와 플레이스홀더는 추측하지 않으며, 다른 SOLIDWORKS 연도 폴더나 `templates`·`Toolbox\lang\korean` 등 일반·무관한 하위 폴더로의 오치환도 차단합니다.
 끄려면 GUI 의 `Auto-fix missing paths` 를 해제하거나 CLI 에 `--no-fix-paths` 를 줍니다.
+
+**복원 시 자동화 및 안전장치**
+
+| 조건 | 동작 |
+| --- | --- |
+| 메이저 버전 차이 2버전 이상 | 최신 SOLIDWORKS 설치를 권유하는 팝업(CLI 는 오류)을 띄우고 복원 중단 |
+| 여러 버전·잔여 버전 감지 | 최신 **실제 설치** 버전만 남기고 과거 버전 삭제를 제안하는 3지 선택 팝업(`정리 후 복원` / `정리 없이 복원` / `취소`). 정리 실패·UAC 취소 시 복원 중단, 성공 시 환경 재탐지 후 복원 재계산 |
+| 최초 설치 후 1회 미실행 | `SLDWORKS.exe` 를 자동 실행해 `HKCU` 초기 키 생성을 확인한 뒤 정상 종료하고 복원 진행 |
+| 복원 후 권장 확인 사항 | 비경로 UI 언어(`CurrentLanguage`), 기본 더미 경로(`c:\import.xls`), OneDrive 리디렉션 시 빈 로컬 `Documents` 가 감지되면 권장 조치 팝업 표시 |
 
 **경로 자동 탐색 (`Find and Edit target path automatically`)**
 
-고정 규칙 4개(저장소/설치/ProgramData/사용자 폴더)로 해결되지 않을 때 이 PC 를 검색해 후보를 제안합니다.
+기본 경로 규칙(저장소/설치/설치 루트/ProgramData/SOLIDWORKS Data/사용자 폴더)으로 해결되지 않을 때 이 PC 를 검색해 후보를 제안합니다.
 
 | 단계 | 내용 |
 | --- | --- |
@@ -255,17 +297,16 @@ backups/20261126-161026/
 | `manifest.json` | 원본 PC·SOLIDWORKS 버전·값 개수 |
 | `registry.json` | 설정 값 전체(타입 보존) |
 
-**적용** — 새 PC 는 [3.6](#36-팀-표준-복원) 순서대로 `Load` → `Run restore` 하면 됩니다.
+**적용** — 새 PC 는 [3.4 Quick Setup](#34-원클릭-일괄-셋업--quick-setup-권장) 또는 [3.7](#37-팀-표준-복원) 순서대로 `Load` → `Run restore` 하면 됩니다.
 
-**갱신**
+**갱신 (프로젝트 관리자 수동 관리)**
+
+팀 표준(`backups/standard/`)은 프로젝트 관리자가 수동으로 관리합니다. 기준 PC 에서 백업을 생성한 뒤 해당 백업 폴더(`manifest.json`, `registry.json`)를 `backups/standard/` 로 복사하고 git 에 커밋합니다.
 
 ```powershell
-uv run swconfig promote-standard                    # 가장 최근 백업을 팀 표준으로 승격
-uv run swconfig promote-standard backups\20261126-170316
+# 예: 기준 백업 내용을 backups/standard 로 수동 복사 후 커밋
 git add backups/standard && git commit -m "Update team standard"
 ```
-
-GUI 에서는 `Backup` 화면 → 기준 백업 선택 → **Set as team standard**.
 
 ### 5.4 시스템 옵션
 
@@ -310,8 +351,10 @@ SOLIDWORKS 는 버전마다 설정 트리를 따로 만듭니다(`HKCU\...\SOLID
 
 | 동작 | 내용 |
 | --- | --- |
+| 버전 탐지 | `HKCU` + `HKLM` 을 함께 조회하고 실제 `SLDWORKS.exe` 가 존재하는 설치 버전(`active_versions`)을 우선 선택(잔여 키 오인 및 미실행 신규 설치 누락 방지) |
 | 백업 | `Software\SolidWorks` 전체를 덤프하므로 모든 버전 트리가 한 번에 저장됨 |
-| 복원 | 최신 버전 → 이 PC 의 최신 버전, 나머지는 **같은 버전이 설치되어 있을 때만** 적용. 미설치 버전은 `Skipped …` 로 표시하고 건너뜀 |
+| 복원 | 최신 버전 → 이 PC 의 최신 활성 버전(또는 `Target version` / `--target-version` 지정 버전), 나머지는 **같은 버전이 설치되어 있을 때만** 적용. 미설치 버전은 `Skipped …` 로 표시하고 건너뜀. 애드인 버전 키(`SOLIDWORKS CAM\2026` 등)와 서브트리별 연도 치환도 함께 처리 |
+| 과거 버전 정리 연동 | 복원 실행 시 여러 버전·잔여물이 감지되면 최신 설치 버전만 남기고 과거 버전을 정리할지 묻는 3지 선택 팝업(CLI `--clean-old-versions` 또는 대화형 프롬프트) 제공 |
 | 옵션 범위 복원 | `--scope options` 가 설치된 모든 버전 트리를 포함 |
 | 점검 | `Check Options` 의 `Version:` 콤보로 버전별 현황 확인, `swconfig options --all` 로 요약 |
 
@@ -324,7 +367,7 @@ Skipped 1 version(s)  |  SOLIDWORKS 2025: not installed on this PC
 
 - 대상 PC 에 최신 버전 트리 하나만 있으면 **최신 버전 설정이 우선**합니다(같은 트리에 두 버전을 합치지 않음).
 - 값 안의 `...\SOLIDWORKS 2025\...` 같은 경로는 그 버전이 유지될 때 그대로 둡니다.
-- 애드인(CAM/Visualize 등)의 버전별 데이터는 각 제품 저장소에 있으므로 대상이 아닙니다.
+- 메이저 버전 차이가 2버전 이상이면 호환성 보호를 위해 복원을 중단하고 최신 버전 설치를 권유합니다.
 
 ### 5.6 설치 버전·데이터 폴더 정리
 
@@ -425,33 +468,37 @@ SmartCAD/backups/20261126-231500/
 | 저장된 경로 | 복원 시 적용되는 경로 |
 | --- | --- |
 | 사용자 폴더 `C:\Users\<old user>` | 현재 사용자 폴더 |
+| 문서 폴더 `C:\Users\<old user>\Documents` | 현재 사용자의 실제 `문서` 폴더 (OneDrive 리디렉션 포함) |
 | `AppData\Roaming`, `AppData\Local` | 현재 사용자 폴더 기준 |
 | `C:\ProgramData\SOFTLOID\<old user>` | `C:\ProgramData\SOFTLOID\<current user>` |
-| 설치 폴더 `...\SOFTLOID\SmartCAD <old version> <edition>` | 이 PC 의 설치 폴더 (`HKLM\...\InstallDir` 또는 Program Files 검색) |
+| 설치 폴더 `...\SOFTLOID\SmartCAD <old version> <edition>` | 이 PC 의 설치 폴더 (`HKLM\...\InstallDir` 또는 Program Files 검색, `CurVer` 우선) |
 | 저장소 `D:\github\SOLIDWORKS` | 이 저장소의 현재 위치 |
 | `<user>\github\SOLIDWORKS` (예전 클론) | 이 저장소의 현재 위치 |
 | `...\SOFTLOID\SmartCAD <old version> <edition>` | 현재 제품의 Roaming/Local/ProgramData 폴더 |
 | 레지스트리 키 `HKCU\Software\SOFTLOID\SmartCAD <old version>` | 현재 제품의 레지스트리 키 |
 
-- 문자열 레지스트리 값과 XML/CUI/ATC/PGP 같은 텍스트 설정 파일 안의 경로도 같은 규칙으로 바꿉니다.
-  바이너리 템플릿·색상 파일은 건드리지 않습니다.
-- 백업이 다른 버전·에디션이면 현재 제품의 경로와 레지스트리 키로 이름을 바꿔 적용합니다.
+- 문자열 레지스트리 값과 XML/CUI/ATC/PGP 같은 텍스트 설정 파일(UTF-8/UTF-16/CP949) 안의 경로도 같은 규칙으로 바꿉니다.
+  바이너리 템플릿·색상 파일은 건드리지 않으며, `SRCHPATH`/`SRCHPATHEXT` 에 대상 PC 에 없는 드라이브 루트(예: `D:\`)가 남아 있으면 자동으로 정리합니다.
+- PC 종속 레지스트리 항목(`Recent File List`, `Setup`, `Settings\Dialogs`, `CuiBackup`, `PrinterSettingsPublic`/`PrinterSettingsPrivate`, `_LASTUSEDPATH`, 루트 `installed`)은 기본으로 복원에서 제외합니다. (CLI `--include-volatile` 로 포함 가능)
+- 활성 커스텀 프로파일(예: `dhkma`)은 복원 대상 PC 의 Windows 사용자 ID 로 자동 치환됩니다 (`Profiles\<user>`, `<user>.CUI`, `<user>.xml`, `CUIPATH`).
+- 복원 시 **과거 미설치 SmartCAD 버전의 잔여 디렉터리·레지스트리 키**와 이전 프로파일 파일·키·`.tmp`/`.bak` 파일을 자동 청소합니다(CLI `--no-clean` 으로 생략 가능; 현재 설치된 다른 버전과 `XCrashReport` 등은 보호).
+- 복원 시 `Fonts_TrueType\` 를 **자동으로 사용자 폰트로 등록(`Add Fonts`)** 하며(CLI `--no-fonts` 로 생략 가능), `'맑은 고딕'`이 없는 영문 OS 에서는 `CMDBARFONT`/`PlotStampFontName` 을 `'Noto Sans KR'`로, `Lang\ENG` 만 있는 영문판 SmartCAD 에서는 `UILANG`/`Profiles\ENG`/`HELPPREFIX` 를 자동 조정합니다.
+- Git LFS 가 내려받지 못한 포인터 파일(`.dwg` 등)이 감지되면 경고하고 복사를 건너뛰어 기존 템플릿 손상을 막습니다.
+- 최초 실행 미완료, 버전·에디션·언어팩(`UILANG`) 불일치가 감지되면 복원 전에 경고를 표시하고, 복원 완료 후 경로 실존 여부(`verify_paths`)를 검증합니다.
 - 복원 전에 현재 설정을 `Before restore` 라벨로 자동 백업하고, SmartCAD 가 실행 중이면 중단합니다.
 
-**SmartCAD 팀 표준** — `SmartCAD/backups/standard/` 는 목록 맨 위에 `★ TEAM STANDARD` 로 고정됩니다.
+**SmartCAD 팀 표준** — `SmartCAD/backups/standard/` 는 목록 맨 위에 `★ TEAM STANDARD` 로 고정되며, 프로젝트 관리자가 수동으로 관리합니다.
 
-1. 기준 백업을 선택
-2. **Set as team standard** → `SmartCAD\backups\standard` 로 복사
-3. `git add SmartCAD/backups/standard && git commit`
+1. 기준 PC 에서 백업을 생성한 뒤 해당 백업 폴더 내용을 `SmartCAD/backups/standard/` 로 수동 복사
+2. `git add SmartCAD/backups/standard && git commit`
 
-팀 표준은 삭제할 수 없고 **교체만** 가능하며, 새 PC 는 `Restore selected` 로 적용합니다.
+팀 표준은 GUI 에서 삭제할 수 없으며, 새 PC 는 `Quick Setup` 또는 `Restore selected` 로 적용합니다.
 
 ```powershell
 uv run swconfig smartcad list                       # 현재 설정 + 백업 목록
 uv run swconfig smartcad backup --label "initial setup"
 uv run swconfig smartcad restore standard --dry-run
 uv run swconfig smartcad restore standard --yes
-uv run swconfig smartcad promote-standard           # 가장 최근 백업을 팀 표준으로
 ```
 
 ### 5.9 모듈 구조
@@ -459,25 +506,28 @@ uv run swconfig smartcad promote-standard           # 가장 최근 백업을 �
 | 경로 | 역할 |
 | --- | --- |
 | `Solidworks/paths.py` | 저장소 루트 탐색, 자산 경로 |
-| `Solidworks/environment.py` | 이 PC 환경 스냅샷(경로 재매핑 기준) |
+| `Solidworks/solidworks.py` | SOLIDWORKS 설치·활성 버전 탐지, 실행 상태 확인, 최초 1회 자동 초기화 |
+| `Solidworks/environment.py` | 이 PC 환경 스냅샷(`sw_install`·`sw_data` 포함, 경로 재매핑 기준) |
 | `Solidworks/registry.py` | 레지스트리 읽기/쓰기, 타입 보존 덤프 |
 | `Solidworks/options.py` | 시스템 옵션 섹션 카탈로그·커버리지·섹션별 비교 |
 | `Solidworks/backup.py` | 백업 생성/목록/삭제, PC 종속 키 제외 |
-| `Solidworks/remap.py` | 경로 재매핑 규칙과 문자열 재작성 |
-| `Solidworks/suggest.py` | 누락/미해결 경로를 이 PC 에서 검색해 대체 후보 제안·자동 수정 |
-| `Solidworks/restore.py` | 복원 계획(plan) 생성/실행 (`scope` = all/options, `fix_paths`) |
-| `Solidworks/organize.py` | 설치된 버전 정리, SOLIDWORKS Data 경로 통합 |
+| `Solidworks/remap.py` | 경로·연도·UI 언어 폴더 재매핑 규칙과 문자열 재작성 |
+| `Solidworks/suggest.py` | 누락/미해결 경로를 이 PC 에서 검색해 대체 후보 제안·안전한 자동 수정 |
+| `Solidworks/restore.py` | 복원 계획(plan) 생성/실행 (`scope`, `target_version`, 버전 격차 검사, 권장 안내) |
+| `Solidworks/organize.py` | 설치된 버전 정리, 최신 버전 유지 계획(`plan_keep_latest`) |
+| `Solidworks/datafolder.py` | `C:\SOLIDWORKS Data` 경로 통합 및 `(1)`~`(9)` 정션 관리 |
 | `Solidworks/fonts.py` | 폰트 스캔·이름 파싱, 사용자 폰트 폴더 복사·등록 |
 | `Solidworks/smartcad.py` | SmartCAD 프로필·레지스트리 백업/복원, 설치 감지·경로 조정 |
+| `Solidworks/quick_setup.py` | 사전 백업·SOLIDWORKS·Add Fonts·SmartCAD 무인 일괄 셋업 오케스트레이션 및 결과 요약 |
 | `Solidworks/doctor.py` | 설치·레지스트리 점검(읽기 전용) |
 | `Solidworks/cli.py` | `swconfig` 명령줄 |
-| `Solidworks/gui/` | tkinter GUI (`theme`, `app`, `dashboard`, `backup_page`, `restore_page`, `options_page`, `fonts_page`, `smartcad_page`, `about` …) |
+| `Solidworks/gui/` | tkinter GUI (`theme`, `app`, `dashboard`, `backup_page`, `restore_page`, `cleanup_dialog`, `options_page`, `fonts_page`, `smartcad_page`, `quick_setup_page`, `about` …) |
 
 ---
 
 ## 6. SOLIDWORKS 수동 설정
 
-> 아래 항목은 팀 표준 백업이 대부분 담고 있으므로 새 PC 에서는 [3.6](#36-팀-표준-복원) 복원으로 끝나는 경우가 많습니다.
+> 아래 항목은 팀 표준 백업이 대부분 담고 있으므로 새 PC 에서는 [3.4 Quick Setup](#34-원클릭-일괄-셋업--quick-setup-권장) 또는 [3.7](#37-팀-표준-복원) 복원으로 끝나는 경우가 많습니다.
 > 자동 복원이 어려운 환경이거나 값을 직접 확인할 때 참고하세요.
 
 ### 6.1 시스템 옵션
@@ -551,9 +601,10 @@ SmartCAD 는 AutoCAD 계열 설정 체계를 쓰므로, 아래 항목을 팀 표
 
 ### 7.1 팀 표준으로 적용
 
-1. `swconfig.bat` 실행 → `More` → `SmartCAD`
-2. 목록에서 **★ TEAM STANDARD** 선택 → **Restore selected**
-3. SmartCAD 재시작 → 옵션·템플릿·CUI 확인
+1. 새 PC 라면 SmartCAD 를 한 번 실행했다가 종료합니다 (`ProgramData` 기본 리소스 초기화).
+2. `swconfig.bat` 실행 → `More` → `SmartCAD`
+3. 목록에서 **★ TEAM STANDARD** 선택 → **Restore selected**
+4. SmartCAD 재시작 → 옵션·템플릿·CUI 확인
 
 SmartCAD 가 설치되어 있지 않거나 실행 중이면 복원이 중단됩니다. ([5.8](#58-smartcad-설정-백업복원))
 
@@ -652,8 +703,9 @@ uv run swconfig backup --all                     # PC 종속 항목까지 포함
 uv run swconfig restore standard --dry-run       # 팀 표준 복원 계획만 확인
 uv run swconfig restore standard --yes           # 팀 표준 적용 (경로 자동 검사·수정)
 uv run swconfig restore standard --scope options --yes        # 옵션만 복원
+uv run swconfig restore standard --target-version 2025 --dry-run  # 특정 버전 대상 복원 확인
+uv run swconfig restore standard --clean-old-versions --yes   # 과거 버전 정리 후 팀 표준 적용
 uv run swconfig restore standard --no-fix-paths --dry-run     # 자동 수정 없이 확인
-uv run swconfig promote-standard                 # 최근 백업을 팀 표준으로 승격
 
 uv run swconfig organize --keep 2026 --dry-run   # 설치된 버전 정리 계획
 uv run swconfig organize --keep 2026 --yes       # 실제 정리 (관리자 권한)
@@ -667,7 +719,8 @@ uv run swconfig smartcad list                    # SmartCAD 설정 + 백업 목�
 uv run swconfig smartcad backup --label "initial setup"
 uv run swconfig smartcad restore standard --dry-run
 uv run swconfig smartcad restore standard --yes
-uv run swconfig smartcad promote-standard        # 최근 백업을 팀 표준으로
+
+uv run swconfig quick-setup                      # 기존 설정 백업 + SOLIDWORKS/Add Fonts/SmartCAD 팀 표준 무인 일괄 적용
 ```
 
 `--dry-run` 없이 실행하는 파괴적 작업은 확인 프롬프트를 띄웁니다. 자동화할 때만 `--yes` 를 사용하세요.
@@ -691,10 +744,12 @@ uv run ruff format --check .
 | --- | --- |
 | `swconfig.bat` 가 "Python runtime not found" | uv 또는 `.venv` 가 없음 → uv 설치 후 다시 실행 (`uv sync`) |
 | 복원 경로가 `Needs review` / `Missing target` | 행 더블클릭으로 직접 수정, 또는 `Find and Edit target path automatically` |
+| 메이저 버전 차이로 복원이 중단됨 | 백업과 대상 PC 의 버전 차이가 2버전 이상 → 팀 표준과 같거나 최신 SOLIDWORKS 설치 후 재시도 |
+| 복원 후 `Recommended follow-up checks` 팝업 | 비경로 언어(`CurrentLanguage`), 기본 더미 경로(`c:\import.xls`), OneDrive `Documents` 안내 — 팝업의 권장 조치 참고 |
 | 복원 후 옵션이 일부 다름 | SOLIDWORKS 가 실행 중 값을 덮어쓸 수 있음 → 종료 후 복원, `Verify against backup` 로 재확인 |
 | SmartCAD 복원이 시작되지 않음 | SmartCAD 미설치 또는 실행 중 → 설치/종료 후 재시도 |
 | SOLIDWORKS 에 폰트가 안 보임 | SOLIDWORKS 재시작 (Windows 폰트 캐시는 즉시 갱신됨) |
-| 팀 표준이 목록에 없음 | `backups/standard/` 가 비었거나 git 에서 빠짐 → `promote-standard` 로 생성 후 커밋 |
+| 팀 표준이 목록에 없음 | `backups/standard/` 가 비었거나 git 에서 빠짐 → 프로젝트 관리자가 기준 백업을 `backups/standard/` 에 수동 배치 후 커밋 |
 | 여러 버전 중 하나만 남기고 싶음 | Dashboard → `Organize SOLIDWORKS` ([5.6](#56-설치-버전데이터-폴더-정리)) |
 | `C:\SOLIDWORKS Data (n)` 가 계속 늘어남 | `Organize SOLIDWORKS Data path` 로 하나로 통합 ([5.6](#56-설치-버전데이터-폴더-정리)) |
 | 설정을 잘못 바꿈 | `Backup` 화면에서 `Pre-restore backup`/`Before organize` 백업을 선택해 복원 |

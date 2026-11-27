@@ -113,11 +113,6 @@ class BackupPage:
             command=lambda: self.switch_view(navigation.VIEW_RESTORE),
         ).pack(side="left", padx=(8, 0))
         ttk.Button(
-            list_buttons,
-            text="Set as team standard",
-            command=self.on_promote_standard,
-        ).pack(side="left", padx=(8, 0))
-        ttk.Button(
             list_buttons, text="Delete", style="Danger.TButton", command=self.on_delete_backup
         ).pack(side="right")
         return view
@@ -204,8 +199,8 @@ class BackupPage:
         if backup_module.is_team_standard(selected):
             messagebox.showwarning(
                 "Team standard",
-                "The team standard (backups\\standard) cannot be deleted.\n"
-                "Replace it with another backup instead.",
+                "The team standard (backups\\standard) is managed by the project administrator "
+                "and cannot be deleted here.",
             )
             return
         if not messagebox.askyesno("Delete backup", f"Delete this backup?\n\n{selected.path}"):
@@ -217,38 +212,3 @@ class BackupPage:
             return
         self.write_log(f"Backup deleted: {selected.path}", "warning")
         self.refresh_backup_list()
-
-    def on_promote_standard(self) -> None:
-        """Copy the selected backup into ``backups/standard`` (team standard)."""
-        selected = self._selected_backup()
-        if selected is None:
-            messagebox.showinfo("Select a backup", "Select the backup to promote first.")
-            return
-        if backup_module.is_team_standard(selected):
-            messagebox.showinfo("Team standard", "This backup is already the team standard.")
-            return
-        if not messagebox.askyesno(
-            "Set as team standard",
-            f"Copy this backup to backups\\standard?\n\n{selected.path}\n\n"
-            "That folder is tracked by git, so commit it afterwards to share the "
-            "standard with the team.\n\nContinue?",
-        ):
-            return
-        try:
-            promoted = self.perform(
-                "Setting team standard",
-                lambda: backup_module.promote_standard(selected, self.layout.root),
-            )
-        except Exception as exc:  # noqa: BLE001 - shown to the user
-            self.write_log(f"Set as team standard failed: {exc}", "error")
-            messagebox.showerror("Failed", str(exc))
-            return
-        self.write_log(
-            f"Team standard updated from {selected.path.name} -> {promoted.path}", "success"
-        )
-        self.refresh_backup_list()
-        messagebox.showinfo(
-            "Team standard updated",
-            f"backups\\standard now contains {promoted.value_count:,} values.\n\n"
-            "Commit backups/standard/ to share it with the team.",
-        )

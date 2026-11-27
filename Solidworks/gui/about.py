@@ -17,6 +17,11 @@ WRAP_LENGTH = 620
 
 FEATURES: tuple[tuple[str, str], ...] = (
     (
+        "Quick Setup",
+        "Back up existing SOLIDWORKS and SmartCAD settings first, then apply both team "
+        "standards and install repository fonts automatically with live progress and a summary.",
+    ),
+    (
         "Backup",
         "Store this PC's SOLIDWORKS user settings under backups\\ in the repository.",
     ),

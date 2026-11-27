@@ -9,9 +9,9 @@ The same features as the GUI, scriptable::
     swconfig options    system-option sections and their coverage
     swconfig backup     back up the current settings
     swconfig restore    restore a backup (--dry-run to only show the plan)
-    swconfig promote-standard   make a backup the team standard
     swconfig fonts      install the repository fonts for this user
     swconfig smartcad   back up / restore the SmartCAD settings
+    swconfig quick-setup   restore SOLIDWORKS + SmartCAD standards and install fonts
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from Solidworks import (
     fonts,
     options,
     organize,
+    quick_setup,
     restore,
     smartcad,
     solidworks,
@@ -133,19 +134,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="number of plan lines to print (default 40)",
     )
 
-    p_promote = sub.add_parser(
-        "promote-standard",
-        help="copy a backup to backups/standard (the team standard tracked by git)",
-    )
-    p_promote.add_argument(
-        "backup",
-        type=Path,
-        nargs="?",
-        default=None,
-        metavar="BACKUP_DIR",
-        help="backup folder (default: newest non-standard backup)",
-    )
-
     p_organize = sub.add_parser(
         "organize",
         help="remove SOLIDWORKS versions that are not kept (programs, registry, data)",
@@ -204,17 +192,27 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_sc_restore.add_argument("--dry-run", action="store_true", help="only show the plan")
     p_sc_restore.add_argument("--yes", action="store_true", help="apply without asking")
-    p_sc_promote = smartcad_sub.add_parser(
-        "promote-standard",
-        help="copy a backup to SmartCAD/backups/standard (the team standard)",
+    p_sc_restore.add_argument(
+        "--include-volatile",
+        action="store_true",
+        dest="include_volatile",
+        help="also restore PC-specific entries (recent files, dialogs, printer binaries)",
     )
-    p_sc_promote.add_argument(
-        "backup",
-        type=Path,
-        nargs="?",
-        default=None,
-        metavar="BACKUP",
-        help="backup folder (default: newest non-standard backup)",
+    p_sc_restore.add_argument(
+        "--no-fonts",
+        action="store_true",
+        dest="no_fonts",
+        help="do not automatically install repository TrueType fonts (Add Fonts)",
+    )
+    p_sc_restore.add_argument(
+        "--no-clean",
+        action="store_true",
+        dest="no_clean",
+        help="do not remove uninstalled older SmartCAD version leftovers or stale files",
+    )
+    sub.add_parser(
+        "quick-setup",
+        help="restore SOLIDWORKS & SmartCAD team standards and install fonts automatically",
     )
     return parser
 
@@ -242,8 +240,6 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_backup(layout, args)
     if args.command == "restore":
         return _cmd_restore(layout, args)
-    if args.command == "promote-standard":
-        return _cmd_promote_standard(layout, args)
     if args.command == "organize":
         return _cmd_organize(layout, args)
     if args.command == "organize-data":
@@ -252,6 +248,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_fonts(layout, args)
     if args.command == "smartcad":
         return _cmd_smartcad(layout, args)
+    if args.command == "quick-setup":
+        return _cmd_quick_setup(layout)
     return 0
 
 
@@ -548,41 +546,6 @@ def _cmd_restore(layout: RepoLayout, args: argparse.Namespace) -> int:
 
 
 # ----------------------------------------------------------------------
-# promote-standard
-# ----------------------------------------------------------------------
-def _cmd_promote_standard(layout: RepoLayout, args: argparse.Namespace) -> int:
-    root = backup.backup_root(layout.root)
-    if args.backup is not None:
-        try:
-            source = backup.Backup.load(_resolve_backup_path(layout, args.backup))
-        except backup.BackupError as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 2
-    else:
-        candidates = [
-            item for item in backup.list_backups(root) if not backup.is_team_standard(item)
-        ]
-        if not candidates:
-            print("error: no backup available to promote.", file=sys.stderr)
-            return 2
-        source = candidates[0]
-
-    if backup.is_team_standard(source):
-        print("That backup is already the team standard.")
-        return 1
-
-    try:
-        promoted = backup.promote_standard(source, layout.root)
-    except OSError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
-    print(f"Team standard updated: {promoted.path}")
-    print(f"  from {source.path.name} · {promoted.value_count:,} values")
-    print("  commit backups/standard/ to share it with the team.")
-    return 0
-
-
-# ----------------------------------------------------------------------
 # organize
 # ----------------------------------------------------------------------
 def _cmd_organize(layout: RepoLayout, args: argparse.Namespace) -> int:
@@ -773,20 +736,46 @@ def _cmd_smartcad(layout: RepoLayout, args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 2
+        install_fonts = not bool(getattr(args, "no_fonts", False))
+        clean_leftovers = not bool(getattr(args, "no_clean", False))
         try:
             source = _resolve_smartcad_backup(root, args.backup)
-            plan = smartcad.plan_restore(source, repo_root=layout.root)
+            plan = smartcad.plan_restore(
+                source,
+                repo_root=layout.root,
+                include_volatile=bool(getattr(args, "include_volatile", False)),
+                install_fonts=install_fonts,
+                clean_leftovers=clean_leftovers,
+            )
         except smartcad.SmartCadError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
 
-        print(f"Backup: {source.path}")
-        print(f"Target: {plan.product.name} — {plan.data_dir}")
-        print(f"Plan  : {plan.summary()}")
+        print(f"Backup : {source.path}")
+        print(f"Target : {plan.product.name} — {plan.data_dir}")
+        if plan.profile_renamed:
+            print(f"Profile: {plan.source_profile} -> {plan.target_profile}")
+        if plan.adapted_language:
+            print(f"Lang   : adapted to {plan.adapted_language}")
+        if plan.fonts_dir is not None:
+            print(f"Fonts  : {plan.fonts_dir} (auto Add Fonts)")
+        if not plan.cleanup.empty:
+            print(f"Cleanup: {plan.cleanup.summary()}")
+            for folder in plan.cleanup.directories[:5]:
+                print(f"  remove folder  : {folder}")
+            for stale_file in plan.cleanup.files[:5]:
+                print(f"  remove file    : {stale_file}")
+            for key_path in plan.cleanup.registry_keys[:5]:
+                print(f"  remove registry: HKCU\\{key_path}")
+            for key_path, value_name in plan.cleanup.registry_values[:5]:
+                print(f"  remove value   : HKCU\\{key_path}\\{value_name}")
+        print(f"Plan   : {plan.summary()}")
         for rule in plan.rules[:10]:
             print(f"  path: {rule.source} -> {rule.target}")
         if len(plan.rules) > 10:
             print(f"  ... {len(plan.rules) - 10} more path adjustment(s)")
+        for warning in plan.warnings:
+            print(f"  warning: {warning}", file=sys.stderr)
         if plan.empty:
             print("Nothing to restore.")
             return 0
@@ -799,41 +788,32 @@ def _cmd_smartcad(layout: RepoLayout, args: argparse.Namespace) -> int:
             print("\nRe-run with --yes to apply the settings above.", file=sys.stderr)
             return 1
 
-        safety = smartcad.safety_backup(layout.root)
+        safety = smartcad.safety_backup(layout.root, product=plan.product)
         if safety is not None:
             print(f"Pre-restore backup: {safety.path}")
         try:
-            report = smartcad.execute(plan, on_log=lambda line: print(f"  {line}"))
+            report = smartcad.execute(
+                plan,
+                on_log=lambda line: print(f"  {line}"),
+                install_fonts=install_fonts,
+                clean_leftovers=clean_leftovers,
+            )
         except smartcad.SmartCadError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
         print(report.summary())
+        if report.font_report is not None:
+            print(f"Fonts  : {report.font_report.summary()}")
         for failure in report.failures:
             print(f"  failed: {failure}", file=sys.stderr)
-        return 0 if report.ok else 1
-
-    if command == "promote-standard":
-        if args.backup is not None:
-            try:
-                source = _resolve_smartcad_backup(root, args.backup)
-            except smartcad.SmartCadError as exc:
-                print(f"error: {exc}", file=sys.stderr)
-                return 2
+        issues = smartcad.verify_paths(plan)
+        if issues:
+            print(f"Path check: {len(issues)} path(s) still point to a missing location")
+            for issue in issues[:10]:
+                print(f"  {issue.name}: {issue.path}")
         else:
-            candidates = [item for item in smartcad.list_backups(root) if not item.is_team_standard]
-            if not candidates:
-                print("error: no SmartCAD backup available to promote.", file=sys.stderr)
-                return 2
-            source = candidates[0]
-        try:
-            promoted = smartcad.promote_standard(source, layout.root)
-        except (smartcad.SmartCadError, OSError) as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 1
-        print(f"SmartCAD team standard updated: {promoted.path}")
-        print(f"  from {source.path.name} · {promoted.value_count:,} values")
-        print("  commit SmartCAD/backups/standard/ to share it with the team.")
-        return 0
+            print("Path check: every path setting exists")
+        return 0 if report.ok else 1
 
     print(f"error: unknown smartcad command: {command}", file=sys.stderr)
     return 2
@@ -849,3 +829,25 @@ def _resolve_smartcad_backup(root: Path, value: Path) -> smartcad.Backup:
     else:
         candidate = value
     return smartcad.Backup.load(candidate)
+
+
+# ----------------------------------------------------------------------
+# quick-setup
+# ----------------------------------------------------------------------
+def _cmd_quick_setup(layout: RepoLayout) -> int:
+    def on_event(event: quick_setup.ProgressEvent) -> None:
+        if event.kind == "step_start":
+            print(f"[{event.step_index}/{event.total_steps}] {event.title} — {event.message}")
+        elif event.kind == "step_progress":
+            print(f"  {event.message}")
+        elif event.kind == "log" and event.level in ("warning", "error"):
+            stream = sys.stderr if event.level == "error" else sys.stdout
+            print(f"  {event.level}: {event.message}", file=stream)
+        elif event.kind == "step_done" and event.step_result is not None:
+            step = event.step_result
+            print(f"  => [{step.status_label.upper()}] {step.summary} ({step.duration:.1f}s)")
+
+    report = quick_setup.run_quick_setup(layout, on_event=on_event)
+    print()
+    print(report.format_summary())
+    return 0 if report.overall_status != quick_setup.STATUS_FAILED else 1

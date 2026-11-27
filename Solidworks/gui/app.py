@@ -16,13 +16,21 @@ from Solidworks.gui.backup_page import BackupPage
 from Solidworks.gui.dashboard import DashboardPage
 from Solidworks.gui.fonts_page import FontsPage
 from Solidworks.gui.options_page import OptionsPage
+from Solidworks.gui.quick_setup_page import QuickSetupPage
 from Solidworks.gui.restore_page import RestorePage
 from Solidworks.gui.smartcad_page import SmartCadPage
 from Solidworks.paths import RepoLayout
 
 
 class SWConfigApp(
-    DashboardPage, BackupPage, RestorePage, OptionsPage, FontsPage, SmartCadPage, tk.Tk
+    DashboardPage,
+    BackupPage,
+    RestorePage,
+    OptionsPage,
+    FontsPage,
+    SmartCadPage,
+    QuickSetupPage,
+    tk.Tk,
 ):
     """SOLIDWORKS standard environment GUI."""
 
@@ -128,6 +136,16 @@ class SWConfigApp(
         self.btn_about = self._sidebar_button(
             sidebar, "ℹ️", "About", button_font, icon_font, navigation.VIEW_ABOUT, bottom=True
         )
+        self.btn_quick_setup = self._sidebar_button(
+            sidebar,
+            "⚡",
+            "Quick Setup",
+            button_font,
+            icon_font,
+            navigation.VIEW_QUICK_SETUP,
+            bottom=True,
+            pady=4,
+        )
 
         divider = tk.Frame(self.main_container, bg=theme.BORDER, width=1)
         divider.pack(side="left", fill="y")
@@ -142,6 +160,7 @@ class SWConfigApp(
             self.create_options_view(),
             self.create_fonts_view(),
             self.create_smartcad_view(),
+            self.create_quick_setup_view(),
             self.create_about_view(),
         ]
         self.switch_view(navigation.VIEW_DASHBOARD)
@@ -156,6 +175,7 @@ class SWConfigApp(
         index: int,
         top: bool = False,
         bottom: bool = False,
+        pady: int | tuple[int, int] | None = None,
     ) -> tk.Frame:
         """Sidebar entry with a fixed icon column and label column.
 
@@ -168,11 +188,11 @@ class SWConfigApp(
         )
         holder.pack_propagate(False)
         if top:
-            holder.pack(fill="x", pady=(24, 4))
+            holder.pack(fill="x", pady=(24, 4) if pady is None else pady)
         elif bottom:
-            holder.pack(fill="x", side="bottom", pady=(4, 24))
+            holder.pack(fill="x", side="bottom", pady=(4, 24) if pady is None else pady)
         else:
-            holder.pack(fill="x", pady=4)
+            holder.pack(fill="x", pady=4 if pady is None else pady)
 
         icon_label = tk.Label(
             holder, text=icon, bg="#e5e7eb", fg="#374151", font=icon_font, anchor="e", bd=0

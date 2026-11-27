@@ -80,7 +80,8 @@ def _check_team_standard(layout: RepoLayout) -> Check:
         return Check(
             Status.WARN,
             "Team standard",
-            "backups/standard not found — create it from the Backup page ('Set as team standard').",
+            "backups/standard not found — ask the project administrator to update "
+            "backups/standard/.",
         )
     stats = item.option_stats or {}
     detail = f"{item.label} · {item.created[:19].replace('T', ' ')} · {item.value_count:,} values"

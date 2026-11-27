@@ -21,13 +21,14 @@ import os
 import re
 import shutil
 import socket
+import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from Solidworks import registry
+from Solidworks import fonts, registry
 
 REGISTRY_ROOT = r"Software\SOFTLOID"
 HKLM_ROOTS = (r"SOFTWARE\SOFTLOID", r"SOFTWARE\WOW6432Node\SOFTLOID")
@@ -42,6 +43,57 @@ EXCLUDED_DIRS = frozenset({"backup"})
 #: Settings files that may contain absolute paths in plain text.
 TEXT_SUFFIXES = frozenset({".xml", ".cui", ".atc", ".pgp", ".arg", ".ini", ".cfg", ".txt"})
 INSTALL_VALUE_NAMES = ("InstallDir", "InstallLocation", "Install Path")
+#: Git LFS pointer files start with this line (never overwrite real templates with them).
+_GIT_LFS_PREFIX = b"version https://git-lfs.github.com/spec/v1"
+#: PC-specific registry subkeys skipped on restore (relative to the product root).
+VOLATILE_SUBKEYS = frozenset(
+    {
+        "recent file list",
+        "setup",
+        r"settings\dialogs",
+    }
+)
+#: PC-specific subkey tail segments skipped under any profile.
+VOLATILE_PROFILE_SUBKEYS = frozenset(
+    {
+        "cuibackup",
+        r"config\settings\dialogs",
+    }
+)
+#: PC-specific registry value names skipped on restore (case-insensitive).
+VOLATILE_VALUES = frozenset(
+    {
+        "printersettingspublic",
+        "printersettingsprivate",
+        "_lastusedpath",
+        "pinnedrecentfiles",
+    }
+)
+#: Root-level value names skipped on restore so a fresh install still runs first-run setup.
+VOLATILE_ROOT_VALUES = frozenset({"installed"})
+#: Semicolon-delimited search path registry values whose missing bare drive roots are pruned.
+SEARCH_PATH_VALUES = frozenset({"srchpath", "srchpathext"})
+#: Registry value names checked during post-restore path verification.
+_PATH_VALUE_SUFFIXES = ("path", "prefix", "dir", "pat", "fontmap", "outputfolder")
+_BARE_DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]?$")
+_DRIVE_PATH_RE = re.compile(r"^[A-Za-z]:[\\/]")
+#: Profile file extensions renamed alongside the active profile.
+_PROFILE_FILE_SUFFIXES = frozenset({".cui", ".xml"})
+_INVALID_PROFILE_CHARS_RE = re.compile(r'[\\/:*?"<>|]+')
+_WINDOWS_RESERVED_NAMES = frozenset(
+    {"con", "prn", "aux", "nul"}
+    | {f"com{i}" for i in range(1, 10)}
+    | {f"lpt{i}" for i in range(1, 10)}
+)
+#: UI font values substituted on English Windows when Malgun Gothic is absent.
+_UI_FONT_VALUES = frozenset({"cmdbarfont", "plotstampfontname"})
+_MALGUN_ALIASES = frozenset({"맑은 고딕", "malgun gothic"})
+_FALLBACK_UI_FONT = "Noto Sans KR"
+#: Stray file suffixes inside the SmartCAD roaming folder removed during cleanup.
+_STALE_FILE_SUFFIXES = frozenset({".tmp", ".bak"})
+#: Windows LCID for language adaptation when target only has ENG language pack.
+_LANG_IDS = {"KOR": 1042, "ENG": 1033}
+FONTS_DIR = "Fonts_TrueType"
 
 EXE_NAME = "SmartCAD.exe"
 _CREATE_NO_WINDOW = 0x08000000
@@ -71,9 +123,11 @@ class Environment:
     localappdata: Path
     programdata: Path
     repo_root: Path
+    documents: Path | None = None
+    temp: Path | None = None
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "hostname": self.hostname,
             "user": self.user,
             "user_home": str(self.user_home),
@@ -82,6 +136,34 @@ class Environment:
             "programdata": str(self.programdata),
             "repo_root": str(self.repo_root),
         }
+        if self.documents is not None:
+            data["documents"] = str(self.documents)
+        if self.temp is not None:
+            data["temp"] = str(self.temp)
+        return data
+
+
+def _current_user(home: Path | None = None) -> str:
+    return os.environ.get("USERNAME") or os.environ.get("USER") or (home or Path.home()).name
+
+
+def user_documents_dir(user_home: Path | None = None) -> Path:
+    """Real Windows Documents folder (handles OneDrive folder redirection)."""
+    home = user_home or Path.home()
+    if sys.platform == "win32":
+        for subkey in (
+            r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
+            r"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders",
+        ):
+            try:
+                value = registry.read_value(subkey, "Personal")
+            except (registry.RegistryUnavailableError, OSError):
+                break
+            if value:
+                expanded = os.path.expandvars(value.strip())
+                if expanded and "%" not in expanded:
+                    return Path(expanded)
+    return home / "Documents"
 
 
 def system_environment(repo_root: Path | str | None = None) -> Environment:
@@ -89,14 +171,17 @@ def system_environment(repo_root: Path | str | None = None) -> Environment:
     appdata = Path(os.environ.get("APPDATA") or home / "AppData" / "Roaming")
     localappdata = Path(os.environ.get("LOCALAPPDATA") or home / "AppData" / "Local")
     programdata = Path(os.environ.get("PROGRAMDATA") or r"C:\ProgramData")
+    temp = Path(os.environ.get("TEMP") or os.environ.get("TMP") or localappdata / "Temp")
     return Environment(
         hostname=socket.gethostname(),
-        user=os.environ.get("USERNAME") or os.environ.get("USER") or "",
+        user=_current_user(home),
         user_home=home,
         appdata=appdata,
         localappdata=localappdata,
         programdata=programdata,
         repo_root=Path(repo_root or Path.cwd()).resolve(),
+        documents=user_documents_dir(home),
+        temp=temp,
     )
 
 
@@ -121,8 +206,7 @@ def programdata_root() -> Path:
 
 
 def _programdata_product_root() -> Path:
-    user = os.environ.get("USERNAME") or os.environ.get("USER") or ""
-    return programdata_root() / "SOFTLOID" / user
+    return programdata_root() / "SOFTLOID" / _current_user()
 
 
 def _program_files_roots() -> list[Path]:
@@ -205,8 +289,10 @@ def detect_installations() -> list[Installation]:
         for root in HKLM_ROOTS:
             try:
                 names = registry.read_subkeys(root, hive=hive)
-            except (registry.RegistryUnavailableError, OSError):
+            except registry.RegistryUnavailableError:
                 break
+            except OSError:
+                continue
             for name in names:
                 if not name.casefold().startswith("smartcad"):
                     continue
@@ -246,6 +332,11 @@ def _read_install_registry(key_path: str, hive) -> tuple[dict[str, str], str]:
         subkeys = registry.read_subkeys(key_path, hive=hive)
     except (registry.RegistryUnavailableError, OSError):
         subkeys = []
+    curver = str(values.get("CurVer") or "").strip()
+    if curver:
+        preferred = [name for name in subkeys if name.casefold() == curver.casefold()]
+        others = [name for name in subkeys if name.casefold() != curver.casefold()]
+        subkeys = preferred + others
     for subkey in subkeys:
         try:
             sub_values = registry.read_values(registry.join_path(key_path, subkey), hive=hive)
@@ -259,6 +350,23 @@ def _read_install_registry(key_path: str, hive) -> tuple[dict[str, str], str]:
             merged["Version"] = subkey
             return merged, sub_install
     return values, install
+
+
+def needs_first_run(product: Product) -> bool:
+    """True when SmartCAD is installed but has not initialized this user's data yet."""
+    if not product.installed:
+        return False
+    if not product.data_exists:
+        return True
+    if (
+        product.programdata_dir is not None
+        and not (product.programdata_dir / "Print Styles").is_dir()
+    ):
+        return True
+    try:
+        return not registry.key_exists(product.registry_key)
+    except (registry.RegistryUnavailableError, OSError):
+        return False
 
 
 def is_installed() -> bool:
@@ -318,24 +426,26 @@ def detect_products() -> list[Product]:
     """Every SmartCAD profile found in ``%APPDATA%`` or the registry, oldest first."""
     installations = detect_installations()
     by_name = {item.name.casefold(): item for item in installations}
-    names: dict[str, Path] = {}
+    names: dict[str, tuple[str, Path]] = {}
     base = roaming_root()
     if base.is_dir():
         for entry in sorted(base.iterdir(), key=lambda item: item.name.casefold()):
             if entry.is_dir() and entry.name.casefold().startswith("smartcad"):
-                names[entry.name] = entry
+                names.setdefault(entry.name.casefold(), (entry.name, entry))
     try:
         registry_names = registry.read_subkeys(REGISTRY_ROOT)
     except (registry.RegistryUnavailableError, OSError):
         registry_names = []
     for name in registry_names:
-        if name.casefold().startswith("smartcad") and name not in names:
-            names[name] = base / name
+        if name.casefold().startswith("smartcad"):
+            names.setdefault(name.casefold(), (name, base / name))
     for installation in installations:
-        names.setdefault(installation.name, base / installation.name)
+        names.setdefault(
+            installation.name.casefold(), (installation.name, base / installation.name)
+        )
 
     products: list[Product] = []
-    for name, data_dir in names.items():
+    for name, data_dir in names.values():
         version, edition = parse_product_name(name)
         installation = by_name.get(name.casefold())
         install_dir = (
@@ -456,7 +566,9 @@ class Remapper:
             alternatives = "|".join(
                 re.escape(item) for item in sorted(self._targets, key=len, reverse=True)
             )
-            self._pattern = re.compile(rf"(?i)(?:{alternatives})(?![A-Za-z0-9_.-])")
+            self._pattern = re.compile(
+                rf"(?i)(?<![A-Za-z0-9_])(?:{alternatives})(?=$|[\\/;\"'<>,\r\n\t])"
+            )
 
     @property
     def active(self) -> bool:
@@ -473,12 +585,45 @@ def remap_text(text: str, rules: list[PathRule]) -> str:
     return Remapper(rules).remap(str(text))
 
 
-def remap_registry_data(entry: dict, remapper: Remapper) -> object:
+def _prune_missing_drive_roots(value: str) -> str:
+    """Drop bare drive roots (e.g. ``D:\\``) from search paths when that drive is absent."""
+    parts = value.split(";")
+    kept: list[str] = []
+    for part in parts:
+        stripped = part.strip()
+        if stripped and _BARE_DRIVE_RE.match(stripped):
+            drive_root = stripped.rstrip("\\/") + "\\"
+            try:
+                if not Path(drive_root).exists():
+                    continue
+            except OSError:
+                continue
+        kept.append(part)
+    return ";".join(kept)
+
+
+def remap_registry_data(
+    entry: dict,
+    remapper: Remapper,
+    *,
+    value_name: str = "",
+    ui_font_fallback: str = "",
+) -> object:
     """Rewrite a dumped registry value while keeping its type."""
     kind = str(entry.get("type") or "REG_SZ").upper()
     data = entry.get("data")
     if kind in registry.TEXT_TYPES:
-        return remapper.remap(str(data or ""))
+        text = remapper.remap(str(data or ""))
+        folded_name = value_name.casefold()
+        if folded_name in SEARCH_PATH_VALUES:
+            text = _prune_missing_drive_roots(text)
+        if (
+            ui_font_fallback
+            and folded_name in _UI_FONT_VALUES
+            and text.strip().casefold() in _MALGUN_ALIASES
+        ):
+            text = ui_font_fallback
+        return text
     if kind == "REG_MULTI_SZ":
         items = data if isinstance(data, (list, tuple)) else [data]
         return [remapper.remap(str(item)) for item in items]
@@ -514,6 +659,22 @@ def build_remap_rules(
     add(source.get("local_dir"), target.get("local_dir"))
     add(source.get("programdata_dir"), target.get("programdata_dir"))
 
+    source_docs = source.get("documents") or (
+        Path(str(source["user_home"])) / "Documents" if source.get("user_home") else None
+    )
+    target_docs = target.get("documents") or (
+        Path(str(target["user_home"])) / "Documents" if target.get("user_home") else None
+    )
+    add(source_docs, target_docs)
+
+    source_temp = source.get("temp") or (
+        Path(str(source["localappdata"])) / "Temp" if source.get("localappdata") else None
+    )
+    target_temp = target.get("temp") or (
+        Path(str(target["localappdata"])) / "Temp" if target.get("localappdata") else None
+    )
+    add(source_temp, target_temp)
+
     source_programdata = source.get("programdata")
     target_programdata = target.get("programdata")
     source_user = source.get("user")
@@ -535,17 +696,13 @@ def build_remap_rules(
         add(product.get("local_dir"), target.get("local_dir"))
         add(product.get("programdata_dir"), target.get("programdata_dir"))
         add(product.get("install_dir"), target.get("install_dir"))
-        source_home = source.get("user_home")
-        target_home = target.get("user_home")
-        if source_home and target_home and product.get("version"):
+        if source_docs and target_docs and product.get("version"):
             add(
-                Path(str(source_home))
-                / "Documents"
+                Path(str(source_docs))
                 / compact_product_name(
                     _to_int(product.get("version")), str(product.get("edition") or "")
                 ),
-                Path(str(target_home))
-                / "Documents"
+                Path(str(target_docs))
                 / compact_product_name(target_product.version, target_product.edition),
             )
 
@@ -757,51 +914,24 @@ def create(
     return Backup.load(target)
 
 
-def promote_standard(backup: Backup, repo_root: Path | str) -> Backup:
-    """Copy ``backup`` to ``SmartCAD/backups/standard`` (the team standard)."""
-    if backup.is_team_standard:
-        raise SmartCadError("This backup is already the team standard.")
-    root = backup_root(repo_root)
-    root.mkdir(parents=True, exist_ok=True)
-    target = root / STANDARD_DIR
-    temporary = root / f".{STANDARD_DIR}.tmp"
-    previous = root / f".{STANDARD_DIR}.old"
-    for stale in (temporary, previous):
-        if stale.exists():
-            shutil.rmtree(stale)
-    try:
-        shutil.copytree(backup.path, temporary)
-    except Exception:
-        shutil.rmtree(temporary, ignore_errors=True)
-        raise
-    moved_previous = False
-    try:
-        if target.exists():
-            os.replace(target, previous)
-            moved_previous = True
-        os.replace(temporary, target)
-    except OSError:
-        if moved_previous and not target.exists():
-            os.replace(previous, target)
-        raise
-    finally:
-        shutil.rmtree(temporary, ignore_errors=True)
-        shutil.rmtree(previous, ignore_errors=True)
-    return Backup.load(target)
-
-
 def delete(backup: Backup) -> None:
     if backup.is_team_standard:
         raise SmartCadError("The team standard cannot be deleted; replace it instead.")
     shutil.rmtree(backup.path)
 
 
-def safety_backup(repo_root: Path | str, *, on_log=None) -> Backup | None:
-    """Best-effort backup of the current settings before a restore."""
+def safety_backup(
+    repo_root: Path | str,
+    *,
+    product: Product | None = None,
+    on_log=None,
+) -> Backup | None:
+    """Best-effort backup of ``product`` (or the current profile) before a restore."""
     try:
         return create(
             backup_root(repo_root),
             label="Before restore",
+            product=product,
             repo_root=repo_root,
             on_log=on_log,
         )
@@ -812,6 +942,72 @@ def safety_backup(repo_root: Path | str, *, on_log=None) -> Backup | None:
 # ---------------------------------------------------------------------------
 # Restore
 # ---------------------------------------------------------------------------
+@dataclass(frozen=True, slots=True)
+class PathIssue:
+    """A restored registry path setting that points to a missing folder or file."""
+
+    key: str
+    name: str
+    path: str
+
+
+@dataclass(slots=True)
+class CleanupPlan:
+    """Unnecessary old-version / stale-profile SmartCAD leftovers to remove on restore."""
+
+    directories: list[Path] = field(default_factory=list)
+    files: list[Path] = field(default_factory=list)
+    registry_keys: list[str] = field(default_factory=list)
+    registry_values: list[tuple[str, str]] = field(default_factory=list)
+    skipped_installed: list[str] = field(default_factory=list)
+
+    @property
+    def empty(self) -> bool:
+        return (
+            not self.directories
+            and not self.files
+            and not self.registry_keys
+            and not self.registry_values
+        )
+
+    @property
+    def total(self) -> int:
+        return (
+            len(self.directories)
+            + len(self.files)
+            + len(self.registry_keys)
+            + len(self.registry_values)
+        )
+
+    def preview_items(self, limit: int = 5, *, base_dir: Path | None = None) -> list[str]:
+        items: list[str] = []
+        for folder in self.directories:
+            items.append(f"folder: {folder}")
+        for stale_file in self.files:
+            label = str(stale_file)
+            if base_dir is not None:
+                with contextlib.suppress(ValueError):
+                    label = str(stale_file.relative_to(base_dir))
+            items.append(f"file: {label}")
+        for key_path in self.registry_keys:
+            items.append(f"registry: HKCU\\{key_path}")
+        for key_path, value_name in self.registry_values:
+            items.append(f"registry value: HKCU\\{key_path}\\{value_name}")
+        return items[:limit]
+
+    def summary(self) -> str:
+        parts: list[str] = []
+        if self.directories:
+            parts.append(f"{len(self.directories)} folder(s)")
+        if self.files:
+            parts.append(f"{len(self.files)} file(s)")
+        if self.registry_keys:
+            parts.append(f"{len(self.registry_keys)} registry key(s)")
+        if self.registry_values:
+            parts.append(f"{len(self.registry_values)} registry value(s)")
+        return ", ".join(parts) if parts else "nothing to clean"
+
+
 @dataclass(slots=True)
 class RestorePlan:
     """What a restore will write where."""
@@ -824,6 +1020,14 @@ class RestorePlan:
     rules: list[PathRule] = field(default_factory=list)
     value_count: int = 0
     key_count: int = 0
+    skipped_volatile: int = 0
+    lfs_pointers: list[Path] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    source_profile: str = ""
+    target_profile: str = ""
+    fonts_dir: Path | None = None
+    cleanup: CleanupPlan = field(default_factory=CleanupPlan)
+    adapted_language: str = ""
 
     @property
     def data_dir(self) -> Path:
@@ -833,11 +1037,33 @@ class RestorePlan:
     def empty(self) -> bool:
         return not self.files and self.value_count == 0
 
+    @property
+    def profile_renamed(self) -> bool:
+        return bool(
+            self.source_profile
+            and self.target_profile
+            and self.source_profile.casefold() != self.target_profile.casefold()
+        )
+
     def summary(self) -> str:
-        return (
+        text = (
             f"{len(self.files)} file(s), {self.value_count:,} registry value(s), "
             f"{len(self.rules)} path adjustment(s) -> {self.product.name}"
         )
+        notes: list[str] = []
+        if self.profile_renamed:
+            notes.append(f"profile {self.source_profile} -> {self.target_profile}")
+        if self.adapted_language:
+            notes.append(f"lang -> {self.adapted_language}")
+        if self.skipped_volatile:
+            notes.append(f"{self.skipped_volatile} PC-specific value(s) skipped")
+        if not self.cleanup.empty:
+            notes.append(f"clean {self.cleanup.summary()}")
+        if self.fonts_dir is not None:
+            notes.append("auto Add Fonts")
+        if notes:
+            text += f" ({'; '.join(notes)})"
+        return text
 
 
 @dataclass(slots=True)
@@ -846,11 +1072,20 @@ class RestoreReport:
     values: int = 0
     text_files: int = 0
     remapped_values: int = 0
+    cleaned_dirs: int = 0
+    cleaned_files: int = 0
+    cleaned_keys: int = 0
+    cleaned_values: int = 0
+    font_report: fonts.FontReport | None = None
     failures: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
         return not self.failures
+
+    @property
+    def cleaned_total(self) -> int:
+        return self.cleaned_dirs + self.cleaned_files + self.cleaned_keys + self.cleaned_values
 
     def summary(self) -> str:
         text = f"{self.files} file(s) and {self.values:,} registry value(s) restored"
@@ -858,9 +1093,593 @@ class RestoreReport:
             text += f", {self.text_files} text file(s) adjusted"
         if self.remapped_values:
             text += f", {self.remapped_values} registry value(s) adjusted"
+        if self.cleaned_total:
+            cleaned_parts: list[str] = []
+            if self.cleaned_dirs:
+                cleaned_parts.append(f"{self.cleaned_dirs} folder(s)")
+            if self.cleaned_files:
+                cleaned_parts.append(f"{self.cleaned_files} file(s)")
+            if self.cleaned_keys:
+                cleaned_parts.append(f"{self.cleaned_keys} registry key(s)")
+            if self.cleaned_values:
+                cleaned_parts.append(f"{self.cleaned_values} registry value(s)")
+            text += f", cleaned {' / '.join(cleaned_parts)}"
+        if self.font_report is not None:
+            added = len(self.font_report.copied)
+            registered = len(self.font_report.registered)
+            if added or registered:
+                text += f", {added} font(s) added ({registered} registered)"
+            else:
+                text += ", fonts up to date"
         if self.failures:
             text += f", {len(self.failures)} failure(s)"
         return text
+
+
+def _sanitize_profile_name(name: str) -> str:
+    cleaned = _INVALID_PROFILE_CHARS_RE.sub("", str(name or "")).strip().strip(".")
+    if not cleaned:
+        return ""
+    stem = cleaned.split(".", 1)[0].casefold()
+    if stem in _WINDOWS_RESERVED_NAMES:
+        return ""
+    return cleaned
+
+
+def detect_active_profile(tree: dict) -> str:
+    """Return the active non-Default SmartCAD profile name in ``tree``, or ``''``."""
+    keys = tree.get("keys")
+    if not isinstance(keys, dict):
+        return ""
+    profiles_node = next(
+        (node for key, node in keys.items() if key.casefold() == "profiles"),
+        None,
+    )
+    if not isinstance(profiles_node, dict):
+        return ""
+    profile_keys = profiles_node.get("keys")
+    if not isinstance(profile_keys, dict) or not profile_keys:
+        return ""
+    by_folded = {name.casefold(): name for name in profile_keys}
+    values = profiles_node.get("values")
+    if isinstance(values, dict):
+        ordered_names = [""] + [name for name in values if name != ""]
+        for value_name in ordered_names:
+            entry = values.get(value_name)
+            if not isinstance(entry, dict):
+                continue
+            candidate = str(entry.get("data") or "").strip()
+            if not candidate or candidate.casefold() == "default":
+                continue
+            matched = by_folded.get(candidate.casefold())
+            if matched:
+                return matched
+    return ""
+
+
+def _rewrite_subtree_paths(node: dict, new_path: str) -> dict:
+    children: dict[str, dict] = {}
+    for child_name, child_node in node.get("keys", {}).items():
+        children[child_name] = _rewrite_subtree_paths(
+            child_node, registry.join_path(new_path, child_name)
+        )
+    return {
+        "path": new_path,
+        "values": dict(node.get("values", {})),
+        "keys": children,
+    }
+
+
+def _rename_profile_in_tree(tree: dict, root: str, old_name: str, new_name: str) -> dict:
+    """Rename ``Profiles\\<old_name>`` and active-profile references to ``new_name``."""
+    if not old_name or not new_name or old_name.casefold() == new_name.casefold():
+        return tree
+    root_path = str(tree.get("path") or root)
+    top_keys = dict(tree.get("keys", {}))
+    profiles_key_name = next(
+        (key for key in top_keys if key.casefold() == "profiles"),
+        None,
+    )
+    if profiles_key_name is None:
+        return tree
+    profiles_node = top_keys[profiles_key_name]
+    profiles_path = str(
+        profiles_node.get("path") or registry.join_path(root_path, profiles_key_name)
+    )
+
+    new_profile_values: dict[str, dict] = {}
+    for value_name, entry in profiles_node.get("values", {}).items():
+        if (
+            isinstance(entry, dict)
+            and str(entry.get("data") or "").strip().casefold() == old_name.casefold()
+        ):
+            updated = dict(entry)
+            updated["data"] = new_name
+            new_profile_values[value_name] = updated
+        else:
+            new_profile_values[value_name] = entry
+
+    new_profile_keys: dict[str, dict] = {}
+    for child_name, child_node in profiles_node.get("keys", {}).items():
+        if child_name.casefold() == old_name.casefold():
+            renamed_path = registry.join_path(profiles_path, new_name)
+            new_profile_keys[new_name] = _rewrite_subtree_paths(child_node, renamed_path)
+        elif child_name.casefold() == new_name.casefold():
+            # Replaced by the renamed active profile.
+            continue
+        else:
+            new_profile_keys[child_name] = child_node
+
+    top_keys[profiles_key_name] = {
+        "path": profiles_path,
+        "values": new_profile_values,
+        "keys": new_profile_keys,
+    }
+    return {
+        "path": root_path,
+        "values": dict(tree.get("values", {})),
+        "keys": top_keys,
+    }
+
+
+def _rename_profile_file(relative: Path, old_name: str, new_name: str) -> Path:
+    if (
+        old_name
+        and new_name
+        and old_name.casefold() != new_name.casefold()
+        and relative.suffix.lower() in _PROFILE_FILE_SUFFIXES
+        and relative.stem.casefold() == old_name.casefold()
+    ):
+        return relative.with_name(f"{new_name}{relative.suffix}")
+    return relative
+
+
+def _profile_file_rules(
+    source_env: dict,
+    source_products: list[dict],
+    target_product: Product,
+    old_name: str,
+    new_name: str,
+    files_dir: Path,
+) -> list[PathRule]:
+    if not old_name or not new_name or old_name.casefold() == new_name.casefold():
+        return []
+    suffixes: dict[str, str] = {".cui": ".CUI", ".xml": ".xml"}
+    if files_dir.is_dir():
+        for entry in files_dir.rglob("*"):
+            if (
+                entry.is_file()
+                and entry.suffix.lower() in _PROFILE_FILE_SUFFIXES
+                and entry.stem.casefold() == old_name.casefold()
+            ):
+                suffixes[entry.suffix.lower()] = entry.suffix
+
+    roaming_dirs: list[Path] = []
+    for raw in [source_env.get("roaming_dir"), *(p.get("roaming_dir") for p in source_products)]:
+        if raw:
+            candidate = Path(str(raw))
+            if candidate.is_absolute() and candidate not in roaming_dirs:
+                roaming_dirs.append(candidate)
+
+    rules: list[PathRule] = []
+    for src_roaming in roaming_dirs:
+        for suffix in suffixes.values():
+            old_file = src_roaming / f"{old_name}{suffix}"
+            new_file = target_product.data_dir / f"{new_name}{suffix}"
+            if _normalise_path(old_file) != _normalise_path(new_file):
+                rules.append(PathRule(old_file, new_file))
+    return rules
+
+
+def _installed_font_names() -> set[str]:
+    names = {fonts.normalise_registry_name(n) for n in fonts.read_system_font_names()}
+    names.update(fonts.normalise_registry_name(n) for n in fonts.read_registered_fonts())
+    return names
+
+
+def resolve_ui_font_fallback(installed_names: set[str] | None = None) -> str:
+    """Return a Korean-capable fallback font when Malgun Gothic is not installed."""
+    names = _installed_font_names() if installed_names is None else installed_names
+    if any(fonts._name_installed(alias, names) for alias in _MALGUN_ALIASES):
+        return ""
+    for candidate in (_FALLBACK_UI_FONT, "Arial Unicode MS"):
+        if fonts._name_installed(candidate, names):
+            return candidate
+    return ""
+
+
+def install_repository_fonts(
+    fonts_dir: Path,
+    *,
+    destination: Path | None = None,
+    on_log=None,
+) -> fonts.FontReport:
+    """Run ``Add Fonts`` for ``Fonts_TrueType`` (idempotent, per-user, no admin)."""
+    log = on_log or (lambda _line: None)
+    try:
+        font_plan = fonts.build_plan(fonts_dir, destination=destination, register=True)
+    except fonts.FontError as exc:
+        report = fonts.FontReport()
+        report.errors.append(str(exc))
+        return report
+    if not font_plan.to_copy and not font_plan.to_register:
+        report = fonts.FontReport(
+            skipped=list(font_plan.present),
+            already=[s for s in font_plan.statuses if s.registry_action == "registered"],
+            elsewhere=list(font_plan.elsewhere),
+        )
+        log("fonts: all repository fonts are already installed")
+        return report
+    return fonts.execute(font_plan, on_log=log)
+
+
+def is_git_lfs_pointer(path: Path) -> bool:
+    """True when ``path`` is an un-fetched Git LFS pointer stub instead of real data."""
+    try:
+        if not path.is_file() or path.stat().st_size > 1024:
+            return False
+        with path.open("rb") as handle:
+            head = handle.read(len(_GIT_LFS_PREFIX))
+    except OSError:
+        return False
+    return head == _GIT_LFS_PREFIX
+
+
+def _relative_registry_subkey(path: str, root: str) -> str:
+    value = str(path).strip("\\")
+    base = str(root).strip("\\")
+    if value.casefold() == base.casefold():
+        return ""
+    prefix = base + "\\"
+    if value.casefold().startswith(prefix.casefold()):
+        return value[len(prefix) :]
+    return value
+
+
+def is_volatile_key(path: str, root: str) -> bool:
+    """True when a registry subkey holds PC-specific state that should not be copied."""
+    rel = _relative_registry_subkey(path, root).casefold()
+    if not rel:
+        return False
+    for subkey in VOLATILE_SUBKEYS:
+        if rel == subkey or rel.startswith(subkey + "\\"):
+            return True
+    parts = rel.split("\\")
+    if len(parts) >= 3 and parts[0] == "profiles":
+        profile_tail = "\\".join(parts[2:])
+        for tail in VOLATILE_PROFILE_SUBKEYS:
+            if profile_tail == tail or profile_tail.startswith(tail + "\\"):
+                return True
+    return False
+
+
+def is_volatile_value(path: str, root: str, name: str) -> bool:
+    """True when a single registry value holds PC-specific state."""
+    folded = name.casefold()
+    if folded in VOLATILE_VALUES:
+        return True
+    rel = _relative_registry_subkey(path, root)
+    return not rel and folded in VOLATILE_ROOT_VALUES
+
+
+def _filter_volatile_tree(tree: dict, root: str) -> tuple[dict, int]:
+    """Strip PC-specific keys and values from ``tree`` and return ``(filtered, skipped)``."""
+    skipped = 0
+
+    def walk(node: dict, current_path: str) -> dict | None:
+        nonlocal skipped
+        if is_volatile_key(current_path, root):
+            dropped_values, _dropped_keys = _count_tree(node)
+            skipped += dropped_values
+            return None
+        kept_values: dict[str, dict] = {}
+        for name, entry in node.get("values", {}).items():
+            if is_volatile_value(current_path, root, name):
+                skipped += 1
+            else:
+                kept_values[name] = entry
+        kept_keys: dict[str, dict] = {}
+        for child_name, child_node in node.get("keys", {}).items():
+            child_path = child_node.get("path") or registry.join_path(current_path, child_name)
+            filtered_child = walk(child_node, child_path)
+            if filtered_child is not None:
+                kept_keys[child_name] = filtered_child
+        return {"path": current_path, "values": kept_values, "keys": kept_keys}
+
+    root_path = str(tree.get("path") or root)
+    result = walk(tree, root_path) or {"path": root_path, "values": {}, "keys": {}}
+    return result, skipped
+
+
+def _tree_ui_language(tree: dict) -> str:
+    settings = tree.get("keys", {}).get("Settings", {})
+    values = settings.get("values", {}) if isinstance(settings, dict) else {}
+    entry = values.get("UILANG")
+    if isinstance(entry, dict):
+        return str(entry.get("data") or "").strip()
+    return ""
+
+
+def _resolve_target_ui_language(target_product: Product, backup_lang: str) -> str:
+    """Return an installed language pack name when ``backup_lang`` is missing on target."""
+    if not backup_lang or not target_product.install_dir:
+        return ""
+    lang_root = target_product.install_dir / "Lang"
+    if not lang_root.is_dir():
+        return ""
+    installed = {
+        entry.name.casefold(): entry.name for entry in lang_root.iterdir() if entry.is_dir()
+    }
+    if backup_lang.casefold() in installed:
+        return ""
+    if "eng" in installed:
+        return installed["eng"]
+    return sorted(installed.values())[0] if installed else ""
+
+
+def _adapt_tree_language(
+    tree: dict,
+    old_lang: str,
+    new_lang: str,
+    active_profile: str,
+) -> dict:
+    """Rewrite ``UILANG``, ``UILANGID``, ``Profiles\\<lang>`` and ``lang\\<old>`` help paths."""
+    if not old_lang or not new_lang or old_lang.casefold() == new_lang.casefold():
+        return tree
+    lang_re = re.compile(rf"(?i)(\\lang\\){re.escape(old_lang)}(?=$|\\|;)")
+
+    def transform(node: dict, rel_parts: tuple[str, ...]) -> dict:
+        values: dict[str, dict] = {}
+        for name, entry in node.get("values", {}).items():
+            if not isinstance(entry, dict):
+                values[name] = entry
+                continue
+            updated = dict(entry)
+            if rel_parts == ("settings",):
+                if name.casefold() == "uilang":
+                    updated["data"] = new_lang
+                elif name.casefold() == "uilangid" and new_lang.upper() in _LANG_IDS:
+                    updated["data"] = _LANG_IDS[new_lang.upper()]
+            elif len(rel_parts) >= 3 and rel_parts[0] == "profiles" and rel_parts[2] == "config":
+                if name.casefold() == "uilang":
+                    updated["data"] = new_lang
+                elif isinstance(updated.get("data"), str):
+                    updated["data"] = lang_re.sub(rf"\g<1>{new_lang}", updated["data"])
+            values[name] = updated
+
+        if rel_parts == ("profiles",):
+            # Move Profiles\<old_lang> active profile pointer to Profiles\<new_lang>.
+            old_key = next((k for k in values if k.casefold() == old_lang.casefold()), None)
+            profile_val = (
+                str(values[old_key].get("data") or "") if old_key is not None else active_profile
+            )
+            if old_key is not None:
+                del values[old_key]
+            if profile_val:
+                values[new_lang] = {"type": "REG_SZ", "data": profile_val}
+
+        children = {
+            child_name: transform(child_node, (*rel_parts, child_name.casefold()))
+            for child_name, child_node in node.get("keys", {}).items()
+        }
+        return {"path": node.get("path", ""), "values": values, "keys": children}
+
+    return transform(tree, ())
+
+
+def plan_cleanup(
+    target_product: Product,
+    *,
+    products: list[Product] | None = None,
+    source_profile: str = "",
+    target_profile: str = "",
+    planned_targets: set[str] | None = None,
+    scan_registry: bool = True,
+    registry_subkeys: list[str] | None = None,
+    target_profile_subkeys: list[str] | None = None,
+    target_profile_values: dict[str, str] | None = None,
+    original_language: str = "",
+    adapted_language: str = "",
+) -> CleanupPlan:
+    """Find old/uninstalled SmartCAD version remnants and stale profile leftovers.
+
+    Never marks ``target_product`` or any other *installed* SmartCAD version for removal.
+    """
+    plan = CleanupPlan()
+    all_products = detect_products() if products is None else list(products)
+    keep_names = {target_product.name.casefold()}
+    target_compact = compact_product_name(target_product.version, target_product.edition)
+    keep_compacts = {target_compact.casefold()}
+    keep_dirs = {_normalise_path(target_product.data_dir)}
+    if target_product.local_dir is not None:
+        keep_dirs.add(_normalise_path(target_product.local_dir))
+    if target_product.programdata_dir is not None:
+        keep_dirs.add(_normalise_path(target_product.programdata_dir))
+
+    for item in all_products:
+        if item.installed:
+            keep_names.add(item.name.casefold())
+            keep_compacts.add(compact_product_name(item.version, item.edition).casefold())
+            keep_dirs.add(_normalise_path(item.data_dir))
+            if item.local_dir is not None:
+                keep_dirs.add(_normalise_path(item.local_dir))
+            if item.programdata_dir is not None:
+                keep_dirs.add(_normalise_path(item.programdata_dir))
+            if item.name.casefold() != target_product.name.casefold():
+                plan.skipped_installed.append(item.name)
+
+    seen_dirs: set[str] = set()
+
+    def scan_container(container: Path | None, *, match_compact: bool) -> None:
+        if container is None or not container.is_dir():
+            return
+        try:
+            entries = sorted(container.iterdir(), key=lambda entry: entry.name.casefold())
+        except OSError:
+            return
+        for entry in entries:
+            if not entry.is_dir():
+                continue
+            folded = entry.name.casefold()
+            if not folded.startswith("smartcad"):
+                continue
+            norm = _normalise_path(entry)
+            if norm in keep_dirs or norm in seen_dirs:
+                continue
+            if folded in keep_names:
+                continue
+            if match_compact and folded in keep_compacts:
+                continue
+            seen_dirs.add(norm)
+            plan.directories.append(entry)
+
+    # 1. Orphaned directories for uninstalled SmartCAD versions (Roaming, Local, ProgramData).
+    scan_container(target_product.data_dir.parent, match_compact=False)
+    if target_product.local_dir is not None:
+        scan_container(target_product.local_dir.parent, match_compact=True)
+    if target_product.programdata_dir is not None:
+        scan_container(target_product.programdata_dir.parent, match_compact=True)
+
+    # 2. Stale profile files (old source_profile .CUI/.xml) and .tmp/.bak inside target data_dir.
+    keep_files = planned_targets or set()
+    profile_renamed = bool(
+        source_profile and target_profile and source_profile.casefold() != target_profile.casefold()
+    )
+    if target_product.data_dir.is_dir():
+        try:
+            candidates = sorted(
+                target_product.data_dir.rglob("*"), key=lambda item: str(item).casefold()
+            )
+        except OSError:
+            candidates = []
+        for entry in candidates:
+            if not entry.is_file():
+                continue
+            if _normalise_path(entry) in keep_files:
+                continue
+            suffix = entry.suffix.lower()
+            if suffix in _STALE_FILE_SUFFIXES or (
+                profile_renamed
+                and suffix in _PROFILE_FILE_SUFFIXES
+                and entry.stem.casefold() == source_profile.casefold()
+            ):
+                plan.files.append(entry)
+
+    # 3. Orphaned HKCU\Software\SOFTLOID\SmartCAD* keys and stale renamed profile subkey.
+    if scan_registry or registry_subkeys is not None:
+        if registry_subkeys is None:
+            try:
+                subkeys = registry.read_subkeys(REGISTRY_ROOT)
+            except (registry.RegistryUnavailableError, OSError):
+                subkeys = []
+        else:
+            subkeys = list(registry_subkeys)
+        for name in sorted(subkeys, key=str.casefold):
+            if not name.casefold().startswith("smartcad"):
+                continue
+            if name.casefold() in keep_names:
+                continue
+            plan.registry_keys.append(registry.join_path(REGISTRY_ROOT, name))
+
+    if profile_renamed and (scan_registry or target_profile_subkeys is not None):
+        profiles_key = registry.join_path(target_product.registry_key, "Profiles")
+        if target_profile_subkeys is None:
+            try:
+                prof_keys = registry.read_subkeys(profiles_key)
+            except (registry.RegistryUnavailableError, OSError):
+                prof_keys = []
+        else:
+            prof_keys = list(target_profile_subkeys)
+        for name in prof_keys:
+            if name.casefold() == source_profile.casefold():
+                plan.registry_keys.append(registry.join_path(profiles_key, name))
+
+    if (profile_renamed or adapted_language) and (
+        scan_registry or target_profile_values is not None
+    ):
+        profiles_key = registry.join_path(target_product.registry_key, "Profiles")
+        if target_profile_values is None:
+            try:
+                prof_values = registry.read_values(profiles_key)
+            except (registry.RegistryUnavailableError, OSError):
+                prof_values = {}
+        else:
+            prof_values = dict(target_profile_values)
+        active_lang = (adapted_language or original_language).casefold()
+        for value_name, value_data in sorted(prof_values.items(), key=lambda kv: kv[0].casefold()):
+            if not value_name:
+                continue
+            folded_name = value_name.casefold()
+            is_replaced_lang = bool(
+                adapted_language
+                and original_language
+                and folded_name == original_language.casefold()
+            )
+            is_ghost_profile = bool(
+                profile_renamed
+                and folded_name != active_lang
+                and str(value_data).strip().casefold() == source_profile.casefold()
+            )
+            if is_replaced_lang or is_ghost_profile:
+                plan.registry_values.append((profiles_key, value_name))
+
+    return plan
+
+
+def _collect_plan_warnings(
+    backup: Backup,
+    target_product: Product,
+    tree: dict,
+    lfs_pointers: list[Path],
+    *,
+    require_installed: bool,
+    adapted_language: str = "",
+    original_language: str = "",
+) -> list[str]:
+    warnings: list[str] = []
+    if require_installed and needs_first_run(target_product):
+        warnings.append(
+            "SmartCAD has not completed first-run setup for this user "
+            "(ProgramData Print Styles/Printers may be missing). "
+            "Launch and close SmartCAD once before restoring."
+        )
+    if lfs_pointers:
+        names = ", ".join(item.name for item in lfs_pointers[:4])
+        extra = f" (+{len(lfs_pointers) - 4} more)" if len(lfs_pointers) > 4 else ""
+        warnings.append(
+            f"{len(lfs_pointers)} backup file(s) are un-fetched Git LFS pointers "
+            f"({names}{extra}). Run 'git lfs install && git lfs pull' before restoring."
+        )
+    if backup.version and target_product.version and backup.version != target_product.version:
+        warnings.append(
+            f"Version mismatch: backup is SmartCAD {backup.version}, "
+            f"target is SmartCAD {target_product.version}. "
+            "CUI menus and options may need review after restoring."
+        )
+    source_edition = str(backup.manifest.get("edition") or "").strip()
+    if (
+        source_edition
+        and target_product.edition
+        and source_edition.casefold() != target_product.edition.casefold()
+    ):
+        warnings.append(
+            f"Edition mismatch: backup is '{source_edition}', target is '{target_product.edition}'."
+        )
+    if adapted_language and original_language:
+        warnings.append(
+            f"Language pack mismatch: backup uses UILANG='{original_language}', "
+            f"adapted automatically to installed '{adapted_language}'."
+        )
+    else:
+        ui_lang = _tree_ui_language(tree)
+        if ui_lang and target_product.install_dir:
+            lang_root = target_product.install_dir / "Lang"
+            if lang_root.is_dir() and not (lang_root / ui_lang).is_dir():
+                warnings.append(
+                    f"Language pack mismatch: backup uses UILANG='{ui_lang}', "
+                    f"which was not found under {lang_root}."
+                )
+    return warnings
 
 
 def plan_restore(
@@ -869,22 +1688,27 @@ def plan_restore(
     *,
     repo_root: Path | str | None = None,
     require_installed: bool = True,
+    include_volatile: bool = False,
+    profile_name: str | None = None,
+    install_fonts: bool = True,
+    clean_leftovers: bool = True,
 ) -> RestorePlan:
-    """Map a backup onto this PC, adjusting installation and user paths."""
+    """Map a backup onto this PC, adjusting installation, profile, language and user paths."""
     if require_installed and not is_installed():
         raise SmartCadNotInstalledError(
             "SmartCAD is not installed on this PC. Install SmartCAD before restoring."
         )
 
+    detected = detect_products() if (product is None or require_installed) else []
     target_product = product
     if target_product is None:
-        target_product = _select_target_product(detect_products(), backup)
+        target_product = _select_target_product(detected, backup)
     if target_product is None:
         raise SmartCadNotInstalledError(
             "SmartCAD is not installed on this PC. Install SmartCAD before restoring."
         )
     if require_installed and not target_product.installed:
-        installed = current_product()
+        installed = current_product(detected)
         if installed is None or not installed.installed:
             raise SmartCadNotInstalledError(
                 "SmartCAD is not installed on this PC. Install SmartCAD before restoring."
@@ -897,23 +1721,90 @@ def plan_restore(
     source_products = _source_products(backup.manifest)
     rules = build_remap_rules(source_env, target_env, source_products, target_product)
 
-    tree = _read_registry_tree(backup.path) or {
+    raw_tree = _read_registry_tree(backup.path) or {
         "path": str(backup.manifest.get("registry_key") or target_product.registry_key),
         "values": {},
         "keys": {},
     }
     source_key = str(
-        backup.manifest.get("registry_key") or tree.get("path") or target_product.registry_key
+        backup.manifest.get("registry_key") or raw_tree.get("path") or target_product.registry_key
     )
+    if include_volatile:
+        tree, skipped_volatile = raw_tree, 0
+    else:
+        tree, skipped_volatile = _filter_volatile_tree(raw_tree, source_key)
+
+    source_profile = detect_active_profile(tree)
+    desired_profile = _sanitize_profile_name(
+        profile_name if profile_name is not None else str(target_env.get("user") or "")
+    )
+    if source_profile and desired_profile and desired_profile.casefold() != "default":
+        target_profile = desired_profile
+    else:
+        target_profile = source_profile
+
     files_dir = backup.path / FILES_DIR
+    if source_profile and target_profile and source_profile.casefold() != target_profile.casefold():
+        tree = _rename_profile_in_tree(tree, source_key, source_profile, target_profile)
+        extra_rules = _profile_file_rules(
+            source_env,
+            source_products,
+            target_product,
+            source_profile,
+            target_profile,
+            files_dir,
+        )
+        merged_rules: dict[str, PathRule] = {}
+        for rule in (*extra_rules, *rules):
+            merged_rules.setdefault(_normalise_path(rule.source), rule)
+        rules = sorted(merged_rules.values(), key=lambda item: len(str(item.source)), reverse=True)
+
+    original_lang = _tree_ui_language(tree)
+    adapted_lang = _resolve_target_ui_language(target_product, original_lang)
+    if adapted_lang:
+        tree = _adapt_tree_language(
+            tree,
+            original_lang,
+            adapted_lang,
+            target_profile or source_profile or "Default",
+        )
+
     files: list[tuple[Path, Path]] = []
+    lfs_pointers: list[Path] = []
     if files_dir.is_dir():
         for source in sorted(files_dir.rglob("*"), key=lambda item: str(item).casefold()):
             if not source.is_file():
                 continue
             relative = source.relative_to(files_dir)
-            files.append((source, target_product.data_dir / relative))
+            if is_git_lfs_pointer(source):
+                lfs_pointers.append(source)
+            target_rel = _rename_profile_file(relative, source_profile, target_profile)
+            files.append((source, target_product.data_dir / target_rel))
     values, keys = _count_tree(tree)
+    warnings = _collect_plan_warnings(
+        backup,
+        target_product,
+        tree,
+        lfs_pointers,
+        require_installed=require_installed,
+        adapted_language=adapted_lang,
+        original_language=original_lang,
+    )
+    fonts_candidate = repo / FONTS_DIR
+    fonts_dir = fonts_candidate if (install_fonts and fonts_candidate.is_dir()) else None
+    if clean_leftovers:
+        cleanup = plan_cleanup(
+            target_product,
+            products=detected if require_installed else [target_product],
+            source_profile=source_profile,
+            target_profile=target_profile,
+            planned_targets={_normalise_path(target) for _src, target in files},
+            scan_registry=require_installed,
+            original_language=original_lang,
+            adapted_language=adapted_lang,
+        )
+    else:
+        cleanup = CleanupPlan()
     return RestorePlan(
         backup=backup,
         product=target_product,
@@ -923,7 +1814,29 @@ def plan_restore(
         rules=rules,
         value_count=values,
         key_count=keys,
+        skipped_volatile=skipped_volatile,
+        lfs_pointers=lfs_pointers,
+        warnings=warnings,
+        source_profile=source_profile,
+        target_profile=target_profile,
+        fonts_dir=fonts_dir,
+        cleanup=cleanup,
+        adapted_language=adapted_lang,
     )
+
+
+def _make_writable(path: Path | str) -> None:
+    """Clear the Windows read-only attribute so a file can be overwritten or deleted."""
+    with contextlib.suppress(OSError):
+        os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+
+
+def _remove_readonly_onexc(func, path: str, exc: BaseException) -> None:
+    if isinstance(exc, PermissionError):
+        _make_writable(path)
+        func(path)
+        return
+    raise exc
 
 
 def execute(
@@ -933,8 +1846,10 @@ def execute(
     registry_enabled: bool = True,
     check_running: bool = True,
     require_installed: bool = True,
+    install_fonts: bool = True,
+    clean_leftovers: bool = True,
 ) -> RestoreReport:
-    """Write the planned files and registry values back to this PC."""
+    """Clean leftovers, install fonts, and write the planned files and registry values."""
     log = on_log or (lambda _line: None)
     if check_running and is_running():
         raise SmartCadError("Close SmartCAD before restoring its settings.")
@@ -946,21 +1861,93 @@ def execute(
         raise SmartCadError("This backup has no SmartCAD settings.")
 
     report = RestoreReport()
+    if clean_leftovers and not plan.cleanup.empty:
+        for stale_file in plan.cleanup.files:
+            try:
+                _make_writable(stale_file)
+                stale_file.unlink(missing_ok=True)
+            except OSError as exc:
+                report.failures.append(f"cleanup {stale_file}: {exc}")
+                continue
+            report.cleaned_files += 1
+            log(f"cleaned file {stale_file}")
+        for stale_dir in plan.cleanup.directories:
+            try:
+                if stale_dir.exists():
+                    shutil.rmtree(stale_dir, onexc=_remove_readonly_onexc)
+            except OSError as exc:
+                report.failures.append(f"cleanup {stale_dir}: {exc}")
+                continue
+            report.cleaned_dirs += 1
+            log(f"cleaned folder {stale_dir}")
+        if registry_enabled:
+            target_root_folded = plan.product.registry_key.casefold()
+            for stale_key in plan.cleanup.registry_keys:
+                if (
+                    not _is_within(stale_key, REGISTRY_ROOT)
+                    or stale_key.casefold() == REGISTRY_ROOT.casefold()
+                    or stale_key.casefold() == target_root_folded
+                ):
+                    report.failures.append(f"cleanup skipped unsafe key {stale_key}")
+                    continue
+                try:
+                    removed = registry.delete_tree(stale_key)
+                except (registry.RegistryUnavailableError, OSError) as exc:
+                    report.failures.append(f"cleanup HKCU\\{stale_key}: {exc}")
+                    continue
+                if removed:
+                    report.cleaned_keys += 1
+                    log(f"cleaned registry HKCU\\{stale_key}")
+            for key_path, value_name in plan.cleanup.registry_values:
+                if not _is_within(key_path, plan.product.registry_key):
+                    report.failures.append(f"cleanup skipped unsafe value {key_path}\\{value_name}")
+                    continue
+                try:
+                    removed_val = registry.delete_value(key_path, value_name)
+                except (registry.RegistryUnavailableError, OSError) as exc:
+                    report.failures.append(f"cleanup HKCU\\{key_path}\\{value_name}: {exc}")
+                    continue
+                if removed_val:
+                    report.cleaned_values += 1
+                    log(f"cleaned registry value HKCU\\{key_path}\\{value_name}")
+
+    if (
+        install_fonts
+        and registry_enabled
+        and plan.fonts_dir is not None
+        and plan.fonts_dir.is_dir()
+    ):
+        font_report = install_repository_fonts(plan.fonts_dir, on_log=log)
+        report.font_report = font_report
+        for err in font_report.errors:
+            report.failures.append(f"font: {err}")
+
     remapper = Remapper(plan.rules)
     for directory in (plan.product.local_dir, plan.product.programdata_dir):
         if directory is None:
             continue
-        with contextlib.suppress(OSError):
+        try:
             directory.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            report.failures.append(f"{directory}: {exc}")
     try:
         plan.data_dir.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
         raise SmartCadError(f"Cannot create {plan.data_dir}: {exc}") from exc
 
+    lfs_set = set(plan.lfs_pointers)
     for source, target in plan.files:
+        if source in lfs_set or is_git_lfs_pointer(source):
+            report.failures.append(
+                f"{target}: skipped Git LFS pointer (run 'git lfs install && git lfs pull')"
+            )
+            continue
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                _make_writable(target)
             shutil.copy2(source, target)
+            _make_writable(target)
         except OSError as exc:
             report.failures.append(f"{target}: {exc}")
             continue
@@ -970,6 +1957,9 @@ def execute(
         log(f"wrote {target}")
 
     if registry_enabled:
+        ui_font_fallback = resolve_ui_font_fallback()
+        if ui_font_fallback:
+            log(f"Malgun Gothic not installed; using '{ui_font_fallback}' for SmartCAD UI fonts")
         source_root = plan.source_registry_key
         target_root = plan.product.registry_key
         for path, entries in registry.iter_tree(plan.registry_tree):
@@ -979,7 +1969,12 @@ def execute(
                 continue
             for name, entry in entries.items():
                 try:
-                    data = remap_registry_data(entry, remapper)
+                    data = remap_registry_data(
+                        entry,
+                        remapper,
+                        value_name=name,
+                        ui_font_fallback=ui_font_fallback,
+                    )
                     registry.write_typed_value(
                         target_path,
                         name,
@@ -994,6 +1989,44 @@ def execute(
                     report.remapped_values += 1
         log(f"wrote {report.values:,} registry value(s)")
     return report
+
+
+def verify_paths(plan: RestorePlan) -> list[PathIssue]:
+    """Check that remapped path settings in ``plan`` point to existing locations."""
+    remapper = Remapper(plan.rules)
+    source_root = plan.source_registry_key
+    target_root = plan.product.registry_key
+    issues: list[PathIssue] = []
+    seen: set[tuple[str, str]] = set()
+    for path, entries in registry.iter_tree(plan.registry_tree):
+        target_key = remap_registry_path(path, source_root, target_root)
+        if not _is_within(target_key, target_root):
+            continue
+        for name, entry in entries.items():
+            kind = str(entry.get("type") or "REG_SZ").upper()
+            if kind not in registry.TEXT_TYPES:
+                continue
+            folded = name.casefold()
+            if "path" not in folded and not any(
+                folded.endswith(suffix) for suffix in _PATH_VALUE_SUFFIXES
+            ):
+                continue
+            remapped = str(remap_registry_data(entry, remapper, value_name=name) or "")
+            for raw_part in remapped.split(";"):
+                candidate = raw_part.strip()
+                if not candidate or not _DRIVE_PATH_RE.match(candidate):
+                    continue
+                dedupe = (name.casefold(), candidate.casefold())
+                if dedupe in seen:
+                    continue
+                seen.add(dedupe)
+                try:
+                    exists = Path(candidate).exists()
+                except OSError:
+                    exists = False
+                if not exists:
+                    issues.append(PathIssue(key=target_key, name=name, path=candidate))
+    return issues
 
 
 def remap_registry_path(path: str, source_root: str, target_root: str) -> str:
@@ -1020,8 +2053,12 @@ def _is_within(path: str, root: str) -> bool:
 # ---------------------------------------------------------------------------
 def _repo_root_for(path: Path) -> Path:
     resolved = Path(path).resolve()
-    if resolved.name.casefold() == "backups" and resolved.parent.name.casefold() == "smartcad":
-        return resolved.parent.parent
+    for candidate in (resolved, *resolved.parents):
+        if (
+            candidate.name.casefold() == "backups"
+            and candidate.parent.name.casefold() == "smartcad"
+        ):
+            return candidate.parent.parent
     return Path.cwd()
 
 
@@ -1186,6 +2223,7 @@ def _rewrite_text_file(path: Path, remapper: Remapper) -> bool:
     if updated == text:
         return False
     try:
+        _make_writable(path)
         path.write_text(updated, encoding=encoding, newline="")
     except OSError:
         return False
@@ -1206,7 +2244,12 @@ def _decode_text(raw: bytes) -> tuple[str | None, str]:
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
-        return None, ""
+        if b"\x00" in raw:
+            return None, ""
+        try:
+            return raw.decode("cp949"), "cp949"
+        except UnicodeDecodeError:
+            return None, ""
     if "\x00" in text:
         return None, ""
     return text, "utf-8"

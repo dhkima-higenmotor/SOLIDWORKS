@@ -99,9 +99,6 @@ class SmartCadPage:
             command=self.on_restore_smartcad_backup,
         )
         self.btn_smartcad_restore.pack(side="left", padx=(8, 0))
-        ttk.Button(
-            buttons, text="Set as team standard", command=self.on_promote_smartcad_standard
-        ).pack(side="left", padx=(8, 0))
         ttk.Button(buttons, text="Open selected", command=self.on_open_smartcad_backup).pack(
             side="left", padx=(8, 0)
         )
@@ -163,7 +160,7 @@ class SmartCadPage:
             self.lbl_smartcad["registry"].config(text="-")
             self.btn_smartcad_backup.config(state="disabled")
         else:
-            status = "installed" if install_ok else "not installed"
+            status = "installed" if product.installed else "not installed"
             self.lbl_smartcad["product"].config(text=f"{product.name} — {status}")
             self.lbl_smartcad["install"].config(
                 text=str(product.install_dir) if product.install_dir else "not found"
@@ -290,16 +287,43 @@ class SmartCadPage:
             messagebox.showinfo("Nothing to restore", "This backup contains no SmartCAD settings.")
             return
 
-        if not messagebox.askyesno(
-            "Restore SmartCAD settings",
+        for warning in plan.warnings:
+            self.write_log(f"SmartCAD restore warning: {warning}", "warning")
+
+        prompt = (
             f"Restore {item.label}?\n\n{plan.summary()}\n\n"
             "Stored install, user-folder and repository paths are adjusted to this PC.\n"
-            "The current settings are backed up automatically first.\n"
-            "Continue?",
-        ):
+            "PC-specific entries (recent files, dialog positions, printer binaries) are skipped.\n"
+        )
+        if plan.profile_renamed:
+            prompt += (
+                f"Active profile will be renamed to this Windows user: "
+                f"{plan.source_profile} -> {plan.target_profile}.\n"
+            )
+        if plan.fonts_dir is not None:
+            prompt += "Repository TrueType fonts (Add Fonts) will be installed automatically.\n"
+        if not plan.cleanup.empty:
+            preview = plan.cleanup.preview_items(limit=5, base_dir=plan.data_dir)
+            lines = "\n".join(f"  - {entry}" for entry in preview)
+            more = plan.cleanup.total - len(preview)
+            if more > 0:
+                lines += f"\n  - (+{more} more)"
+            prompt += (
+                f"Old/unnecessary SmartCAD leftovers to remove ({plan.cleanup.summary()}):\n"
+                f"{lines}\n"
+            )
+        prompt += "The current settings are backed up automatically first."
+        if plan.warnings:
+            bullet_list = "\n".join(f"- {warning}" for warning in plan.warnings)
+            prompt += f"\n\nWarnings:\n{bullet_list}"
+        prompt += "\n\nContinue?"
+        if not messagebox.askyesno("Restore SmartCAD settings", prompt):
             return
 
-        safety = smartcad.safety_backup(self.layout.root)
+        safety = self.perform(
+            "Backing up current SmartCAD",
+            lambda: smartcad.safety_backup(self.layout.root, product=plan.product),
+        )
         if safety is not None:
             self.write_log(f"Pre-restore SmartCAD backup: {safety.path}", "info")
         else:
@@ -319,54 +343,31 @@ class SmartCadPage:
             self.refresh_smartcad_view()
             return
 
+        if report.font_report is not None:
+            self.write_log(f"SmartCAD fonts: {report.font_report.summary()}", "info")
         for failure in report.failures:
             self.write_log(failure, "error")
+        issues = smartcad.verify_paths(plan)
+        for issue in issues[:10]:
+            self.write_log(f"Missing SmartCAD path ({issue.name}): {issue.path}", "warning")
+        if len(issues) > 10:
+            self.write_log(f"... {len(issues) - 10} more missing SmartCAD path(s)", "warning")
         self.write_log(report.summary(), "success" if report.ok else "warning")
         self.refresh_smartcad_view()
         if report.ok:
-            messagebox.showinfo(
-                "SmartCAD restore complete",
-                f"{report.summary()}.\n\nStart SmartCAD again to use the restored settings.",
-            )
+            note = f"{report.summary()}."
+            if issues:
+                note += (
+                    f"\n\nNote: {len(issues)} path setting(s) point to missing locations "
+                    "(see System Log)."
+                )
+            note += "\n\nStart SmartCAD again to use the restored settings."
+            messagebox.showinfo("SmartCAD restore complete", note)
         else:
             messagebox.showwarning(
                 "SmartCAD restore partly failed",
                 report.summary() + "\n\nSee the System Log for details.",
             )
-
-    def on_promote_smartcad_standard(self) -> None:
-        item = self._selected_smartcad_backup()
-        if item is None:
-            messagebox.showinfo("Select a backup", "Select the backup to promote first.")
-            return
-        if item.is_team_standard:
-            messagebox.showinfo("Team standard", "This backup is already the team standard.")
-            return
-        if not messagebox.askyesno(
-            "Set as team standard",
-            f"Copy this backup to SmartCAD\\backups\\standard?\n\n{item.path}\n\n"
-            "That folder is tracked by git, so commit it afterwards to share the "
-            "standard with the team.\n\nContinue?",
-        ):
-            return
-        try:
-            promoted = self.perform(
-                "Setting SmartCAD team standard",
-                lambda: smartcad.promote_standard(item, self.layout.root),
-            )
-        except Exception as exc:  # noqa: BLE001 - shown to the user
-            self.write_log(f"Set SmartCAD team standard failed: {exc}", "error")
-            messagebox.showerror("Failed", str(exc))
-            return
-        self.write_log(
-            f"SmartCAD team standard updated from {item.path.name} -> {promoted.path}",
-            "success",
-        )
-        self.refresh_smartcad_view()
-        messagebox.showinfo(
-            "SmartCAD team standard updated",
-            f"{promoted.path}\n\nCommit SmartCAD/backups/standard/ to share it with the team.",
-        )
 
     def on_delete_smartcad_backup(self) -> None:
         item = self._selected_smartcad_backup()
@@ -376,8 +377,8 @@ class SmartCadPage:
         if item.is_team_standard:
             messagebox.showwarning(
                 "Team standard",
-                "The team standard (SmartCAD\\backups\\standard) cannot be deleted.\n"
-                "Replace it with another backup instead.",
+                "The team standard (SmartCAD\\backups\\standard) is managed by the project "
+                "administrator and cannot be deleted here.",
             )
             return
         if not messagebox.askyesno("Delete backup", f"Delete this backup?\n\n{item.path}"):

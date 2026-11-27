@@ -118,16 +118,6 @@ def team_standard(repo_root: Path | str) -> Backup | None:
         return None
 
 
-def promote_standard(source: Backup, repo_root: Path | str) -> Backup:
-    """Replace ``backups/standard`` with a copy of ``source`` (team standard)."""
-    destination = standard_path(repo_root)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    if destination.exists():
-        shutil.rmtree(destination)
-    shutil.copytree(source.path, destination)
-    return Backup.load(destination)
-
-
 def _timestamp(moment: datetime | None = None) -> str:
     return (moment or datetime.now()).strftime("%Y%m%d-%H%M%S")
 
