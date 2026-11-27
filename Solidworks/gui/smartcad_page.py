@@ -345,6 +345,17 @@ class SmartCadPage:
 
         if report.font_report is not None:
             self.write_log(f"SmartCAD fonts: {report.font_report.summary()}", "info")
+        if report.admin_cleanup_skipped:
+            for folder in report.admin_cleanup_skipped:
+                self.write_log(
+                    f"Skipped admin-protected leftover folder (requires admin): {folder}",
+                    "info",
+                )
+            self.write_log(
+                f"Optional Admin PowerShell cleanup: "
+                f"{smartcad.admin_cleanup_command(report.admin_cleanup_skipped)}",
+                "info",
+            )
         for failure in report.failures:
             self.write_log(failure, "error")
         issues = smartcad.verify_paths(plan)
@@ -361,8 +372,42 @@ class SmartCadPage:
                     f"\n\nNote: {len(issues)} path setting(s) point to missing locations "
                     "(see System Log)."
                 )
-            note += "\n\nStart SmartCAD again to use the restored settings."
-            messagebox.showinfo("SmartCAD restore complete", note)
+            if report.admin_cleanup_skipped:
+                folder_lines = "\n".join(f"  - {path}" for path in report.admin_cleanup_skipped)
+                note += (
+                    "\n\nOld SmartCAD ProgramData folder(s) require administrator rights "
+                    f"to remove (optional):\n{folder_lines}\n\n"
+                    "Remove them now as administrator (UAC)?"
+                )
+                if messagebox.askyesno("SmartCAD restore complete", note):
+                    removed, errors = self.perform(
+                        "Removing old SmartCAD ProgramData",
+                        lambda: smartcad.clean_admin_directories(
+                            report.admin_cleanup_skipped,
+                            on_log=lambda line: self.write_log(line, "info"),
+                        ),
+                    )
+                    if errors:
+                        for err in errors:
+                            self.write_log(f"SmartCAD admin cleanup: {err}", "warning")
+                        messagebox.showwarning(
+                            "SmartCAD leftover cleanup",
+                            f"Removed {len(removed)} folder(s); {len(errors)} error(s).\n\n"
+                            + "\n".join(errors[:5]),
+                        )
+                    elif removed:
+                        self.write_log(
+                            f"Removed {len(removed)} admin-protected SmartCAD leftover folder(s).",
+                            "success",
+                        )
+                        messagebox.showinfo(
+                            "Cleanup complete",
+                            f"Removed {len(removed)} old SmartCAD ProgramData folder(s).\n\n"
+                            "Start SmartCAD again to use the restored settings.",
+                        )
+            else:
+                note += "\n\nStart SmartCAD again to use the restored settings."
+                messagebox.showinfo("SmartCAD restore complete", note)
         else:
             messagebox.showwarning(
                 "SmartCAD restore partly failed",

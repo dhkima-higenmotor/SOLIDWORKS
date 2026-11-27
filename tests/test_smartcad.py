@@ -1596,3 +1596,147 @@ def test_plan_restore_remaps_subfolders_and_creates_runtime_subdirs(
     assert (target_pd / "AutoSaveDrawing").is_dir()
     assert (target_pd / "PDFImportImagePath").is_dir()
     assert smartcad.verify_paths(plan) == []
+
+
+def test_execute_skips_admin_protected_programdata_leftover_without_failing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source_prod = make_product(tmp_path)
+    created = smartcad.create(
+        tmp_path / "SmartCAD" / "backups",
+        product=source_prod,
+        registry_tree=TREE,
+        repo_root=tmp_path,
+    )
+
+    roaming = tmp_path / "roaming" / "SOFTLOID"
+    local = tmp_path / "local" / "SOFTLOID"
+    pd_user = tmp_path / "ProgramData" / "SOFTLOID" / "alice"
+    target = smartcad.Product(
+        name="SmartCAD 2027 Professional x64",
+        version=2027,
+        edition="Professional x64",
+        data_dir=roaming / "SmartCAD 2027 Professional x64",
+        registry_key=r"Software\SOFTLOID\SmartCAD 2027 Professional x64",
+        local_dir=local / "SmartCAD2027x64",
+        programdata_dir=pd_user / "SmartCAD2027x64",
+    )
+    target.data_dir.mkdir(parents=True)
+    target.local_dir.mkdir(parents=True)
+    (target.programdata_dir / "Print Styles").mkdir(parents=True)
+
+    old_roaming = roaming / "SmartCAD 2026 Professional x64"
+    old_pd = pd_user / "SmartCAD2026x64"
+    old_roaming.mkdir(parents=True)
+    (old_pd / "Print Styles").mkdir(parents=True)
+
+    plan = smartcad.plan_restore(
+        created,
+        target,
+        repo_root=tmp_path,
+        require_installed=False,
+        install_fonts=False,
+        clean_leftovers=True,
+    )
+    assert old_roaming in plan.cleanup.directories
+    assert old_pd in plan.cleanup.directories
+
+    real_rmtree = smartcad.shutil.rmtree
+
+    def fake_rmtree(path, *args, **kwargs):
+        if Path(path) == old_pd:
+            raise PermissionError(13, "Access is denied", str(old_pd / "Print Styles" / "a.lnk"))
+        return real_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(smartcad.shutil, "rmtree", fake_rmtree)
+
+    logs: list[str] = []
+    report = smartcad.execute(
+        plan,
+        on_log=logs.append,
+        registry_enabled=False,
+        check_running=False,
+        require_installed=False,
+        install_fonts=False,
+        clean_leftovers=True,
+    )
+    assert report.ok
+    assert report.failures == []
+    assert report.cleaned_dirs == 1
+    assert report.admin_cleanup_skipped == [old_pd]
+    assert not old_roaming.exists()
+    assert old_pd.exists()
+    assert "1 admin-protected folder(s) skipped" in report.summary()
+    assert any("admin-protected leftover folder" in line for line in logs)
+
+    # PermissionError in user-owned Roaming folder is still reported as a failure.
+    old_roaming.mkdir(parents=True)
+
+    def fail_roaming(path, *args, **kwargs):
+        if Path(path) == old_roaming:
+            raise PermissionError(13, "Locked", str(old_roaming))
+        return fake_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(smartcad.shutil, "rmtree", fail_roaming)
+    report2 = smartcad.execute(
+        plan,
+        registry_enabled=False,
+        check_running=False,
+        require_installed=False,
+        install_fonts=False,
+        clean_leftovers=True,
+    )
+    assert not report2.ok
+    assert any(str(old_roaming) in f for f in report2.failures)
+    assert report2.admin_cleanup_skipped == [old_pd]
+
+
+def test_admin_cleanup_command_and_safe_elevated_cleanup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from Solidworks import organize
+
+    folder = tmp_path / "ProgramData" / "SOFTLOID" / "o'brien" / "SmartCAD2026x64"
+    folder.mkdir(parents=True)
+    cmd = smartcad.admin_cleanup_command([folder])
+    assert "o''brien" in cmd
+    assert "Remove-Item -LiteralPath" in cmd
+
+    # Active installed SmartCAD folder and non-SOFTLOID folder must be rejected.
+    install_2027 = tmp_path / "install_2027"
+    install_2027.mkdir()
+    (install_2027 / "SmartCAD.exe").write_bytes(b"")
+    active_pd = tmp_path / "ProgramData" / "SOFTLOID" / "o'brien" / "SmartCAD2027x64"
+    active_pd.mkdir(parents=True)
+    unsafe_dir = tmp_path / "Windows" / "System32"
+    unsafe_dir.mkdir(parents=True)
+    active_prod = smartcad.Product(
+        name="SmartCAD 2027 Professional x64",
+        version=2027,
+        edition="Professional x64",
+        data_dir=tmp_path / "roaming" / "SmartCAD 2027 Professional x64",
+        registry_key=r"Software\SOFTLOID\SmartCAD 2027 Professional x64",
+        programdata_dir=active_pd,
+        install_dir=install_2027,
+    )
+
+    scripts: list[str] = []
+
+    def fake_run_elevated(script: str, log_path: Path) -> tuple[bool, str]:
+        scripts.append(script)
+        smartcad.shutil.rmtree(folder)
+        return True, f"start\nOK: folder {folder}\ndone\n"
+
+    monkeypatch.setattr(organize, "run_elevated", fake_run_elevated)
+
+    removed, errors = smartcad.clean_admin_directories(
+        [folder, active_pd, unsafe_dir],
+        products=[active_prod],
+    )
+    assert removed == [folder]
+    assert not folder.exists()
+    assert active_pd.exists()
+    assert unsafe_dir.exists()
+    assert len(errors) == 2
+    assert len(scripts) == 1
+    assert "Remove-DirTree" in scripts[0]

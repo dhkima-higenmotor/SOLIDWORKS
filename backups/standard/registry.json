@@ -54172,11 +54172,11 @@
       },
       "SSImgPath": {
        "type": "REG_SZ",
-       "data": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS CAM\\lang\\Korean\\Setup_Sheet_Images\\"
+       "data": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS CAM 2026\\Lang\\Korean\\Setup_Sheet_Images"
       },
       "SSTemplatePath": {
        "type": "REG_SZ",
-       "data": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS CAM\\lang\\Korean\\Setup_Sheet_Templates\\"
+       "data": "C:\\ProgramData\\SolidWorks\\SOLIDWORKS CAM 2026\\Lang\\Korean\\setup_sheet_templates"
       },
       "SSOperationPath": {
        "type": "REG_SZ",

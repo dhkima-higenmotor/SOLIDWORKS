@@ -186,8 +186,8 @@ class FontsPage:
         question += "Existing fonts are never overwritten.\n\nContinue?"
         if plan.elsewhere:
             question += (
-                f"\n\n{len(plan.elsewhere)} font(s) are already provided by Windows and are "
-                "only copied."
+                f"\n\n{len(plan.elsewhere)} font(s) are already provided by Windows and will be "
+                "skipped to avoid font conflicts."
             )
         if not messagebox.askyesno("Add Fonts", question):
             return

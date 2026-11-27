@@ -208,39 +208,55 @@ def read_font_names(path: Path | str) -> tuple[str, str]:
     ``("", "")`` when the file cannot be parsed; callers then fall back to the
     file name.
     """
+    family, style, _is_variable = _read_font_metadata(path)
+    return family, style
+
+
+def is_variable_font(path: Path | str) -> bool:
+    """True when ``path`` is an OpenType/TrueType variable font (contains an ``fvar`` table)."""
+    _family, _style, is_var = _read_font_metadata(path)
+    return is_var
+
+
+def _read_font_metadata(path: Path | str) -> tuple[str, str, bool]:
+    """Read ``(family, style, has_fvar)`` from the font's table directory and ``name`` table."""
     path = Path(path)
     try:
         with path.open("rb") as handle:
             header = handle.read(12)
             if len(header) < 12:
-                return "", ""
+                return "", "", False
             if header[:4] == b"ttcf":
                 if struct.unpack(">I", header[8:12])[0] < 1:
-                    return "", ""
+                    return "", "", False
                 first = struct.unpack(">I", handle.read(4))[0]
                 handle.seek(first)
                 header = handle.read(12)
                 if len(header) < 12:
-                    return "", ""
+                    return "", "", False
             if header[:4] not in _SFNT_TAGS:
-                return "", ""
+                return "", "", False
             table_count = struct.unpack(">H", header[4:6])[0]
             name_record = None
+            has_fvar = False
             for _ in range(table_count):
                 record = handle.read(16)
                 if len(record) < 16:
-                    return "", ""
-                if record[:4] == b"name":
+                    return "", "", False
+                tag = record[:4]
+                if tag == b"name":
                     name_record = record
-                    break
+                elif tag == b"fvar":
+                    has_fvar = True
             if name_record is None:
-                return "", ""
+                return "", "", has_fvar
             offset, length = struct.unpack(">II", name_record[8:16])
             handle.seek(offset)
             table = handle.read(length)
     except OSError:
-        return "", ""
-    return _names_from_table(table)
+        return "", "", False
+    family, style = _names_from_table(table)
+    return family, style, has_fvar
 
 
 def _names_from_table(table: bytes) -> tuple[str, str]:
@@ -332,6 +348,31 @@ def read_registered_fonts() -> dict[str, str]:
     return values
 
 
+def read_system_fonts() -> dict[str, str]:
+    """Values of ``HKLM\\...\\Fonts`` (``{display name: file path}``)."""
+    if sys.platform != "win32":
+        return {}
+    try:
+        import winreg
+    except ImportError:  # pragma: no cover - Windows only
+        return {}
+    values: dict[str, str] = {}
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, WINDOWS_FONTS_KEY) as key:
+            index = 0
+            while True:
+                try:
+                    name, value, _kind = winreg.EnumValue(key, index)
+                except OSError:
+                    break
+                index += 1
+                if isinstance(value, str) and value.strip():
+                    values[name] = value
+    except OSError:
+        pass
+    return values
+
+
 def read_system_font_names() -> set[str]:
     """Value names registered for all users (``HKLM\\...\\Fonts``)."""
     if sys.platform != "win32":
@@ -346,14 +387,55 @@ def read_system_font_names() -> set[str]:
             index = 0
             while True:
                 try:
-                    name, _value, _kind = winreg.EnumValue(key, index)
+                    name, value, _kind = winreg.EnumValue(key, index)
                 except OSError:
                     break
                 index += 1
-                names.add(name)
+                if isinstance(value, str) and value.strip():
+                    names.add(name)
     except OSError:
         pass
     return names
+
+
+def _installed_variable_families(
+    installed_fonts: dict[str, str],
+    candidate_bases: set[str],
+) -> set[str]:
+    """Return normalised family names covered by already-installed variable fonts.
+
+    Installing static font weights (especially OpenType CFF ``.otf``) alongside an
+    already-installed variable TrueType font of the same family (e.g. ``NotoSansKR-VF.ttf``)
+    causes GDI/DirectWrite glyph-ID collisions on Windows.
+    """
+    if not installed_fonts or not candidate_bases:
+        return set()
+    first_tokens = {name.split()[0] for name in candidate_bases if name.split()}
+    families: set[str] = set()
+    for reg_name, raw_value in installed_fonts.items():
+        if not raw_value or not str(raw_value).strip():
+            continue
+        base = normalise_registry_name(reg_name)
+        tokens = base.split()
+        if not tokens or tokens[0] not in first_tokens:
+            continue
+        path = _registered_path(raw_value)
+        if not path.is_file():
+            continue
+        family, _style, is_var = _read_font_metadata(path)
+        if is_var:
+            if family:
+                families.add(" ".join(family.split()).casefold())
+            families.add(base)
+    return families
+
+
+def _covered_by_variable_family(value_name: str, variable_families: set[str]) -> bool:
+    """True when ``value_name`` belongs to a family already supplied by a variable font."""
+    if not variable_families:
+        return False
+    base = normalise_registry_name(value_name)
+    return any(base == fam or base.startswith(fam + " ") for fam in variable_families)
 
 
 # ---------------------------------------------------------------------------
@@ -366,25 +448,38 @@ def build_plan(
     register: bool = True,
     user_fonts: dict[str, str] | None = None,
     system_font_names: set[str] | None = None,
+    system_fonts: dict[str, str] | None = None,
 ) -> FontPlan:
     """Compare the repository fonts with the user font folder.
 
-    ``user_fonts`` / ``system_font_names`` are injectable for tests.
+    ``user_fonts`` / ``system_font_names`` / ``system_fonts`` are injectable for tests.
     """
     source_path = Path(source)
     destination_path = Path(destination) if destination is not None else user_font_dir()
     fonts = scan_fonts(source_path)
     if register:
         registered = read_registered_fonts() if user_fonts is None else dict(user_fonts)
-        system_names = (
-            read_system_font_names() if system_font_names is None else set(system_font_names)
-        )
+        if system_fonts is not None:
+            sys_fonts = dict(system_fonts)
+            system_names = set(sys_fonts)
+        elif system_font_names is not None:
+            sys_fonts = {}
+            system_names = set(system_font_names)
+        else:
+            sys_fonts = read_system_fonts()
+            system_names = set(sys_fonts)
     else:
-        registered, system_names = {}, set()
+        registered, sys_fonts, system_names = {}, {}, set()
 
     existing = _content_index(destination_path, {font.size for font in fonts})
     user_bases = {normalise_registry_name(name) for name in registered}
     system_bases = {normalise_registry_name(name) for name in system_names}
+    candidate_bases = {normalise_registry_name(font.registry_name) for font in fonts}
+    variable_families = (
+        _installed_variable_families({**sys_fonts, **registered}, candidate_bases)
+        if register
+        else set()
+    )
     target_names: dict[str, str] = {}
     for name, value in registered.items():
         target_names.setdefault(_normalise_path(_registered_path(value)), name)
@@ -392,17 +487,23 @@ def build_plan(
     plan = FontPlan(source=source_path, destination=destination_path)
     used_targets: set[str] = set()
     for font in fonts:
-        target = existing.get(font.sha256)
-        copy = target is None
-        if target is None:
-            target = _free_target(destination_path, font.name, used_targets)
-        used_targets.add(_normalise_path(target))
+        existing_file = existing.get(font.sha256)
+        target = (
+            existing_file
+            if existing_file is not None
+            else _free_target(destination_path, font.name, used_targets)
+        )
+        copy = existing_file is None
 
         action = "off"
         if register:
             value_name = font.registry_name
             already_named = target_names.get(_normalise_path(target))
-            if already_named is not None:
+            if _covered_by_variable_family(value_name, variable_families):
+                # Do not install static weights alongside an already-installed variable font.
+                action = "elsewhere"
+                copy = False
+            elif already_named is not None:
                 action = "registered"
             elif value_name in registered:
                 current = _registered_path(registered[value_name])
@@ -410,12 +511,17 @@ def build_plan(
                     action = "registered"
                 elif current.exists():
                     action = "elsewhere"
+                    copy = False
                 else:
                     action = "register"  # repair an entry pointing at a missing file
             elif _name_installed(value_name, user_bases | system_bases):
                 action = "elsewhere"
+                copy = False
             else:
                 action = "register"
+
+        if copy or existing_file is not None:
+            used_targets.add(_normalise_path(target))
 
         plan.statuses.append(
             FontStatus(font=font, target=target, copy=copy, registry_action=action)
@@ -515,7 +621,8 @@ def execute(plan: FontPlan, *, on_log=None) -> FontReport:
                 report.errors.append(f"{status.font.name}: {exc}")
                 continue
             report.copied.append(status)
-            added.append(status.target)
+            if status.registry_action == "off":
+                added.append(status.target)
             log(f"copied {status.font.name} -> {status.target}")
 
         if status.registry_action == "register":

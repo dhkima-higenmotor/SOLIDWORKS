@@ -1251,6 +1251,7 @@ class RestoreReport:
     cleaned_files: int = 0
     cleaned_keys: int = 0
     cleaned_values: int = 0
+    admin_cleanup_skipped: list[Path] = field(default_factory=list)
     font_report: fonts.FontReport | None = None
     failures: list[str] = field(default_factory=list)
 
@@ -1279,6 +1280,8 @@ class RestoreReport:
             if self.cleaned_values:
                 cleaned_parts.append(f"{self.cleaned_values} registry value(s)")
             text += f", cleaned {' / '.join(cleaned_parts)}"
+        if self.admin_cleanup_skipped:
+            text += f", {len(self.admin_cleanup_skipped)} admin-protected folder(s) skipped"
         if self.font_report is not None:
             added = len(self.font_report.copied)
             registered = len(self.font_report.registered)
@@ -2109,6 +2112,115 @@ def _remove_readonly_onexc(func, path: str, exc: BaseException) -> None:
     raise exc
 
 
+def _is_programdata_cleanup_dir(stale_dir: Path, plan: RestorePlan) -> bool:
+    """True when ``stale_dir`` sits under ProgramData (where old folders may be admin-owned)."""
+    norm = _normalise_path(stale_dir)
+    pd_roots: list[Path] = [programdata_root()]
+    if plan.product.programdata_dir is not None:
+        pd_parent = plan.product.programdata_dir.parent
+        user_parents = {_normalise_path(plan.product.data_dir.parent)}
+        if plan.product.local_dir is not None:
+            user_parents.add(_normalise_path(plan.product.local_dir.parent))
+        if _normalise_path(pd_parent) not in user_parents:
+            pd_roots.append(pd_parent)
+    for root in pd_roots:
+        root_norm = _normalise_path(root)
+        if norm == root_norm or norm.startswith(root_norm + os.sep):
+            return True
+    return False
+
+
+def admin_cleanup_command(directories: list[Path]) -> str:
+    """Return a PowerShell command to remove admin-protected leftover folders."""
+    commands: list[str] = []
+    for folder in directories:
+        quoted = "'" + str(folder).replace("'", "''") + "'"
+        commands.append(f"Remove-Item -LiteralPath {quoted} -Recurse -Force")
+    return "; ".join(commands)
+
+
+def _is_safe_admin_cleanup_dir(folder: Path, protected_dirs: set[str]) -> bool:
+    """Only allow elevated deletion of uninstalled ``SOFTLOID\\...\\SmartCAD*`` folders."""
+    name = folder.name.casefold()
+    if not name.startswith("smartcad"):
+        return False
+    parent = folder.parent
+    in_softloid = (
+        parent.name.casefold() == "softloid" or parent.parent.name.casefold() == "softloid"
+    )
+    if not in_softloid:
+        return False
+    return _normalise_path(folder) not in protected_dirs
+
+
+def clean_admin_directories(
+    directories: list[Path],
+    *,
+    products: list[Product] | None = None,
+    on_log=None,
+) -> tuple[list[Path], list[str]]:
+    """Remove admin-protected SmartCAD leftover folders via one elevated PowerShell run."""
+    import tempfile
+
+    from Solidworks import organize
+
+    log = on_log or (lambda _line: None)
+    all_products = detect_products() if products is None else list(products)
+    protected: set[str] = set()
+    for item in all_products:
+        if not item.installed:
+            continue
+        for folder in (item.data_dir, item.local_dir, item.programdata_dir, item.install_dir):
+            if folder is not None:
+                protected.add(_normalise_path(folder))
+
+    targets: list[Path] = []
+    errors: list[str] = []
+    for folder in directories:
+        path = Path(folder)
+        if not _is_safe_admin_cleanup_dir(path, protected):
+            errors.append(f"skipped unsafe or active folder: {path}")
+            continue
+        if path.exists():
+            targets.append(path)
+
+    if not targets:
+        return [], errors
+
+    with tempfile.TemporaryDirectory(prefix="swconfig-smartcad-clean-") as temp_dir:
+        log_path = Path(temp_dir) / "cleanup.log"
+        lines = [
+            "$ErrorActionPreference = 'Continue'",
+            f"$log = {organize.ps_quote(str(log_path))}",
+            "Set-Content -LiteralPath $log -Value 'start' -Encoding UTF8",
+            organize._PS_HELPERS,
+        ]
+        for target in targets:
+            lines.append(f"Remove-DirTree {organize.ps_quote(str(target))}")
+        lines.append("Step 'done'")
+        ok, output = organize.run_elevated("\n".join(lines) + "\n", log_path)
+
+    if output:
+        for line in output.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("OK: "):
+                log(f"cleaned (admin) {stripped[4:]}")
+            elif stripped.startswith("ERR: "):
+                detail = stripped[5:]
+                errors.append(detail)
+                log(f"admin cleanup failed: {detail}")
+    elif not ok:
+        errors.append("Administrator cleanup was cancelled or failed to run.")
+
+    removed: list[Path] = []
+    for target in targets:
+        if not target.exists():
+            removed.append(target)
+        elif not any(str(target).casefold() in err.casefold() for err in errors):
+            errors.append(f"{target}: folder still exists after administrator cleanup")
+    return removed, errors
+
+
 def execute(
     plan: RestorePlan,
     *,
@@ -2145,6 +2257,16 @@ def execute(
             try:
                 if stale_dir.exists():
                     shutil.rmtree(stale_dir, onexc=_remove_readonly_onexc)
+            except PermissionError as exc:
+                if _is_programdata_cleanup_dir(stale_dir, plan):
+                    report.admin_cleanup_skipped.append(stale_dir)
+                    log(
+                        f"skipped admin-protected leftover folder (requires administrator): "
+                        f"{stale_dir}"
+                    )
+                    continue
+                report.failures.append(f"cleanup {stale_dir}: {exc}")
+                continue
             except OSError as exc:
                 report.failures.append(f"cleanup {stale_dir}: {exc}")
                 continue

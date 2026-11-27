@@ -1,5 +1,5 @@
 {
-  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64",
+  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64",
   "values": {
     "installed": {
       "type": "REG_DWORD",
@@ -16,7 +16,7 @@
   },
   "keys": {
     "MessageBoxes": {
-      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\MessageBoxes",
+      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\MessageBoxes",
       "values": {
         "307": {
           "type": "REG_SZ",
@@ -26,33 +26,33 @@
       "keys": {}
     },
     "Profiles": {
-      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles",
+      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles",
       "values": {
         "": {
           "type": "REG_SZ",
-          "data": "dhkma"
+          "data": "dhkima"
         },
         "KOR": {
           "type": "REG_SZ",
-          "data": "dhkma"
+          "data": "dhkima"
         }
       },
       "keys": {
         "Default": {
-          "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default",
+          "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default",
           "values": {},
           "keys": {
             "Addins": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Addins",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Addins",
               "values": {},
               "keys": {}
             },
             "Config": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config",
               "values": {
                 "HELPPREFIX": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\lang\\KOR\\Help\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\lang\\KOR\\Help\\"
                 },
                 "CMDLNTEXT": {
                   "type": "REG_SZ",
@@ -93,6 +93,34 @@
                 "OSMODE": {
                   "type": "REG_DWORD",
                   "data": 4133
+                },
+                "BDEPENDENCYHIGHLIGHT": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "BGRIPOBJCOLOR": {
+                  "type": "REG_DWORD",
+                  "data": 3271557261
+                },
+                "BGRIPOBJSIZE": {
+                  "type": "REG_DWORD",
+                  "data": 8
+                },
+                "BPARAMETERCOLOR": {
+                  "type": "REG_DWORD",
+                  "data": 3271557290
+                },
+                "BPARAMETERFONT": {
+                  "type": "REG_SZ",
+                  "data": "simplex.shx"
+                },
+                "BPARAMETERSIZE": {
+                  "type": "REG_DWORD",
+                  "data": 12
+                },
+                "BPTEXTHORIZONTAL": {
+                  "type": "REG_DWORD",
+                  "data": 1
                 },
                 "PICKFIRST": {
                   "type": "REG_DWORD",
@@ -156,7 +184,7 @@
                 },
                 "LOCALROOTPREFIX": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Local\\SOFTLOID\\SmartCAD2026x64\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Local\\SOFTLOID\\SmartCAD2027x64\\"
                 },
                 "LOGFILEMODE": {
                   "type": "REG_DWORD",
@@ -242,10 +270,6 @@
                   "type": "REG_DWORD",
                   "data": 1
                 },
-                "OPENPARTIAL": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
                 "DGNIMPORTMAX": {
                   "type": "REG_BINARY",
                   "data": "AAAAANASY0E="
@@ -294,6 +318,10 @@
                   "type": "REG_BINARY",
                   "data": "AAAAAAAAAAA="
                 },
+                "REVCLOUDCREATEMODE": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
                 "LTGAPSELECTION": {
                   "type": "REG_DWORD",
                   "data": 1
@@ -321,10 +349,6 @@
                 "R12SaveAccuracy": {
                   "type": "REG_DWORD",
                   "data": 8
-                },
-                "AcisSaveAsMode": {
-                  "type": "REG_DWORD",
-                  "data": 0
                 },
                 "DXFTEXTADJUSTALIGNMENT": {
                   "type": "REG_DWORD",
@@ -356,7 +380,15 @@
                 },
                 "SRCHPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Print Styles\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Spelling\\;D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\UserProfile\\Linetypes\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Print Styles\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Spelling\\;D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\UserProfile\\Linetypes\\"
+                },
+                "DOTNETENABLED": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "AECOBJECTS": {
+                  "type": "REG_DWORD",
+                  "data": 0
                 },
                 "THREADSMONITOR": {
                   "type": "REG_DWORD",
@@ -406,13 +438,13 @@
                   "type": "REG_DWORD",
                   "data": 1
                 },
-                "CURTHEMENAME": {
-                  "type": "REG_SZ",
-                  "data": "Dark"
-                },
                 "GEOMAPESRIKEY": {
                   "type": "REG_SZ",
                   "data": ""
+                },
+                "CURTHEMENAME": {
+                  "type": "REG_SZ",
+                  "data": "Dark"
                 },
                 "GEOMAPSERVERESRI": {
                   "type": "REG_DWORD",
@@ -422,10 +454,6 @@
                   "type": "REG_SZ",
                   "data": ""
                 },
-                "COLORTHEMEOPTIONS": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
                 "GEOMAPBINGKEY": {
                   "type": "REG_SZ",
                   "data": ""
@@ -433,6 +461,14 @@
                 "GEOMAPSERVERAZURE": {
                   "type": "REG_DWORD",
                   "data": 1
+                },
+                "COLORTHEMEOPTIONS": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "CAPTIONCOLORM": {
+                  "type": "REG_DWORD",
+                  "data": 0
                 },
                 "_SOURCEREVISION": {
                   "type": "REG_SZ",
@@ -449,6 +485,10 @@
                 "ICADVER": {
                   "type": "REG_SZ",
                   "data": "14.22"
+                },
+                "CONFIGURATIONNAME": {
+                  "type": "REG_SZ",
+                  "data": "Professional"
                 },
                 "_VENDORNAME": {
                   "type": "REG_SZ",
@@ -474,15 +514,19 @@
                   "type": "REG_SZ",
                   "data": "14.1.519.0"
                 },
-                "CAPTIONCOLORM": {
+                "BKGCOLOR": {
                   "type": "REG_DWORD",
-                  "data": 0
+                  "data": 3256952880
                 },
-                "CMDHISTORYBKGCOLOR": {
+                "GRIDCOLORMAJOR": {
                   "type": "REG_DWORD",
-                  "data": 3257872175
+                  "data": 3258268493
                 },
-                "CMDLINEBKGCOLOR": {
+                "GRIDCOLORMINOR": {
+                  "type": "REG_DWORD",
+                  "data": 3257478971
+                },
+                "CMDLINEKEYWORDBKGCOLOR": {
                   "type": "REG_DWORD",
                   "data": 3257872175
                 },
@@ -490,7 +534,7 @@
                   "type": "REG_DWORD",
                   "data": 3270241259
                 },
-                "CMDLINEKEYWORDBKGCOLOR": {
+                "CMDLINEBKGCOLOR": {
                   "type": "REG_DWORD",
                   "data": 3257872175
                 },
@@ -506,25 +550,9 @@
                   "type": "REG_DWORD",
                   "data": 3270241259
                 },
-                "BKGCOLOR": {
+                "CMDHISTORYBKGCOLOR": {
                   "type": "REG_DWORD",
-                  "data": 3256952880
-                },
-                "GRIDCOLORMAJOR": {
-                  "type": "REG_DWORD",
-                  "data": 3258268493
-                },
-                "GRIDCOLORMINOR": {
-                  "type": "REG_DWORD",
-                  "data": 3257478971
-                },
-                "PSPACEBKGCOLOR": {
-                  "type": "REG_DWORD",
-                  "data": 3266162349
-                },
-                "PSICONCOLOR": {
-                  "type": "REG_DWORD",
-                  "data": 3254796287
+                  "data": 3257872175
                 },
                 "FLATUI": {
                   "type": "REG_DWORD",
@@ -536,7 +564,7 @@
                 },
                 "CUIPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Default.CUI"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Default.CUI"
                 },
                 "CUILOADSTATE": {
                   "type": "REG_DWORD",
@@ -708,7 +736,7 @@
                 },
                 "XLOADPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "ACTRECPATH": {
                   "type": "REG_SZ",
@@ -716,7 +744,7 @@
                 },
                 "COLORBOOKPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Color\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Color\\"
                 },
                 "DRAWINGPATH": {
                   "type": "REG_SZ",
@@ -724,19 +752,19 @@
                 },
                 "FONTPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Fonts\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Fonts\\"
                 },
                 "HATCHPAT": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\"
                 },
                 "MENUPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "CUSTOMIZATIONPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "BLOCKSPATH": {
                   "type": "REG_SZ",
@@ -744,47 +772,47 @@
                 },
                 "PRINTSTYLEPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Print Styles\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Print Styles\\"
                 },
                 "DCTMAINPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Spelling\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Spelling\\"
                 },
                 "TEMPLATESPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\"
                 },
                 "SHEETSETPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\"
                 },
                 "DWTSHEETSETPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\SheetSets\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\SheetSets\\"
                 },
                 "SAVEFILEPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\AutoSaveDrawing\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\AutoSaveDrawing\\"
                 },
                 "PRINTERCONFIGDIR": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Printers\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Printers\\"
                 },
                 "SRCHPATHEXT": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Print Styles\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Spelling\\;D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\UserProfile\\Linetypes\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Print Styles\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Spelling\\;D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\UserProfile\\Linetypes\\"
                 },
                 "TEXLIBPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Textures\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Textures\\"
                 },
                 "LOGFILEPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\"
                 },
                 "TOOLPALETTESPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "FILEDLGPLACES": {
                   "type": "REG_SZ",
@@ -792,11 +820,11 @@
                 },
                 "PDFIMAGEPATH_SL": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\PDFImportImagePath\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\PDFImportImagePath\\"
                 },
                 "LINETYPESPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\UserProfile\\Linetypes\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\UserProfile\\Linetypes\\"
                 },
                 "REMEMBERFOLDERS": {
                   "type": "REG_DWORD",
@@ -882,17 +910,13 @@
                   "type": "REG_DWORD",
                   "data": 192937979
                 },
-                "DOTNETENABLED": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
                 "MYDOCUMENTSPREFIX": {
                   "type": "REG_SZ",
                   "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\"
                 },
                 "ROAMABLEROOTPREFIX": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "XCRASHREPORT": {
                   "type": "REG_DWORD",
@@ -906,10 +930,6 @@
                   "type": "REG_SZ",
                   "data": "SmartCAD.LOG"
                 },
-                "CACHEFILES": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
                 "FILETYPEASSOC": {
                   "type": "REG_DWORD",
                   "data": 0
@@ -921,6 +941,14 @@
                 "TOOLPALETTESDEFAULTFILENAME": {
                   "type": "REG_SZ",
                   "data": "IcTpDefaultCatalog.atc"
+                },
+                "USESYSTHEME": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "CACHEFILES": {
+                  "type": "REG_DWORD",
+                  "data": 1
                 },
                 "TPSTATE": {
                   "type": "REG_DWORD",
@@ -938,17 +966,9 @@
                   "type": "REG_DWORD",
                   "data": 0
                 },
-                "NEWLISP": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
-                "QAFLAGS2": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
                 "FONTMAP": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\SmartCAD.fmp"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\SmartCAD.fmp"
                 },
                 "RIBBONMINIMIZED": {
                   "type": "REG_DWORD",
@@ -994,13 +1014,13 @@
                   "type": "REG_DWORD",
                   "data": 0
                 },
-                "AUTOSNAP": {
-                  "type": "REG_DWORD",
-                  "data": 63
-                },
                 "WNDLTEXT": {
                   "type": "REG_DWORD",
                   "data": 0
+                },
+                "AUTOSNAP": {
+                  "type": "REG_DWORD",
+                  "data": 63
                 },
                 "SNAPUIDISPLAY": {
                   "type": "REG_DWORD",
@@ -1038,10 +1058,6 @@
                   "type": "REG_DWORD",
                   "data": 1
                 },
-                "AECOBJECTS": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
                 "RECOVERONOPEN": {
                   "type": "REG_DWORD",
                   "data": 0
@@ -1061,6 +1077,10 @@
                 "LOGFONTSERVICE": {
                   "type": "REG_DWORD",
                   "data": 0
+                },
+                "PROXYNOTICE": {
+                  "type": "REG_DWORD",
+                  "data": 1
                 },
                 "BLOCKCACHE": {
                   "type": "REG_DWORD",
@@ -1205,6 +1225,10 @@
                 "GSDEVICETOPMARGIN": {
                   "type": "REG_DWORD",
                   "data": 0
+                },
+                "GSLINEWEIGHTOPTIMIZATION": {
+                  "type": "REG_DWORD",
+                  "data": 1
                 },
                 "GSHIGHLIGHTCOLOR": {
                   "type": "REG_DWORD",
@@ -1486,14 +1510,6 @@
                   "type": "REG_DWORD",
                   "data": 0
                 },
-                "TEMPOVERRIDES": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
-                "HIDEFLOATTB": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
                 "DYNOPTIONLIST": {
                   "type": "REG_DWORD",
                   "data": 1
@@ -1502,13 +1518,97 @@
                   "type": "REG_DWORD",
                   "data": 1
                 },
+                "SELECTIONCYCLING": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
                 "ROLLOVERTIPS": {
                   "type": "REG_DWORD",
                   "data": 0
                 },
-                "SELECTIONCYCLING": {
+                "RTDISPLAYFLAGS": {
+                  "type": "REG_DWORD",
+                  "data": 51
+                },
+                "ZOOMDETAIL": {
                   "type": "REG_DWORD",
                   "data": 0
+                },
+                "ZOOMFACTOR": {
+                  "type": "REG_DWORD",
+                  "data": 60
+                },
+                "ZOOMWHEEL": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "RTDISPLAY": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "AUTOMATICPUB": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "AUTOSAVERETAIN": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "HIDEFLOATTB": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "WSAUTOSAVE": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "CUSTOMIZEDLGTYPE": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "CUISAVESTATE": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "ICADEXITTIMEOUT": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "ProgeBars": {
+                  "type": "REG_BINARY",
+                  "data": "BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAD6AAAAywMAAAEAAAAtAQAAAAAAAAAA8D8AAAAA//////////8AAAAAAS0BAAABZAAAAGQAAAACAAAAAgAAAPoAAADLAwAAAAAAAAAA8D//////AAAAAP//////////AAAAAEMBAAABZAAAAGQAAAAAAAAAQQEAAAFkAAAAZAAAAAAAAAAAAAAALAEAAAFkAAAAZAAAAAAAAABCAQAAAWQAAABkAAAAAAAAAA=="
+                },
+                "ERRMSGLEVEL": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "OPENPARTIAL": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "AcisSaveAsMode": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "PSPACEBKGCOLOR": {
+                  "type": "REG_DWORD",
+                  "data": 3266162349
+                },
+                "PSICONCOLOR": {
+                  "type": "REG_DWORD",
+                  "data": 3254796287
+                },
+                "NEWLISP": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                },
+                "QAFLAGS2": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "TEMPOVERRIDES": {
+                  "type": "REG_DWORD",
+                  "data": 1
                 },
                 "APBOX": {
                   "type": "REG_DWORD",
@@ -1538,19 +1638,11 @@
                   "type": "REG_DWORD",
                   "data": 11
                 },
-                "ZOOMWHEEL": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
                 "PSPACEPAPER": {
                   "type": "REG_DWORD",
                   "data": 1
                 },
                 "COLORTHEME": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
-                "ZOOMDETAIL": {
                   "type": "REG_DWORD",
                   "data": 0
                 },
@@ -1575,18 +1667,6 @@
                   "data": 4
                 },
                 "ICADWATCHDOGTIMEOUT": {
-                  "type": "REG_DWORD",
-                  "data": 0
-                },
-                "WSAUTOSAVE": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
-                "CUSTOMIZEDLGTYPE": {
-                  "type": "REG_DWORD",
-                  "data": 1
-                },
-                "CUISAVESTATE": {
                   "type": "REG_DWORD",
                   "data": 0
                 },
@@ -1698,10 +1778,6 @@
                   "type": "REG_DWORD",
                   "data": 0
                 },
-                "ProgeBars": {
-                  "type": "REG_BINARY",
-                  "data": "BQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAD6AAAAywMAAAEAAAAtAQAAAAAAAAAA8D8AAAAA//////////8AAAAAAS0BAAABZAAAAGQAAAACAAAAAgAAAPoAAADLAwAAAAAAAAAA8D//////AAAAAP//////////AAAAAEMBAAABZAAAAGQAAAAAAAAAQQEAAAFkAAAAZAAAAAAAAAAAAAAALAEAAAFkAAAAZAAAAAAAAABCAQAAAWQAAABkAAAAAAAAAA=="
-                },
                 "ACTIVATEONMOUSEOVER": {
                   "type": "REG_DWORD",
                   "data": 0
@@ -1709,12 +1785,12 @@
               },
               "keys": {
                 "bim": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\bim",
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\bim",
                   "values": {},
                   "keys": {}
                 },
                 "plot": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\plot",
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\plot",
                   "values": {
                     "Version": {
                       "type": "REG_SZ",
@@ -2838,11 +2914,11 @@
                     },
                     "PrinterSettingsPublic": {
                       "type": "REG_BINARY",
-                      "data": "TQBpAGMAcgBvAHMAbwBmAHQAIABQAHIAaQBuAHQAIAB0AG8AIABQAEQARgAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAwbcAFAUAy8BAAEACQCaCzQIZAABAA8AWAICAAEAWAIDAAEAQQA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAgAAAAEAAAD/////R0lTNAAAAAAAAAAAAAAAAA=="
+                      "data": "UwBhAG0AcwB1AG4AZwAgAE0AMgA2ADIAeAAgADIAOAAyAHgAIABTAGUAcgBpAGUAcwAAAAAAAAAAAAAAAAAAAAEEAATcACQnD9eBAQEACQCaCzQIZAABAAcAWAIAAAEAAAADAAEAQQA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
                     },
                     "PrinterSettingsPrivate": {
                       "type": "REG_BINARY",
-                      "data": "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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+                      "data": "U0VDRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAQAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAtAAAAQQByAGkAYQBsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAgICAAAAAkAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFUAbgB0AGkAdABsAGUAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAOgAwADoAMAA6ADAAOgAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgCAAAyADIAMgAyADIAMgAyADIAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAFkAGQAAQBkAABkAABkAABkAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAEAAAAAAAAAAAEBAQEAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAACQAABwAAAAkAAAcAAAAJAAAAAAcANAiaCzQImgsAAAAAAAAAAAAAAAUGBAA0CJoLAQADAAAANAiaC6kmI30AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYCAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAABBAHIAaQBhAGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCACMjIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                     },
                     "PlotStampData": {
                       "type": "REG_BINARY",
@@ -2859,69 +2935,117 @@
                     "DefaultPrinterName": {
                       "type": "REG_SZ",
                       "data": "Microsoft Print to PDF"
+                    },
+                    "PrevModelPlotSet": {
+                      "type": "REG_BINARY",
+                      "data": ""
+                    },
+                    "PrevLayoutPlotSet": {
+                      "type": "REG_BINARY",
+                      "data": ""
+                    },
+                    "SaveChangeToLayout": {
+                      "type": "REG_SZ",
+                      "data": "0"
                     }
                   },
                   "keys": {}
                 },
                 "publish": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\publish",
-                  "values": {},
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\publish",
+                  "values": {
+                    "PublishTo": {
+                      "type": "REG_DWORD",
+                      "data": 0
+                    }
+                  },
                   "keys": {
                     "pdf": {
-                      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\publish\\pdf",
+                      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\publish\\pdf",
                       "values": {},
                       "keys": {}
                     }
                   }
                 },
                 "Settings": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\Settings",
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\Settings",
                   "values": {},
                   "keys": {
                     "Dialogs": {
-                      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\Settings\\Dialogs",
+                      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\Settings\\Dialogs",
                       "values": {},
                       "keys": {
                         "write_block_dialog": {
-                          "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\Config\\Settings\\Dialogs\\write_block_dialog",
+                          "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\Settings\\Dialogs\\write_block_dialog",
                           "values": {},
                           "keys": {}
                         }
                       }
                     }
                   }
+                },
+                "SysvarMonitor": {
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\Config\\SysvarMonitor",
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "748"
+                    },
+                    "*AECOBJECTS": {
+                      "type": "REG_SZ",
+                      "data": "0"
+                    },
+                    "SELECTIONPREVIEW": {
+                      "type": "REG_SZ",
+                      "data": "0"
+                    },
+                    "FILEDIA": {
+                      "type": "REG_SZ",
+                      "data": "1"
+                    },
+                    "*VBAENABLED": {
+                      "type": "REG_SZ",
+                      "data": "0"
+                    }
+                  },
+                  "keys": {}
                 }
               }
             },
             "CuiBackup": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\CuiBackup",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\CuiBackup",
               "values": {
                 "Annual": {
                   "type": "REG_QWORD",
-                  "data": 17807292119393100
+                  "data": 17957613892240197
                 },
                 "Monthly": {
                   "type": "REG_QWORD",
-                  "data": 17807292120241138
+                  "data": 17957613893071275
                 },
                 "Weekly": {
                   "type": "REG_QWORD",
-                  "data": 17821032256694201
+                  "data": 17957613893951304
                 },
                 "Daily": {
                   "type": "REG_QWORD",
-                  "data": 17821032257588394
+                  "data": 17957613894796581
                 }
               },
               "keys": {}
             },
             "DefaultPublishTo": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\DefaultPublishTo",
-              "values": {},
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\DefaultPublishTo",
+              "values": {
+                "DefaultPublishTo": {
+                  "type": "REG_DWORD",
+                  "data": 1
+                }
+              },
               "keys": {}
             },
             "StatusBar": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\Default\\StatusBar",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\Default\\StatusBar",
               "values": {
                 "Coordinates": {
                   "type": "REG_SZ",
@@ -3072,8 +3196,8 @@
             }
           }
         },
-        "dhkma": {
-          "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma",
+        "dhkima": {
+          "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima",
           "values": {
             "": {
               "type": "REG_SZ",
@@ -3089,13 +3213,8 @@
             }
           },
           "keys": {
-            "Addins": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Addins",
-              "values": {},
-              "keys": {}
-            },
             "Config": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima\\Config",
               "values": {
                 "STATBARSTYLE": {
                   "type": "REG_DWORD",
@@ -3224,10 +3343,6 @@
                 "FONTCONTROLPREVIEW": {
                   "type": "REG_DWORD",
                   "data": 1
-                },
-                "PINNEDRECENTFILES": {
-                  "type": "REG_SZ",
-                  "data": ""
                 },
                 "SURFACEAUTOTRIM": {
                   "type": "REG_DWORD",
@@ -3959,15 +4074,15 @@
                 },
                 "LOGFILEPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\"
                 },
                 "SRCHPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Print Styles\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Spelling\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\UserProfile\\Linetypes\\;D:\\github\\SOLIDWORKS\\templates\\;D:\\;D:\\github\\SOLIDWORKS\\Fonts_AutoCAD\\;D:\\github\\SOLIDWORKS\\Fonts_TrueType\\;C:\\ProgramData\\SOFTLOID\\dhkima\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Print Styles\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Spelling\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\UserProfile\\Linetypes\\;D:\\github\\SOLIDWORKS\\templates\\;D:\\;D:\\github\\SOLIDWORKS\\Fonts_AutoCAD\\;D:\\github\\SOLIDWORKS\\Fonts_TrueType\\;C:\\ProgramData\\SOFTLOID\\dhkima\\"
                 },
                 "SRCHPATHEXT": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Print Styles\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Spelling\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\UserProfile\\Linetypes\\;D:\\github\\SOLIDWORKS\\templates\\;D:\\;D:\\github\\SOLIDWORKS\\Fonts_AutoCAD\\;D:\\github\\SOLIDWORKS\\Fonts_TrueType\\;C:\\ProgramData\\SOFTLOID\\dhkima\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\Users\\dhkima\\Documents\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Color\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Fonts\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\lang\\KOR\\Help\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\ISO\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Print Styles\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Spelling\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\AutoSaveDrawing\\;C:\\Users\\dhkima\\AppData\\Local\\Temp\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Printers\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Textures\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\;C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\PDFImportImagePath\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\UserProfile\\Linetypes\\;D:\\github\\SOLIDWORKS\\templates\\;D:\\;D:\\github\\SOLIDWORKS\\Fonts_AutoCAD\\;D:\\github\\SOLIDWORKS\\Fonts_TrueType\\;C:\\ProgramData\\SOFTLOID\\dhkima\\"
                 },
                 "AECOBJECTS": {
                   "type": "REG_DWORD",
@@ -4011,15 +4126,15 @@
                 },
                 "COLORBOOKPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Color\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Color\\"
                 },
                 "CUSTOMIZATIONPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "DCTMAINPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Spelling\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Spelling\\"
                 },
                 "DRAWINGPATH": {
                   "type": "REG_SZ",
@@ -4027,7 +4142,7 @@
                 },
                 "FONTPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Fonts\\;D:\\github\\SOLIDWORKS\\Fonts_AutoCAD\\;D:\\github\\SOLIDWORKS\\Fonts_TrueType\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Fonts\\;D:\\github\\SOLIDWORKS\\Fonts_AutoCAD\\;D:\\github\\SOLIDWORKS\\Fonts_TrueType\\"
                 },
                 "FILEDLGPLACES": {
                   "type": "REG_SZ",
@@ -4035,11 +4150,11 @@
                 },
                 "HATCHPAT": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\Patterns\\ISO\\;C:\\Users\\dhkima\\Documents\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\;C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\Patterns\\ISO\\;C:\\Users\\dhkima\\Documents\\"
                 },
                 "HELPPREFIX": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\lang\\KOR\\Help\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\lang\\KOR\\Help\\"
                 },
                 "LISPPATH": {
                   "type": "REG_SZ",
@@ -4047,31 +4162,31 @@
                 },
                 "LINETYPESPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\UserProfile\\Linetypes\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\UserProfile\\Linetypes\\"
                 },
                 "MENUPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "PRINTSTYLEPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Print Styles\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Print Styles\\"
                 },
                 "PRINTERCONFIGDIR": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Printers\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Printers\\"
                 },
                 "TEMPLATESPATH": {
                   "type": "REG_SZ",
-                  "data": "D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\"
+                  "data": "D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\"
                 },
                 "SHEETSETPATH": {
                   "type": "REG_SZ",
-                  "data": "D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\"
+                  "data": "D:\\github\\SOLIDWORKS\\templates\\;C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\"
                 },
                 "DWTSHEETSETPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\Templates\\SheetSets\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\Templates\\SheetSets\\"
                 },
                 "TEMPPREFIX": {
                   "type": "REG_SZ",
@@ -4079,7 +4194,7 @@
                 },
                 "TEXLIBPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\Textures\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\Textures\\"
                 },
                 "ProgeBars": {
                   "type": "REG_BINARY",
@@ -4091,7 +4206,7 @@
                 },
                 "TOOLPALETTESPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "FONTALT": {
                   "type": "REG_SZ",
@@ -4099,19 +4214,19 @@
                 },
                 "LOCALROOTPREFIX": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Local\\SOFTLOID\\SmartCAD2026x64\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Local\\SOFTLOID\\SmartCAD2027x64\\"
                 },
                 "PDFIMAGEPATH_SL": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\PDFImportImagePath\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\PDFImportImagePath\\"
                 },
                 "XLOADPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "SAVEFILEPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2026x64\\AutoSaveDrawing\\"
+                  "data": "C:\\ProgramData\\SOFTLOID\\dhkima\\SmartCAD2027x64\\AutoSaveDrawing\\"
                 },
                 "GRIPCOLOR": {
                   "type": "REG_DWORD",
@@ -4201,13 +4316,9 @@
                   "type": "REG_DWORD",
                   "data": 1
                 },
-                "_LASTUSEDPATH": {
-                  "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\Downloads\\20261123_다이나모설계안\\"
-                },
                 "CUIPATH": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\dhkma.CUI"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\dhkima.CUI"
                 },
                 "CUILOADSTATE": {
                   "type": "REG_DWORD",
@@ -4415,7 +4526,7 @@
                 },
                 "ROAMABLEROOTPREFIX": {
                   "type": "REG_SZ",
-                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2026 Professional x64\\"
+                  "data": "C:\\Users\\dhkima\\AppData\\Roaming\\SOFTLOID\\SmartCAD 2027 Professional x64\\"
                 },
                 "CRASHFLAGMODE": {
                   "type": "REG_DWORD",
@@ -4443,7 +4554,7 @@
                 },
                 "FONTMAP": {
                   "type": "REG_SZ",
-                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2026 Professional x64\\SmartCAD.fmp"
+                  "data": "C:\\Program Files\\SOFTLOID\\SmartCAD 2027 Professional x64\\SmartCAD.fmp"
                 },
                 "BASEFILE": {
                   "type": "REG_SZ",
@@ -6175,13 +6286,8 @@
                 }
               },
               "keys": {
-                "bim": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\bim",
-                  "values": {},
-                  "keys": {}
-                },
                 "plot": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\plot",
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima\\Config\\plot",
                   "values": {
                     "Version": {
                       "type": "REG_SZ",
@@ -7303,14 +7409,6 @@
                       "type": "REG_SZ",
                       "data": "Microsoft Print to PDF"
                     },
-                    "PrinterSettingsPublic": {
-                      "type": "REG_BINARY",
-                      "data": "TQBpAGMAcgBvAHMAbwBmAHQAIABQAHIAaQBuAHQAIAB0AG8AIABQAEQARgAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAwbcAFgUAy0AAAEACQCaCzQIZAABAA8AWAICAAEAWAIDAAEAQQA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAgAAAAEAAAD/////R0lTNAAAAAAAAAAAAAAAAA=="
-                    },
-                    "PrinterSettingsPrivate": {
-                      "type": "REG_BINARY",
-                      "data": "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"
-                    },
                     "PlotStampData": {
                       "type": "REG_BINARY",
                       "data": "AAAAAAAAAAAAAAAAAH8AAFK4HoXrUQRAUrgehetRBEAAAAAAAAAAAFK4HoXrURRAAAAAAAEAAAAAAAAAAAAAAA=="
@@ -7343,58 +7441,17 @@
                   "keys": {}
                 },
                 "publish": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\publish",
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima\\Config\\publish",
                   "values": {
                     "PublishTo": {
                       "type": "REG_DWORD",
                       "data": 0
                     }
                   },
-                  "keys": {
-                    "pdf": {
-                      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\publish\\pdf",
-                      "values": {},
-                      "keys": {}
-                    }
-                  }
-                },
-                "Settings": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\Settings",
-                  "values": {},
-                  "keys": {
-                    "Dialogs": {
-                      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\Settings\\Dialogs",
-                      "values": {},
-                      "keys": {
-                        "Dlg11643": {
-                          "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\Settings\\Dialogs\\Dlg11643",
-                          "values": {
-                            "28699": {
-                              "type": "REG_DWORD",
-                              "data": 0
-                            },
-                            "28700": {
-                              "type": "REG_DWORD",
-                              "data": 1
-                            },
-                            "CompReq": {
-                              "type": "REG_DWORD",
-                              "data": 4
-                            }
-                          },
-                          "keys": {}
-                        },
-                        "write_block_dialog": {
-                          "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\Settings\\Dialogs\\write_block_dialog",
-                          "values": {},
-                          "keys": {}
-                        }
-                      }
-                    }
-                  }
+                  "keys": {}
                 },
                 "SysvarMonitor": {
-                  "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\Config\\SysvarMonitor",
+                  "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima\\Config\\SysvarMonitor",
                   "values": {
                     "": {
                       "type": "REG_SZ",
@@ -7405,30 +7462,8 @@
                 }
               }
             },
-            "CuiBackup": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\CuiBackup",
-              "values": {
-                "Annual": {
-                  "type": "REG_QWORD",
-                  "data": 17782009622104012
-                },
-                "Monthly": {
-                  "type": "REG_QWORD",
-                  "data": 17953912093469697
-                },
-                "Weekly": {
-                  "type": "REG_QWORD",
-                  "data": 17953912094378894
-                },
-                "Daily": {
-                  "type": "REG_QWORD",
-                  "data": 17957055257007196
-                }
-              },
-              "keys": {}
-            },
             "DefaultPublishTo": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\DefaultPublishTo",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima\\DefaultPublishTo",
               "values": {
                 "DefaultPublishTo": {
                   "type": "REG_DWORD",
@@ -7438,7 +7473,7 @@
               "keys": {}
             },
             "StatusBar": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Profiles\\dhkma\\StatusBar",
+              "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Profiles\\dhkima\\StatusBar",
               "values": {
                 "Coordinates": {
                   "type": "REG_SZ",
@@ -7591,50 +7626,8 @@
         }
       }
     },
-    "Recent File List": {
-      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Recent File List",
-      "values": {
-        "File1": {
-          "type": "REG_SZ",
-          "data": "C:\\Users\\dhkima\\Downloads\\20261123_다이나모설계안\\2층 로봇,구동도듈 공장 구축용, 사무실 LAY-OUT_1_r13.dwg"
-        },
-        "File2": {
-          "type": "REG_SZ",
-          "data": "D:\\github\\N60\\DOC\\20261123_N60_KIST제공자료\\00_AA600_G51VD_ASSY.dxf"
-        },
-        "File3": {
-          "type": "REG_SZ",
-          "data": "C:\\Users\\dhkima\\AppData\\Local\\Temp\\BNZ.6affa88cd572ba1\\연구소 사무동_layout_r9.dwg"
-        },
-        "File4": {
-          "type": "REG_SZ",
-          "data": "C:\\Users\\dhkima\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\GVRAB8Z7\\연구소 사무동_layout_r8.dwg"
-        },
-        "File5": {
-          "type": "REG_SZ",
-          "data": "D:\\github\\N54\\3D\\AA400\\2D\\DXF\\AA400_MOTOR_BASE.DXF"
-        },
-        "File6": {
-          "type": "REG_SZ",
-          "data": "D:\\github\\FINGER\\CAE\\20261015_CAE\\SW\\2D\\PCB_0402.DXF"
-        },
-        "File7": {
-          "type": "REG_SZ",
-          "data": "D:\\github\\FINGER\\CAE\\20261015_CAE\\SW\\2D\\PCB_0401.DXF"
-        },
-        "File8": {
-          "type": "REG_SZ",
-          "data": "D:\\github\\FINGER\\CAE\\20261015_CAE\\SW\\2D\\PCB_0302.DXF"
-        },
-        "File9": {
-          "type": "REG_SZ",
-          "data": "D:\\github\\FINGER\\CAE\\20261015_CAE\\SW\\2D\\PCB_0301.DXF"
-        }
-      },
-      "keys": {}
-    },
     "Settings": {
-      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings",
+      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Settings",
       "values": {
         "UILANGID": {
           "type": "REG_DWORD",
@@ -7649,175 +7642,10 @@
           "data": 0
         }
       },
-      "keys": {
-        "Dialogs": {
-          "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs",
-          "values": {},
-          "keys": {
-            "Dlg11617": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg11617",
-              "values": {
-                "LC28529CW": {
-                  "type": "REG_SZ",
-                  "data": "23 88 154 142 356 94 "
-                },
-                "LC28529CO": {
-                  "type": "REG_SZ",
-                  "data": "0 1 2 3 4 5 "
-                },
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA//////////////////////wBAAB7AQAAhQUAAA4DAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg11642": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg11642",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////0IDAABBAQAAFwUAAEwDAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg11643": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg11643",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////5wEAABrAQAAagcAANYCAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg11794": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg11794",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////+EAAACuAAAAnwYAAGMDAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg25351": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg25351",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////wACAABCAQAAgAUAAEcDAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg263": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg263",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA//////////////////////YCAABKAQAAiwQAAD4DAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg27900": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg27900",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA//////////////////////YCAAATAQAAiwQAAHYDAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg27901": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg27901",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////9MCAADqAQAArgQAAJ4CAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg28306": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg28306",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////zECAAAMAgAAUAUAAH0CAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg29392": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg29392",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////7oCAAB6AQAAxgQAAA8DAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg32579": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg32579",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////30KAABfAQAABAwAACoDAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg3503": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg3503",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////5wDAADnAQAAvQQAAKYCAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg3510": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg3510",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////yYDAACRAQAAMgUAAPwCAAA="
-                }
-              },
-              "keys": {}
-            },
-            "Dlg5102": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\Dlg5102",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////8YCAACHAQAAuwQAAIkCAAA="
-                }
-              },
-              "keys": {}
-            },
-            "OptionsDlg": {
-              "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Settings\\Dialogs\\OptionsDlg",
-              "values": {
-                "": {
-                  "type": "REG_BINARY",
-                  "data": "LAAAAAAAAAAAAAAA/////////////////////4gCAAAHAQAA0AUAAIYDAAA="
-                }
-              },
-              "keys": {}
-            }
-          }
-        }
-      }
+      "keys": {}
     },
     "Setup": {
-      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\Setup",
+      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\Setup",
       "values": {
         "": {
           "type": "REG_SZ",
@@ -7839,7 +7667,7 @@
       "keys": {}
     },
     "User": {
-      "path": "Software\\SOFTLOID\\SmartCAD 2026 Professional x64\\User",
+      "path": "Software\\SOFTLOID\\SmartCAD 2027 Professional x64\\User",
       "values": {
         "LAST_USED_COMMANDS": {
           "type": "REG_SZ",

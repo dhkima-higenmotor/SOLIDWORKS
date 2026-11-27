@@ -4,8 +4,8 @@
     "name": "solidworks-config",
     "version": "0.1.0"
   },
-  "created": "2026-11-27T07:08:28+09:00",
-  "label": "Baseline 2026-11-27",
+  "created": "2026-11-27T15:41:29+09:00",
+  "label": "팀표준",
   "environment": {
     "hostname": "HRCWWORKS19",
     "user": "dhkima",

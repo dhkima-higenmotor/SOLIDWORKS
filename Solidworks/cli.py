@@ -805,6 +805,14 @@ def _cmd_smartcad(layout: RepoLayout, args: argparse.Namespace) -> int:
         print(report.summary())
         if report.font_report is not None:
             print(f"Fonts  : {report.font_report.summary()}")
+        if report.admin_cleanup_skipped:
+            print("Admin-protected leftover folder(s) skipped (optional):")
+            for folder in report.admin_cleanup_skipped:
+                print(f"  {folder}")
+            print(
+                f"  Remove manually (Admin PowerShell): "
+                f"{smartcad.admin_cleanup_command(report.admin_cleanup_skipped)}"
+            )
         for failure in report.failures:
             print(f"  failed: {failure}", file=sys.stderr)
         issues = smartcad.verify_paths(plan)

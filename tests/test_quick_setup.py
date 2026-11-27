@@ -423,3 +423,35 @@ def test_cli_quick_setup_returns_one_on_failure(tmp_path: Path, monkeypatch, cap
 
     assert code == 1
     assert "Quick Setup finished with errors" in captured.out
+
+
+def test_quick_setup_smartcad_admin_protected_leftover_stays_ok(
+    tmp_path: Path, monkeypatch
+) -> None:
+    layout = _make_layout(tmp_path)
+    _patch_happy_path(monkeypatch, layout)
+    protected = Path(r"C:\ProgramData\SOFTLOID\alice\SmartCAD2026x64")
+
+    monkeypatch.setattr(
+        smartcad,
+        "execute",
+        lambda _plan, **_kw: smartcad.RestoreReport(
+            files=33,
+            values=1840,
+            remapped_values=50,
+            cleaned_dirs=2,
+            cleaned_keys=1,
+            admin_cleanup_skipped=[protected],
+        ),
+    )
+
+    report = quick_setup.run_quick_setup(layout)
+
+    by_key = {step.key: step for step in report.steps}
+    sc_step = by_key[quick_setup.STEP_SMARTCAD]
+    assert report.overall_status == quick_setup.STATUS_OK
+    assert sc_step.status == quick_setup.STATUS_OK
+    assert sc_step.errors == []
+    assert "1 admin-protected folder(s) skipped" in sc_step.summary
+    assert any(str(protected) in d for d in sc_step.details)
+    assert any("Remove-Item -LiteralPath" in d for d in sc_step.details)

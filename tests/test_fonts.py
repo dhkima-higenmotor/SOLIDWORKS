@@ -127,6 +127,7 @@ def test_registry_actions(tmp_path: Path) -> None:
         system_font_names={"Alpha (TrueType)"},
     )
     assert system.statuses[0].registry_action == "elsewhere"
+    assert system.statuses[0].copy is False
 
     collection = fonts.build_plan(
         source,
@@ -135,6 +136,104 @@ def test_registry_actions(tmp_path: Path) -> None:
         system_font_names={"Alpha & Beta (TrueType)"},
     )
     assert collection.statuses[0].registry_action == "elsewhere"
+    assert collection.statuses[0].copy is False
+
+
+def test_elsewhere_fonts_are_not_copied_or_loaded_into_gdi(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = make_source(tmp_path)
+    destination = tmp_path / "fonts"
+    plan = fonts.build_plan(
+        source,
+        destination,
+        user_fonts={},
+        system_font_names={"alpha (TrueType)"},
+    )
+    alpha = next(item for item in plan.statuses if item.font.name == "alpha.ttf")
+    beta = next(item for item in plan.statuses if item.font.name == "beta.otf")
+    assert alpha.registry_action == "elsewhere"
+    assert alpha.copy is False
+    assert beta.registry_action == "register"
+    assert beta.copy is True
+
+    notified: list[Path] = []
+    registered: list[tuple[str, Path]] = []
+    monkeypatch.setattr(
+        fonts, "write_registry", lambda name, path: registered.append((name, Path(path)))
+    )
+    monkeypatch.setattr(fonts, "notify_font_change", lambda paths: notified.extend(paths))
+
+    report = fonts.execute(plan)
+    assert report.ok
+    assert not (destination / "alpha.ttf").exists()
+    assert (destination / "beta.otf").is_file()
+    assert registered == [("beta (OpenType)", destination / "beta.otf")]
+    assert notified == [destination / "beta.otf"]
+
+
+def _make_minimal_sfnt(family: str, style: str = "Regular", *, variable: bool = False) -> bytes:
+    """Build a minimal valid SFNT header + ``name`` table (+ optional ``fvar`` table)."""
+    import struct
+
+    strings = [(1, family), (2, style)]
+    if style != "Regular":
+        strings.append((16, family))
+        strings.append((17, style))
+    encoded = [(nid, text.encode("utf-16-be")) for nid, text in strings]
+    str_offset = 6 + len(encoded) * 12
+    records = bytearray(struct.pack(">HHH", 0, len(encoded), str_offset))
+    blob = bytearray()
+    for nid, data in encoded:
+        records.extend(struct.pack(">HHHHHH", 3, 1, 0x0409, nid, len(data), len(blob)))
+        blob.extend(data)
+    name_table = bytes(records + blob)
+
+    tables: list[tuple[bytes, bytes]] = [(b"name", name_table)]
+    if variable:
+        tables.append((b"fvar", b"\x00" * 16))
+    tables.sort(key=lambda item: item[0])
+
+    header = bytearray(struct.pack(">4sHHHH", b"\x00\x01\x00\x00", len(tables), 16, 0, 0))
+    offset = 12 + len(tables) * 16
+    body = bytearray()
+    for tag, content in tables:
+        header.extend(struct.pack(">4sIII", tag, 0, offset, len(content)))
+        body.extend(content)
+        offset += len(content)
+    return bytes(header + body)
+
+
+def test_installed_variable_font_skips_static_weights_of_same_family(tmp_path: Path) -> None:
+    source = tmp_path / "src"
+    source.mkdir()
+    write(source / "NotoSansKR-Regular.otf", _make_minimal_sfnt("Noto Sans KR", "Regular"))
+    write(source / "NotoSansKR-Bold.otf", _make_minimal_sfnt("Noto Sans KR", "Bold"))
+    write(source / "NotoSansKR-Medium.otf", _make_minimal_sfnt("Noto Sans KR Medium", "Regular"))
+    write(source / "NotoSerifKR-Regular.otf", _make_minimal_sfnt("Noto Serif KR", "Regular"))
+
+    sys_dir = tmp_path / "win_fonts"
+    vf_path = write(
+        sys_dir / "NotoSansKR-VF.ttf",
+        _make_minimal_sfnt("Noto Sans KR", "Regular", variable=True),
+    )
+    assert fonts.is_variable_font(vf_path) is True
+    assert fonts.is_variable_font(source / "NotoSansKR-Regular.otf") is False
+
+    plan = fonts.build_plan(
+        source,
+        tmp_path / "user_fonts",
+        user_fonts={},
+        system_fonts={"Noto Sans KR (TrueType)": str(vf_path)},
+    )
+    by_name = {status.font.name: status for status in plan.statuses}
+    for static_name in ("NotoSansKR-Regular.otf", "NotoSansKR-Bold.otf", "NotoSansKR-Medium.otf"):
+        assert by_name[static_name].registry_action == "elsewhere"
+        assert by_name[static_name].copy is False
+
+    # Unrelated family is still installed normally.
+    assert by_name["NotoSerifKR-Regular.otf"].registry_action == "register"
+    assert by_name["NotoSerifKR-Regular.otf"].copy is True
 
 
 def test_execute_copies_only_missing_files(tmp_path: Path) -> None:

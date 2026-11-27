@@ -685,6 +685,12 @@ def _run_smartcad_step(
         return result
 
     result.details.append(f"Target: {plan.product.name} ({plan.data_dir})")
+    if report.admin_cleanup_skipped:
+        for folder in report.admin_cleanup_skipped:
+            result.details.append(f"Skipped admin-protected leftover folder (optional): {folder}")
+        cmd = smartcad.admin_cleanup_command(report.admin_cleanup_skipped)
+        result.details.append(f"Remove manually (Admin PowerShell): {cmd}")
+        log(f"Optional manual cleanup (Admin PowerShell): {cmd}", "info")
     if report.failures:
         for failure in report.failures[:10]:
             result.errors.append(failure)
