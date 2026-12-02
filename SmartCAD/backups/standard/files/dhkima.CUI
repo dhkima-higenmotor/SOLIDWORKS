@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <CustSection xml:lang="ENU" xmlns:config="icadconfiguration">
 
-  <FileVersion IncrementalVersion="493" MajorVersion="39" MinorVersion="433" UserVersion="4"/>
+  <FileVersion IncrementalVersion="495" MajorVersion="39" MinorVersion="433" UserVersion="5"/>
 
   <Header>
     <CommonConfiguration>
       <CommonItems/>
     </CommonConfiguration>
     <WorkspaceRoot>
-      <Workspace ClassicStyle="true" DefaultWorkspace="true" MenuBar="on">
+      <Workspace ClassicStyle="true" MenuBar="on">
         <ModifiedRev MinorVersion="433" UserVersion="4"/>
         <Name ID="30398">Drafting and Annotation</Name>
         <WSPopRoot>
@@ -248,8 +248,8 @@
           </WSRibbonTabSourceReference>
         </WSRibbonRoot>
       </Workspace>
-      <Workspace ClassicStyle="true" MenuBar="on" myWorkspace="true">
-        <ModifiedRev MinorVersion="433"/>
+      <Workspace ClassicStyle="true" DefaultWorkspace="true" MenuBar="on" myWorkspace="true">
+        <ModifiedRev MinorVersion="433" UserVersion="1"/>
         <Name ID="30399">intelliCAD Classic</Name>
         <WSPopRoot>
           <WSPop Display="1" pUID="POP1"/>
@@ -287,7 +287,7 @@
           <WSToolbar Display="0" pUID="tlb-image" rows="1" xval="700" yval="330"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-inquiry" rows="1" xval="0" yval="4"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-layouts" rows="1" xval="0" yval="10"/>
-          <WSToolbar Display="1" ToolbarOrient="right" pUID="tlb-modify" rows="1" xval="0" yval="0"/>
+          <WSToolbar Display="1" ToolbarOrient="right" pUID="tlb-modify" rows="28" xval="0" yval="0"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-rendering" rows="1" xval="0" yval="9"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-settings" rows="1" xval="0" yval="5"/>
           <WSToolbar Display="1" ToolbarOrient="top" pUID="tlb-standard" rows="1" xval="0" yval="0"/>
@@ -295,7 +295,7 @@
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-tools" rows="1" xval="0" yval="6"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-view" rows="1" xval="0" yval="7"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-visualstyle" rows="1" xval="1" yval="1"/>
-          <WSToolbar Display="1" ToolbarOrient="left" pUID="tlb-zoom" rows="13" xval="1" yval="0"/>
+          <WSToolbar Display="1" ToolbarOrient="left" pUID="tlb-zoom" rows="12" xval="1" yval="0"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-cline" rows="1" xval="3" yval="11"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-Workspaces" rows="1" xval="2" yval="11"/>
           <WSToolbar Display="0" ToolbarOrient="top" pUID="tlb-fmm" rows="1" xval="0" yval="13"/>
@@ -307,7 +307,7 @@
           <WSQuickAccessToolbarReference Display="1" Orientation="Above" ToolbarId="ITC_QAT_TOOLBAR1"/>
         </WSQuickAccessToolbarRoot>
         <WSRibbonRoot>
-          <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-home">
+          <WSRibbonTabSourceReference IsActive="true" Show="true" TabId="itc-rnbtab-home">
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-draw-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-modify-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-annotation-ref" Show="true"/>
@@ -315,7 +315,6 @@
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-block-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-prop-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-groups-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-utilities-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-clipboard-ref" Show="true"/>
           </WSRibbonTabSourceReference>
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-edit">
@@ -326,14 +325,10 @@
           </WSRibbonTabSourceReference>
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-draw2d">
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-draw2d-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-entitysnaps-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-settings-ref" Show="true"/>
           </WSRibbonTabSourceReference>
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-draw3d">
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-3dmeshes-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-3dsolids-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-solidsediting-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-surfaces-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-curves-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-fmmeshes-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-3dconvert-ref" Show="true"/>
@@ -362,19 +357,20 @@
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-views-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-viewports-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-layouts-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-lights-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-rendering-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-display-ref" Show="true"/>
+            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-display-panes-ref" Show="false"/>
+            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-display-interface-ref" Show="false"/>
           </WSRibbonTabSourceReference>
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-output">
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-export-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-plot-ref" Show="true"/>
+            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-export-ref" Show="true"/>
           </WSRibbonTabSourceReference>
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-tools">
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-applications-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-inquiry-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-manage-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-capture-ref" Show="true"/>
+            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-customize-ref" Show="false"/>
+            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-clear-ref" Show="false"/>
           </WSRibbonTabSourceReference>
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-geolocation">
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-geo-location-ref" Show="true"/>
@@ -471,7 +467,6 @@
           <WSRibbonTabSourceReference Show="true" TabId="itc-rnbtab-help">
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-help-ref" Show="true"/>
             <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-scSupport-ref" Show="true"/>
-            <WSRibbonPanelSourceReference PanelId="itc-rnbpanel-helpother-ref" Show="true"/>
           </WSRibbonTabSourceReference>
         </WSRibbonRoot>
       </Workspace>
@@ -480,6 +475,22 @@
 
   <MenuGroup Name="SMARTCAD">
     <MacroGroup>
+      <MenuMacro UID="osnap">
+        <Macro>
+          <ModifiedRev MinorVersion="321"/>
+          <Name ID="28953">Settings...</Name>
+          <HelpString ID="28954">Sets modes for snapping to entities</HelpString>
+          <Visibility>CUI_LEV_INT,CUI_LEV_EXP,CUI_MDI_OPN,CUI_OLE_SEM,CUI_DOC_ALL</Visibility>
+          <SmallImage>207</SmallImage>
+          <LargeImage>426</LargeImage>
+          <Command>^C^C^C_SETESNAP</Command>
+        </Macro>
+      </MenuMacro>
+      <MenuMacro UID="dgn-dwgprops">
+        <Macro>
+          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_OLE_SEM,CUI_OLE_SIP,CUI_DOC_DGN</Visibility>
+        </Macro>
+      </MenuMacro>
       <MenuMacro UID="new">
         <Macro>
           <ModifiedRev MinorVersion="361"/>
@@ -4680,18 +4691,6 @@
           <Command><![CDATA[^^'_ESNAPTOGGLE;APP;0;$M=$(getvar,CMDACTIVE)]]></Command>
         </Macro>
       </MenuMacro>
-      <MenuMacro UID="osnrun">
-        <Macro>
-          <ModifiedRev MinorVersion="433"/>
-          <Name ID="30082">Entity Snaps On/Off</Name>
-          <HelpString ID="30083">Disable all running entity snaps</HelpString>
-          <Visibility>CUI_LEV_INT,CUI_LEV_EXP,CUI_MDI_OPN,CUI_OLE_SEM,CUI_DOC_DWG</Visibility>
-          <CheckedExpression>((SNAPUIDISPLAY=0) &amp;&amp; (((OSMODE_OVERRIDE=1) &amp;&amp; (OSMODE_SESSION&amp;16384))||((OSMODE_OVERRIDE=0) &amp;&amp; (OSMODE&amp;16384)))) || (SNAPUIDISPLAY=1) &amp;&amp; (OSMODE&amp;16384) &amp;&amp; (CMDACTIVE=0)</CheckedExpression>
-          <SmallImage>845</SmallImage>
-          <LargeImage>846</LargeImage>
-          <Command><![CDATA['_ESNAP;TOGGLE]]></Command>
-        </Macro>
-      </MenuMacro>
       <MenuMacro UID="osnnon">
         <Macro>
           <ModifiedRev MinorVersion="433"/>
@@ -4744,17 +4743,6 @@
           <SmallImage>206</SmallImage>
           <LargeImage>425</LargeImage>
           <Command><![CDATA['_ORTHOGONAL;_T]]></Command>
-        </Macro>
-      </MenuMacro>
-      <MenuMacro UID="osnap">
-        <Macro>
-          <ModifiedRev MinorVersion="321"/>
-          <Name ID="28953">Settings...</Name>
-          <HelpString ID="28954">Sets modes for snapping to entities</HelpString>
-          <Visibility>CUI_LEV_INT,CUI_LEV_EXP,CUI_MDI_OPN,CUI_OLE_SEM,CUI_DOC_ALL</Visibility>
-          <SmallImage>207</SmallImage>
-          <LargeImage>426</LargeImage>
-          <Command>^C^C^C_SETESNAP</Command>
         </Macro>
       </MenuMacro>
       <MenuMacro UID="aperture">
@@ -12947,6 +12935,18 @@
           <Command>^C^C^C_3DPOSITIONER</Command>
         </Macro>
       </MenuMacro>
+      <MenuMacro UID="osnrun">
+        <Macro>
+          <ModifiedRev MinorVersion="433"/>
+          <Name ID="30082">Entity Snaps On/Off</Name>
+          <HelpString ID="30083">Disable all running entity snaps</HelpString>
+          <Visibility>CUI_LEV_INT,CUI_LEV_EXP,CUI_MDI_OPN,CUI_OLE_SEM,CUI_DOC_DWG</Visibility>
+          <CheckedExpression>((SNAPUIDISPLAY=0) &amp;&amp; (((OSMODE_OVERRIDE=1) &amp;&amp; (OSMODE_SESSION&amp;16384))||((OSMODE_OVERRIDE=0) &amp;&amp; (OSMODE&amp;16384)))) || (SNAPUIDISPLAY=1) &amp;&amp; (OSMODE&amp;16384) &amp;&amp; (CMDACTIVE=0)</CheckedExpression>
+          <SmallImage>845</SmallImage>
+          <LargeImage>846</LargeImage>
+          <Command><![CDATA['_ESNAP;TOGGLE]]></Command>
+        </Macro>
+      </MenuMacro>
       <MenuMacro UID="pgpedit">
         <Macro>
           <ModifiedRev MinorVersion="357"/>
@@ -12989,11 +12989,6 @@
           <SmallImage>79525</SmallImage>
           <LargeImage>79524</LargeImage>
           <Command>^C^C^C_DCAPFOLDER</Command>
-        </Macro>
-      </MenuMacro>
-      <MenuMacro UID="dgn-dwgprops">
-        <Macro>
-          <Visibility>CUI_LEV_ALL,CUI_MDI_OPN,CUI_OLE_SEM,CUI_OLE_SIP,CUI_DOC_DGN</Visibility>
         </Macro>
       </MenuMacro>
     </MacroGroup>
@@ -23513,7 +23508,7 @@
         </PopMenu>
       </PopMenuRoot>
       <ToolbarRoot>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-standard" xval="0" yval="3">
+        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-standard" xval="0" yval="0">
           <ModifiedRev MinorVersion="346" UserVersion="2"/>
           <Name ID="48050">Standard</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -23672,7 +23667,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="left" UID="tlb-draw2d" xval="0" yval="0">
+        <Toolbar ToolbarOrient="left" ToolbarVisible="show" UID="tlb-draw2d" xval="0" yval="0">
           <ModifiedRev MinorVersion="433"/>
           <Name ID="48051">Draw</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -23830,8 +23825,8 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-modify" xval="0" yval="2">
-          <ModifiedRev MinorVersion="401" UserVersion="20"/>
+        <Toolbar ToolbarOrient="right" ToolbarVisible="show" UID="tlb-modify" rows="28" xval="0" yval="0">
+          <ModifiedRev MinorVersion="401" UserVersion="21"/>
           <Name ID="48052">Modify</Name>
           <UseOwnIcon>true</UseOwnIcon>
           <ToolbarButton UID="itc-tlbbtn-0013947">
@@ -24267,7 +24262,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-draw3dmeshes" xval="1" yval="2">
+        <Toolbar ToolbarOrient="top" UID="tlb-draw3dmeshes" xval="0" yval="3">
           <ModifiedRev MinorVersion="2"/>
           <Name ID="48054">Draw 3D Meshes</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -24367,7 +24362,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-inquiry" xval="0" yval="3">
+        <Toolbar ToolbarOrient="top" UID="tlb-inquiry" xval="0" yval="4">
           <ModifiedRev MinorVersion="335"/>
           <Name ID="48055">Inquiry</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -24435,7 +24430,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-entitysnaps" xval="2" yval="0">
+        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-entitysnaps" xval="2" yval="0">
           <ModifiedRev MinorVersion="433"/>
           <Name ID="48056">Entity Snaps</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -24580,7 +24575,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-settings" xval="2" yval="1">
+        <Toolbar ToolbarOrient="top" UID="tlb-settings" xval="0" yval="5">
           <ModifiedRev MinorVersion="321" UserVersion="6"/>
           <Name ID="48057">Settings</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -24655,7 +24650,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-tools" xval="1" yval="1">
+        <Toolbar ToolbarOrient="top" UID="tlb-tools" xval="0" yval="6">
           <ModifiedRev MinorVersion="433" UserVersion="12"/>
           <Name ID="48058">Tools</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -24815,7 +24810,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-view" xval="1" yval="4">
+        <Toolbar ToolbarOrient="top" UID="tlb-view" xval="0" yval="7">
           <ModifiedRev MinorVersion="410"/>
           <Name ID="48059">View</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -25359,7 +25354,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-entitydata" xval="2" yval="2">
+        <Toolbar ToolbarOrient="top" UID="tlb-entitydata" xval="0" yval="8">
           <ModifiedRev MinorVersion="2" UserVersion="6"/>
           <Name ID="48073">Entity Data</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -25472,7 +25467,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-rendering" xval="0" yval="6">
+        <Toolbar ToolbarOrient="top" UID="tlb-rendering" xval="0" yval="9">
           <ModifiedRev MinorVersion="12"/>
           <Name ID="48079">Rendering</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -25507,7 +25502,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-layouts" xval="0" yval="7">
+        <Toolbar ToolbarOrient="top" UID="tlb-layouts" xval="0" yval="10">
           <ModifiedRev MinorVersion="262"/>
           <Name ID="48081">Layouts</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -25608,7 +25603,7 @@
             <Visibility>CUI_LEV_INT,CUI_LEV_EXP,CUI_MDI_OPN,CUI_OLE_SEM,CUI_SPL_CTRL,CUI_DOC_ALL</Visibility>
           </ToolbarControl>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-text" xval="1" yval="0">
+        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-text" xval="1" yval="0">
           <ModifiedRev MinorVersion="2" UserVersion="2"/>
           <Name ID="48083">Text</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -25652,7 +25647,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-styles" xval="2" yval="0">
+        <Toolbar ToolbarOrient="top" UID="tlb-styles" xval="2" yval="2">
           <ModifiedRev MinorVersion="44" UserVersion="3"/>
           <Name ID="30775">Styles</Name>
           <ToolbarButton UID="itc-tlbbtn-s16104">
@@ -25806,8 +25801,8 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="left" UID="tlb-zoom" rows="13" xval="1" yval="0">
-          <ModifiedRev MinorVersion="346"/>
+        <Toolbar ToolbarOrient="left" ToolbarVisible="show" UID="tlb-zoom" rows="12" xval="1" yval="0">
+          <ModifiedRev MinorVersion="346" UserVersion="1"/>
           <Name ID="48085">Zoom</Name>
           <UseOwnIcon>true</UseOwnIcon>
           <ToolbarButton UID="itc-tlbbtn-0015594">
@@ -25889,7 +25884,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-refedit" xval="1" yval="3">
+        <Toolbar ToolbarOrient="top" UID="tlb-refedit" xval="0" yval="0">
           <ModifiedRev UserVersion="11"/>
           <Name ID="30445">Ref Edit</Name>
           <ToolbarButton UID="itc-menumacroEHSYVCJN2T">
@@ -25926,7 +25921,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-3dorbit" xval="0" yval="8">
+        <Toolbar ToolbarOrient="top" UID="tlb-3dorbit" xval="0" yval="11">
           <ModifiedRev MinorVersion="2"/>
           <Name ID="39131">3D Orbit</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -25967,7 +25962,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-draworder" xval="1" yval="8">
+        <Toolbar ToolbarOrient="top" UID="tlb-draworder" xval="0" yval="12">
           <ModifiedRev MinorVersion="2"/>
           <Name ID="48087">Draw Order</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26110,7 +26105,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-Layer" xval="0" yval="9">
+        <Toolbar ToolbarOrient="top" UID="tlb-Layer" xval="0" yval="13">
           <ModifiedRev MinorVersion="421"/>
           <Name ID="39409">Layer Tools</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26193,7 +26188,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-Layer2" xval="0" yval="0">
+        <Toolbar ToolbarOrient="top" UID="tlb-Layer2" xval="3" yval="13">
           <ModifiedRev MinorVersion="494" UserVersion="3"/>
           <Name ID="40239">Layers</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26227,7 +26222,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-Format" xval="1" yval="9">
+        <Toolbar ToolbarOrient="top" UID="tlb-Format" xval="0" yval="14">
           <ModifiedRev MinorVersion="43"/>
           <Name ID="39413">Format</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26314,7 +26309,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-Explorer" xval="0" yval="10">
+        <Toolbar ToolbarOrient="top" UID="tlb-Explorer" xval="0" yval="15">
           <ModifiedRev MinorVersion="410"/>
           <Name ID="39416">Explorer</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26415,7 +26410,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-Viewport" xval="1" yval="10">
+        <Toolbar ToolbarOrient="top" UID="tlb-Viewport" xval="0" yval="16">
           <ModifiedRev MinorVersion="2"/>
           <Name ID="39417">Viewport</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26462,7 +26457,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-Draworder-Annotation" xval="0" yval="11">
+        <Toolbar ToolbarOrient="top" UID="tlb-Draworder-Annotation" xval="0" yval="17">
           <ModifiedRev MinorVersion="2"/>
           <Name ID="39419">Draw Order - Annotation</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26497,7 +26492,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" UID="tlb-UCS" xval="1" yval="11">
+        <Toolbar ToolbarOrient="top" UID="tlb-UCS" xval="0" yval="18">
           <ModifiedRev MinorVersion="410"/>
           <Name ID="32242">UCS</Name>
           <UseOwnIcon>true</UseOwnIcon>
@@ -26709,7 +26704,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-fmm" xval="3" yval="2">
+        <Toolbar ToolbarOrient="top" UID="tlb-fmm" xval="0" yval="13">
           <ModifiedRev MinorVersion="410" UserVersion="6"/>
           <Name ID="31000">Facet Model Meshes</Name>
           <ToolbarButton UID="itc-tlbbtn-fm1">
@@ -26800,7 +26795,7 @@
             </MenuItem>
           </ToolbarButton>
         </Toolbar>
-        <Toolbar ToolbarOrient="top" ToolbarVisible="show" UID="tlb-groups" xval="1" yval="2">
+        <Toolbar ToolbarOrient="top" UID="tlb-groups" xval="1" yval="13">
           <ModifiedRev MinorVersion="400" UserVersion="7"/>
           <Name ID="36386">Groups</Name>
           <ToolbarButton UID="itc-tlbbtn-0010480">
@@ -29611,10 +29606,10 @@
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-layouts" UID="itc-rnbpanel-layouts-ref">
               <Name ID="48081">Layouts</Name>
             </RibbonPanelSourceReference>
-            <RibbonPanelSourceReference PanelId="itc-rnbpanel-display-panes" UID="itc-rnbpanel-display-panes-ref">
+            <RibbonPanelSourceReference Create="false" PanelId="itc-rnbpanel-display-panes" UID="itc-rnbpanel-display-panes-ref">
               <Name ID="39943">Panes</Name>
             </RibbonPanelSourceReference>
-            <RibbonPanelSourceReference PanelId="itc-rnbpanel-display-interface" UID="itc-rnbpanel-display-interface-ref">
+            <RibbonPanelSourceReference Create="false" PanelId="itc-rnbpanel-display-interface" UID="itc-rnbpanel-display-interface-ref">
               <Name ID="39944">Interface</Name>
             </RibbonPanelSourceReference>
           </RibbonTabSource>
@@ -29634,14 +29629,8 @@
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-applications" UID="itc-rnbpanel-applications-ref">
               <Name ID="30285">Applications</Name>
             </RibbonPanelSourceReference>
-            <RibbonPanelSourceReference PanelId="itc-rnbpanel-customize" UID="itc-rnbpanel-customize-ref">
-              <Name ID="69007">Customization</Name>
-            </RibbonPanelSourceReference>
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-inquiry" UID="itc-rnbpanel-inquiry-ref">
               <Name ID="48055">Inquiry</Name>
-            </RibbonPanelSourceReference>
-            <RibbonPanelSourceReference PanelId="itc-rnbpanel-clear" UID="itc-rnbpanel-clear-ref">
-              <Name ID="65518">Clear</Name>
             </RibbonPanelSourceReference>
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-manage" UID="itc-rnbpanel-manage-ref">
               <Name ID="30286">Manage</Name>
@@ -29649,8 +29638,14 @@
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-capture" UID="itc-rnbpanel-capture-ref">
               <Name ID="69000">Drawing Capture</Name>
             </RibbonPanelSourceReference>
+            <RibbonPanelSourceReference Create="false" PanelId="itc-rnbpanel-customize" UID="itc-rnbpanel-customize-ref">
+              <Name ID="69007">Customization</Name>
+            </RibbonPanelSourceReference>
+            <RibbonPanelSourceReference Create="false" PanelId="itc-rnbpanel-clear" UID="itc-rnbpanel-clear-ref">
+              <Name ID="65518">Clear</Name>
+            </RibbonPanelSourceReference>
           </RibbonTabSource>
-          <RibbonTabSource UID="itc-rnbtab-expresstools">
+          <RibbonTabSource Create="false" UID="itc-rnbtab-expresstools">
             <ModifiedRev MinorVersion="421"/>
             <Name ID="30774">Express Tools</Name>
             <HideExpression>!EXPRESSTOOLS&amp;1</HideExpression>
@@ -29862,7 +29857,7 @@
               <Name ID="39760">Close</Name>
             </RibbonPanelSourceReference>
           </RibbonTabSource>
-          <RibbonTabSource UID="itc-rnbtab-blockeditor">
+          <RibbonTabSource Create="false" UID="itc-rnbtab-blockeditor">
             <ModifiedRev MinorVersion="433"/>
             <Name ID="36475">Block Editor</Name>
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-bedit" UID="itc-rnbpanel-bedit-ref">
@@ -29878,7 +29873,7 @@
               <Name ID="36611">Visibility</Name>
             </RibbonPanelSourceReference>
           </RibbonTabSource>
-          <RibbonTabSource DisplayType="Merged" UID="itc-rnbtab-blockeditor-close">
+          <RibbonTabSource Create="false" DisplayType="Merged" UID="itc-rnbtab-blockeditor-close">
             <ModifiedRev MinorVersion="433"/>
             <Name ID="36475">Block Editor</Name>
             <RibbonPanelSourceReference PanelId="itc-rnbpanel-beditclose" UID="itc-rnbpanel-beditclose-ref">

@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "created": "2026-11-27T15:41:12",
-  "label": "팀표준2027",
+  "created": "2026-12-02T23:43:55",
+  "label": "Before restore",
   "hostname": "HRCWWORKS19",
   "user": "dhkima",
   "product": "SmartCAD 2027 Professional x64",
@@ -52,8 +52,8 @@
   ],
   "stats": {
     "files": 33,
-    "bytes": 16847663,
-    "values": 1882,
-    "keys": 27
+    "bytes": 16814511,
+    "values": 1904,
+    "keys": 41
   }
 }
